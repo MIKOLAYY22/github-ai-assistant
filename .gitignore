@@ -12,3 +12,4 @@ data/indexes/
 
 /data/documents.json
 /data/chunks.json
+.vscode/
