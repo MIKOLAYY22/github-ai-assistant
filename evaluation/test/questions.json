@@ -1,0 +1,902 @@
+[
+  {
+    "category": "CLI",
+    "question": "What is the priority of CLI values compared with .env and .flaskenv?",
+    "reference_answer": "CLI values override .env, which overrides .flaskenv.",
+    "source_document": "docs/cli.rst",
+    "source_start_line": 167,
+    "source_end_line": 181,
+    "id": "test-001"
+  },
+  {
+    "category": "Deployment",
+    "question": "Which Gunicorn option sets the number of worker processes?",
+    "reference_answer": "-w.",
+    "source_document": "docs/deploying/gunicorn.rst",
+    "source_start_line": 62,
+    "source_end_line": 76,
+    "id": "test-002"
+  },
+  {
+    "category": "CLI",
+    "question": "Which module names are tried if no application is specified on the CLI?",
+    "reference_answer": "app and wsgi.",
+    "source_document": "docs/cli.rst",
+    "source_start_line": 51,
+    "source_end_line": 65,
+    "id": "test-003"
+  },
+  {
+    "category": "Routing and sessions",
+    "question": "What view-function attribute forces extra HTTP methods to be registered even when methods were overridden?",
+    "reference_answer": "required_methods.",
+    "source_document": "docs/api.rst",
+    "source_start_line": 661,
+    "source_end_line": 675,
+    "id": "test-004"
+  },
+  {
+    "category": "CLI",
+    "question": "How are CLI factory arguments interpreted?",
+    "reference_answer": "As Python literals passed as positional and keyword arguments.",
+    "source_document": "docs/cli.rst",
+    "source_start_line": 60,
+    "source_end_line": 74,
+    "id": "test-005"
+  },
+  {
+    "category": "Deployment",
+    "question": "Which adapter is recommended to serve Flask through an ASGI server?",
+    "reference_answer": "asgiref.wsgi.WsgiToAsgi.",
+    "source_document": "docs/deploying/asgi.rst",
+    "source_start_line": 10,
+    "source_end_line": 24,
+    "id": "test-006"
+  },
+  {
+    "category": "Architecture",
+    "question": "How can the actual application object be obtained from the current_app proxy?",
+    "reference_answer": "current_app._get_current_object().",
+    "source_document": "docs/appcontext.rst",
+    "source_start_line": 137,
+    "source_end_line": 151,
+    "id": "test-007"
+  },
+  {
+    "category": "helpers",
+    "question": "How is a message made available to the next request?",
+    "reference_answer": "Use flash, and retrieve it with get_flashed_messages.",
+    "source_document": "src/flask/helpers.py",
+    "source_start_line": 326,
+    "source_end_line": 342,
+    "id": "test-008"
+  },
+  {
+    "category": "app",
+    "question": "What does dispatch_request return before response conversion?",
+    "reference_answer": "The return value of the matched view or error handler.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 993,
+    "source_end_line": 1008,
+    "id": "test-009"
+  },
+  {
+    "category": "config",
+    "question": "How does Config.from_file consume a custom data format?",
+    "reference_answer": "It uses the supplied load function and passes the loaded data to from_mapping.",
+    "source_document": "src/flask/config.py",
+    "source_start_line": 256,
+    "source_end_line": 291,
+    "id": "test-010"
+  },
+  {
+    "category": "Routing and sessions",
+    "question": "How does Flask handle a missing trailing slash on a route that requires one?",
+    "reference_answer": "It redirects to the URL with the trailing slash.",
+    "source_document": "docs/api.rst",
+    "source_start_line": 574,
+    "source_end_line": 588,
+    "id": "test-011"
+  },
+  {
+    "category": "Async",
+    "question": "What installation extra enables coroutine views?",
+    "reference_answer": "flask[async].",
+    "source_document": "docs/async-await.rst",
+    "source_start_line": 7,
+    "source_end_line": 21,
+    "id": "test-012"
+  },
+  {
+    "category": "helpers",
+    "question": "How can a streaming response generator retain access to request data?",
+    "reference_answer": "Wrap it in stream_with_context.",
+    "source_document": "src/flask/helpers.py",
+    "source_start_line": 63,
+    "source_end_line": 117,
+    "id": "test-013"
+  },
+  {
+    "category": "sessions",
+    "question": "How is the session cookie path selected by default?",
+    "reference_answer": "SESSION_COOKIE_PATH, then APPLICATION_ROOT, then /.",
+    "source_document": "src/flask/sessions.py",
+    "source_start_line": 187,
+    "source_end_line": 193,
+    "id": "test-014"
+  },
+  {
+    "category": "Configuration",
+    "question": "What HTTP status is raised when the configured request body size is exceeded?",
+    "reference_answer": "413 Request Entity Too Large.",
+    "source_document": "docs/config.rst",
+    "source_start_line": 319,
+    "source_end_line": 333,
+    "id": "test-015"
+  },
+  {
+    "category": "app",
+    "question": "Which method creates the object used by flask.abort to raise HTTP errors?",
+    "reference_answer": "make_aborter.",
+    "source_document": "src/flask/sansio/app.py",
+    "source_start_line": 496,
+    "source_end_line": 506,
+    "id": "test-016"
+  },
+  {
+    "category": "app",
+    "question": "How does the application build the namespace for its interactive shell?",
+    "reference_answer": "It runs registered shell context processors.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 629,
+    "source_end_line": 637,
+    "id": "test-017"
+  },
+  {
+    "category": "wrappers",
+    "question": "What does the plural Request.blueprints property represent?",
+    "reference_answer": "Registered names of the current blueprint upwards through its parents.",
+    "source_document": "src/flask/wrappers.py",
+    "source_start_line": 181,
+    "source_end_line": 191,
+    "id": "test-018"
+  },
+  {
+    "category": "Architecture",
+    "question": "Does a blueprint name itself change the URL of a route?",
+    "reference_answer": "No, it prefixes the endpoint name, not the URL.",
+    "source_document": "docs/blueprints.rst",
+    "source_start_line": 79,
+    "source_end_line": 93,
+    "id": "test-019"
+  },
+  {
+    "category": "Configuration",
+    "question": "What is the default maximum number of multipart form fields?",
+    "reference_answer": "1000.",
+    "source_document": "docs/config.rst",
+    "source_start_line": 363,
+    "source_end_line": 377,
+    "id": "test-020"
+  },
+  {
+    "category": "Architecture",
+    "question": "Can context proxies be passed to another worker to access the parent worker context?",
+    "reference_answer": "No; each worker has its own context space.",
+    "source_document": "docs/appcontext.rst",
+    "source_start_line": 126,
+    "source_end_line": 140,
+    "id": "test-021"
+  },
+  {
+    "category": "Version changes",
+    "question": "What default redirect status is announced for the unreleased Flask 3.2.0 version?",
+    "reference_answer": "303.",
+    "source_document": "CHANGES.rst",
+    "source_start_line": 19,
+    "source_end_line": 33,
+    "id": "test-022"
+  },
+  {
+    "category": "Routing and sessions",
+    "question": "Which converter matches a fixed set of allowed items?",
+    "reference_answer": "any.",
+    "source_document": "docs/api.rst",
+    "source_start_line": 550,
+    "source_end_line": 564,
+    "id": "test-023"
+  },
+  {
+    "category": "Routing and sessions",
+    "question": "What happens if a client adds a trailing slash to a route defined without one?",
+    "reference_answer": "A 404 Not Found is raised.",
+    "source_document": "docs/api.rst",
+    "source_start_line": 577,
+    "source_end_line": 591,
+    "id": "test-024"
+  },
+  {
+    "category": "config",
+    "question": "Which keys are ignored when configuration is updated from a mapping?",
+    "reference_answer": "Keys that are not uppercase.",
+    "source_document": "src/flask/config.py",
+    "source_start_line": 304,
+    "source_end_line": 315,
+    "id": "test-025"
+  },
+  {
+    "category": "app",
+    "question": "How are URL defaults applied to the supplied values dictionary?",
+    "reference_answer": "They are injected directly into the dictionary in place.",
+    "source_document": "src/flask/sansio/app.py",
+    "source_start_line": 961,
+    "source_end_line": 969,
+    "id": "test-026"
+  },
+  {
+    "category": "Async",
+    "question": "Which event loop library is directly supported by Flask?",
+    "reference_answer": "asyncio.",
+    "source_document": "docs/async-await.rst",
+    "source_start_line": 114,
+    "source_end_line": 119,
+    "id": "test-027"
+  },
+  {
+    "category": "Architecture",
+    "question": "Which signal is emitted immediately after the application context is popped?",
+    "reference_answer": "appcontext_popped.",
+    "source_document": "docs/appcontext.rst",
+    "source_start_line": 156,
+    "source_end_line": 170,
+    "id": "test-028"
+  },
+  {
+    "category": "app",
+    "question": "What is the fallback when no registered HTTP exception handler handles the exception?",
+    "reference_answer": "Return the exception as a response.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 841,
+    "source_end_line": 865,
+    "id": "test-029"
+  },
+  {
+    "category": "templating",
+    "question": "Which function renders Jinja source supplied as a string rather than a file name?",
+    "reference_answer": "render_template_string.",
+    "source_document": "src/flask/templating.py",
+    "source_start_line": 151,
+    "source_end_line": 159,
+    "id": "test-030"
+  },
+  {
+    "category": "Configuration",
+    "question": "What is the default lifetime in days of a permanent session?",
+    "reference_answer": "31 days.",
+    "source_document": "docs/config.rst",
+    "source_start_line": 228,
+    "source_end_line": 242,
+    "id": "test-031"
+  },
+  {
+    "category": "Architecture",
+    "question": "What two libraries did Flask originally wrap?",
+    "reference_answer": "Werkzeug and Jinja.",
+    "source_document": "README.md",
+    "source_start_line": 4,
+    "source_end_line": 18,
+    "id": "test-032"
+  },
+  {
+    "category": "Debugging",
+    "question": "Why must the built-in debugger not be enabled in production?",
+    "reference_answer": "It permits arbitrary Python code execution from the browser.",
+    "source_document": "docs/debugging.rst",
+    "source_start_line": 6,
+    "source_end_line": 20,
+    "id": "test-033"
+  },
+  {
+    "category": "config",
+    "question": "Which configuration method reads a file path stored in an environment variable?",
+    "reference_answer": "from_envvar.",
+    "source_document": "src/flask/config.py",
+    "source_start_line": 102,
+    "source_end_line": 115,
+    "id": "test-034"
+  },
+  {
+    "category": "helpers",
+    "question": "What is the fallback when the root path of a module cannot be found?",
+    "reference_answer": "The current working directory.",
+    "source_document": "src/flask/helpers.py",
+    "source_start_line": 587,
+    "source_end_line": 597,
+    "id": "test-035"
+  },
+  {
+    "category": "app",
+    "question": "Why is the actual WSGI implementation separate from __call__?",
+    "reference_answer": "To allow middleware wrapping without losing the application object.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 1627,
+    "source_end_line": 1654,
+    "id": "test-036"
+  },
+  {
+    "category": "Architecture",
+    "question": "What two development problems does the active context pattern address?",
+    "reference_answer": "Circular imports and passing global data around during a request.",
+    "source_document": "docs/appcontext.rst",
+    "source_start_line": 16,
+    "source_end_line": 30,
+    "id": "test-037"
+  },
+  {
+    "category": "Routing and sessions",
+    "question": "How are captured URL variables passed to a view?",
+    "reference_answer": "As keyword arguments.",
+    "source_document": "docs/api.rst",
+    "source_start_line": 541,
+    "source_end_line": 555,
+    "id": "test-038"
+  },
+  {
+    "category": "views",
+    "question": "How is a class-based view converted to a function suitable for route registration?",
+    "reference_answer": "Call as_view.",
+    "source_document": "src/flask/views.py",
+    "source_start_line": 86,
+    "source_end_line": 105,
+    "id": "test-039"
+  },
+  {
+    "category": "Routing and sessions",
+    "question": "Which URL converter allows slashes inside a captured value?",
+    "reference_answer": "path.",
+    "source_document": "docs/api.rst",
+    "source_start_line": 549,
+    "source_end_line": 563,
+    "id": "test-040"
+  },
+  {
+    "category": "Architecture",
+    "question": "Which templates take precedence when an application and a blueprint provide the same relative template path?",
+    "reference_answer": "Application templates.",
+    "source_document": "docs/blueprints.rst",
+    "source_start_line": 228,
+    "source_end_line": 242,
+    "id": "test-041"
+  },
+  {
+    "category": "Version changes",
+    "question": "What changed about teardown callbacks in the unreleased 3.2.0 changelog?",
+    "reference_answer": "All are called even if any raise an error.",
+    "source_document": "CHANGES.rst",
+    "source_start_line": 14,
+    "source_end_line": 28,
+    "id": "test-042"
+  },
+  {
+    "category": "Architecture",
+    "question": "Does Flask enforce a particular project layout?",
+    "reference_answer": "No.",
+    "source_document": "README.md",
+    "source_start_line": 8,
+    "source_end_line": 22,
+    "id": "test-043"
+  },
+  {
+    "category": "Version changes",
+    "question": "What happened to RequestContext in the unreleased 3.2.0 changelog?",
+    "reference_answer": "It merged with AppContext and is now a deprecated alias.",
+    "source_document": "CHANGES.rst",
+    "source_start_line": 5,
+    "source_end_line": 19,
+    "id": "test-044"
+  },
+  {
+    "category": "Architecture",
+    "question": "Which two mechanisms implement context-local data?",
+    "reference_answer": "Python contextvars and Werkzeug LocalProxy.",
+    "source_document": "docs/appcontext.rst",
+    "source_start_line": 170,
+    "source_end_line": 184,
+    "id": "test-045"
+  },
+  {
+    "category": "scaffold",
+    "question": "When do URL value preprocessors run relative to before_request functions?",
+    "reference_answer": "Before them.",
+    "source_document": "src/flask/sansio/scaffold.py",
+    "source_start_line": 567,
+    "source_end_line": 589,
+    "id": "test-046"
+  },
+  {
+    "category": "app",
+    "question": "Why does URL adapter creation accept the request explicitly?",
+    "reference_answer": "The request context is not set up yet.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 507,
+    "source_end_line": 528,
+    "id": "test-047"
+  },
+  {
+    "category": "Architecture",
+    "question": "Why does a blueprint-specific 404 handler not run for an arbitrary unmatched URL?",
+    "reference_answer": "Flask cannot determine which blueprint owns the invalid URL.",
+    "source_document": "docs/blueprints.rst",
+    "source_start_line": 298,
+    "source_end_line": 312,
+    "id": "test-048"
+  },
+  {
+    "category": "blueprints",
+    "question": "How does a blueprint app_context_processor differ from a regular blueprint context processor?",
+    "reference_answer": "It applies to templates rendered by every view, not only the blueprint.",
+    "source_document": "src/flask/sansio/blueprints.py",
+    "source_start_line": 644,
+    "source_end_line": 651,
+    "id": "test-049"
+  },
+  {
+    "category": "CLI",
+    "question": "Which environment variable disables dotenv file loading?",
+    "reference_answer": "FLASK_SKIP_DOTENV.",
+    "source_document": "docs/cli.rst",
+    "source_start_line": 240,
+    "source_end_line": 254,
+    "id": "test-050"
+  },
+  {
+    "category": "Configuration",
+    "question": "Where should deployment-specific files that change at runtime be kept?",
+    "reference_answer": "In the instance folder.",
+    "source_document": "docs/config.rst",
+    "source_start_line": 771,
+    "source_end_line": 785,
+    "id": "test-051"
+  },
+  {
+    "category": "app",
+    "question": "Which application attribute specifies the target response type when converting a view result?",
+    "reference_answer": "response_class.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 1267,
+    "source_end_line": 1324,
+    "id": "test-052"
+  },
+  {
+    "category": "scaffold",
+    "question": "How do template context processors expose variables?",
+    "reference_answer": "Keys of the returned dictionary become template variables.",
+    "source_document": "src/flask/sansio/scaffold.py",
+    "source_start_line": 550,
+    "source_end_line": 564,
+    "id": "test-053"
+  },
+  {
+    "category": "sessions",
+    "question": "What replacement is created when session support cannot be loaded because of configuration?",
+    "reference_answer": "A null session.",
+    "source_document": "src/flask/sessions.py",
+    "source_start_line": 150,
+    "source_end_line": 160,
+    "id": "test-054"
+  },
+  {
+    "category": "Configuration",
+    "question": "How are nested environment configuration keys separated?",
+    "reference_answer": "With a double underscore (__).",
+    "source_document": "docs/config.rst",
+    "source_start_line": 610,
+    "source_end_line": 624,
+    "id": "test-055"
+  },
+  {
+    "category": "app",
+    "question": "Which resource-opening method permits writing files in the instance folder?",
+    "reference_answer": "open_instance_resource allows writing in the instance folder.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 445,
+    "source_end_line": 461,
+    "id": "test-056"
+  },
+  {
+    "category": "Configuration",
+    "question": "What is the default byte limit for a non-file multipart form field?",
+    "reference_answer": "500000 bytes.",
+    "source_document": "docs/config.rst",
+    "source_start_line": 347,
+    "source_end_line": 361,
+    "id": "test-057"
+  },
+  {
+    "category": "Routing and sessions",
+    "question": "Which built-in Python module handles JSON by default?",
+    "reference_answer": "json.",
+    "source_document": "docs/api.rst",
+    "source_start_line": 222,
+    "source_end_line": 236,
+    "id": "test-058"
+  },
+  {
+    "category": "tag",
+    "question": "Which method adds a new tag to the tagged JSON serializer?",
+    "reference_answer": "register.",
+    "source_document": "src/flask/json/tag.py",
+    "source_start_line": 256,
+    "source_end_line": 276,
+    "id": "test-059"
+  },
+  {
+    "category": "Architecture",
+    "question": "Are teardown callbacks called when dispatch raises an unhandled exception?",
+    "reference_answer": "Yes.",
+    "source_document": "docs/appcontext.rst",
+    "source_start_line": 160,
+    "source_end_line": 174,
+    "id": "test-060"
+  },
+  {
+    "category": "Async",
+    "question": "Does using an async view increase the number of simultaneous requests a WSGI worker handles?",
+    "reference_answer": "No; each request still occupies one worker.",
+    "source_document": "docs/async-await.rst",
+    "source_start_line": 32,
+    "source_end_line": 46,
+    "id": "test-061"
+  },
+  {
+    "category": "scaffold",
+    "question": "Which HTTP method does the query route shortcut register in this snapshot?",
+    "reference_answer": "QUERY.",
+    "source_document": "src/flask/sansio/scaffold.py",
+    "source_start_line": 304,
+    "source_end_line": 309,
+    "id": "test-062"
+  },
+  {
+    "category": "wrappers",
+    "question": "What config key does the response max_cookie_size property expose?",
+    "reference_answer": "MAX_COOKIE_SIZE.",
+    "source_document": "src/flask/wrappers.py",
+    "source_start_line": 245,
+    "source_end_line": 252,
+    "id": "test-063"
+  },
+  {
+    "category": "Async",
+    "question": "What happens to unfinished tasks spawned by an async view when the view completes?",
+    "reference_answer": "They are cancelled when its event loop stops.",
+    "source_document": "docs/async-await.rst",
+    "source_start_line": 50,
+    "source_end_line": 64,
+    "id": "test-064"
+  },
+  {
+    "category": "ctx",
+    "question": "Can has_app_context return true outside an HTTP request?",
+    "reference_answer": "Yes, for example in a CLI command.",
+    "source_document": "src/flask/ctx.py",
+    "source_start_line": 235,
+    "source_end_line": 257,
+    "id": "test-065"
+  },
+  {
+    "category": "Configuration",
+    "question": "What is the default threshold in bytes for warnings about large cookie headers?",
+    "reference_answer": "4093 bytes.",
+    "source_document": "docs/config.rst",
+    "source_start_line": 385,
+    "source_end_line": 399,
+    "id": "test-066"
+  },
+  {
+    "category": "Version changes",
+    "question": "Which Python versions are dropped in the unreleased Flask 3.2.0 changelog?",
+    "reference_answer": "Python 3.9 and 3.10.",
+    "source_document": "CHANGES.rst",
+    "source_start_line": 3,
+    "source_end_line": 17,
+    "id": "test-067"
+  },
+  {
+    "category": "scaffold",
+    "question": "What is the default Jinja loader when a template folder is set?",
+    "reference_answer": "jinja2.loaders.FileSystemLoader.",
+    "source_document": "src/flask/sansio/scaffold.py",
+    "source_start_line": 272,
+    "source_end_line": 280,
+    "id": "test-068"
+  },
+  {
+    "category": "Configuration",
+    "question": "How does Flask restrict host names during routing?",
+    "reference_answer": "Set TRUSTED_HOSTS; an invalid host produces a 400 error.",
+    "source_document": "docs/config.rst",
+    "source_start_line": 261,
+    "source_end_line": 275,
+    "id": "test-069"
+  },
+  {
+    "category": "Routing and sessions",
+    "question": "What must be done after mutating a list inside the session in place?",
+    "reference_answer": "Set session.modified to True manually.",
+    "source_document": "docs/api.rst",
+    "source_start_line": 81,
+    "source_end_line": 95,
+    "id": "test-070"
+  },
+  {
+    "category": "app",
+    "question": "How does ensure_sync treat ordinary def functions compared with async def functions?",
+    "reference_answer": "Ordinary functions are returned unchanged; async functions are wrapped to run and wait for the result.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 1108,
+    "source_end_line": 1118,
+    "id": "test-071"
+  },
+  {
+    "category": "Deployment",
+    "question": "What minimum greenlet version is required when using gevent with PyPy?",
+    "reference_answer": "1.0.",
+    "source_document": "docs/deploying/gevent.rst",
+    "source_start_line": 21,
+    "source_end_line": 35,
+    "id": "test-072"
+  },
+  {
+    "category": "Configuration",
+    "question": "How can old signing keys remain usable after key rotation?",
+    "reference_answer": "Put them in SECRET_KEY_FALLBACKS.",
+    "source_document": "docs/config.rst",
+    "source_start_line": 125,
+    "source_end_line": 139,
+    "id": "test-073"
+  },
+  {
+    "category": "ctx",
+    "question": "How does after_this_request differ from Flask.after_request?",
+    "reference_answer": "It applies only to the current request.",
+    "source_document": "src/flask/ctx.py",
+    "source_start_line": 118,
+    "source_end_line": 140,
+    "id": "test-074"
+  },
+  {
+    "category": "Architecture",
+    "question": "How can a unit test supply request data without dispatching a complete request?",
+    "reference_answer": "Use Flask.test_request_context in a with block.",
+    "source_document": "docs/appcontext.rst",
+    "source_start_line": 95,
+    "source_end_line": 109,
+    "id": "test-075"
+  },
+  {
+    "category": "Configuration",
+    "question": "Which parser is used by default for values loaded from prefixed environment variables?",
+    "reference_answer": "json.loads.",
+    "source_document": "docs/config.rst",
+    "source_start_line": 601,
+    "source_end_line": 615,
+    "id": "test-076"
+  },
+  {
+    "category": "sessions",
+    "question": "When is a session opened relative to matching the URL?",
+    "reference_answer": "After pushing the request context and before URL matching.",
+    "source_document": "src/flask/sessions.py",
+    "source_start_line": 249,
+    "source_end_line": 261,
+    "id": "test-077"
+  },
+  {
+    "category": "blueprints",
+    "question": "Which callback registration method avoids rerunning a callback on repeated blueprint registration?",
+    "reference_answer": "record_once.",
+    "source_document": "src/flask/sansio/blueprints.py",
+    "source_start_line": 233,
+    "source_end_line": 240,
+    "id": "test-078"
+  },
+  {
+    "category": "Deployment",
+    "question": "What library enables task switching in gevent without async/await?",
+    "reference_answer": "greenlet.",
+    "source_document": "docs/deploying/gevent.rst",
+    "source_start_line": 6,
+    "source_end_line": 20,
+    "id": "test-079"
+  },
+  {
+    "category": "sessions",
+    "question": "When does the session interface save a session?",
+    "reference_answer": "After generating the response and before removing the request context; null sessions are skipped.",
+    "source_document": "src/flask/sessions.py",
+    "source_start_line": 263,
+    "source_end_line": 270,
+    "id": "test-080"
+  },
+  {
+    "category": "helpers",
+    "question": "How can a macro exported by a template be invoked from Python?",
+    "reference_answer": "Use get_template_attribute to load it.",
+    "source_document": "src/flask/helpers.py",
+    "source_start_line": 304,
+    "source_end_line": 323,
+    "id": "test-081"
+  },
+  {
+    "category": "Architecture",
+    "question": "How can a view generate a URL for another endpoint in its own blueprint without naming the blueprint explicitly?",
+    "reference_answer": "Use a leading dot in url_for, such as .index.",
+    "source_document": "docs/blueprints.rst",
+    "source_start_line": 275,
+    "source_end_line": 289,
+    "id": "test-082"
+  },
+  {
+    "category": "Routing and sessions",
+    "question": "What redirect status is used when a URL contains a default value and is simplified?",
+    "reference_answer": "308.",
+    "source_document": "docs/api.rst",
+    "source_start_line": 595,
+    "source_end_line": 609,
+    "id": "test-083"
+  },
+  {
+    "category": "Architecture",
+    "question": "How are the URL prefixes combined for nested blueprints?",
+    "reference_answer": "The child URL is prefixed with the parent URL prefix.",
+    "source_document": "docs/blueprints.rst",
+    "source_start_line": 133,
+    "source_end_line": 147,
+    "id": "test-084"
+  },
+  {
+    "category": "app",
+    "question": "Which common variables are injected into the template context by the application?",
+    "reference_answer": "request, session, config and g, plus context processor values.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 594,
+    "source_end_line": 613,
+    "id": "test-085"
+  },
+  {
+    "category": "Configuration",
+    "question": "What is the default name of the browser session cookie?",
+    "reference_answer": "session",
+    "source_document": "docs/config.rst",
+    "source_start_line": 149,
+    "source_end_line": 163,
+    "id": "test-086"
+  },
+  {
+    "category": "sessions",
+    "question": "Are null sessions passed to the saving routine?",
+    "reference_answer": "No.",
+    "source_document": "src/flask/sessions.py",
+    "source_start_line": 162,
+    "source_end_line": 169,
+    "id": "test-087"
+  },
+  {
+    "category": "Routing and sessions",
+    "question": "Can a user read the contents of the default Flask session cookie?",
+    "reference_answer": "Yes; it is signed, not hidden from the user.",
+    "source_document": "docs/api.rst",
+    "source_start_line": 56,
+    "source_end_line": 70,
+    "id": "test-088"
+  },
+  {
+    "category": "CLI",
+    "question": "Which factory names are automatically detected by the CLI?",
+    "reference_answer": "create_app and make_app.",
+    "source_document": "docs/cli.rst",
+    "source_start_line": 57,
+    "source_end_line": 71,
+    "id": "test-089"
+  },
+  {
+    "category": "CLI",
+    "question": "How can an installed extension automatically expose CLI commands?",
+    "reference_answer": "Register an entry point in flask.commands.",
+    "source_document": "docs/cli.rst",
+    "source_start_line": 444,
+    "source_end_line": 458,
+    "id": "test-090"
+  },
+  {
+    "category": "Configuration",
+    "question": "Which flag makes session cookies unavailable to browser JavaScript?",
+    "reference_answer": "SESSION_COOKIE_HTTPONLY.",
+    "source_document": "docs/config.rst",
+    "source_start_line": 177,
+    "source_end_line": 191,
+    "id": "test-091"
+  },
+  {
+    "category": "app",
+    "question": "What runs before the before-request callbacks during preprocessing?",
+    "reference_answer": "URL value preprocessors.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 1409,
+    "source_end_line": 1424,
+    "id": "test-092"
+  },
+  {
+    "category": "templating",
+    "question": "What type of result does stream_template return?",
+    "reference_answer": "An iterator of strings.",
+    "source_document": "src/flask/templating.py",
+    "source_start_line": 181,
+    "source_end_line": 196,
+    "id": "test-093"
+  },
+  {
+    "category": "Routing and sessions",
+    "question": "What endpoint name is assumed when none is explicitly specified?",
+    "reference_answer": "The view function name.",
+    "source_document": "docs/api.rst",
+    "source_start_line": 614,
+    "source_end_line": 628,
+    "id": "test-094"
+  },
+  {
+    "category": "Architecture",
+    "question": "Can a registered blueprint be unregistered without destroying the application?",
+    "reference_answer": "No.",
+    "source_document": "docs/blueprints.rst",
+    "source_start_line": 41,
+    "source_end_line": 55,
+    "id": "test-095"
+  },
+  {
+    "category": "app",
+    "question": "What status is produced for an otherwise unhandled exception?",
+    "reference_answer": "500 Internal Server Error.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 916,
+    "source_end_line": 949,
+    "id": "test-096"
+  },
+  {
+    "category": "CLI",
+    "question": "What option enables the interactive debugger and reloader by default?",
+    "reference_answer": "--debug.",
+    "source_document": "docs/cli.rst",
+    "source_start_line": 89,
+    "source_end_line": 103,
+    "id": "test-097"
+  },
+  {
+    "category": "app",
+    "question": "What does select_jinja_autoescape return when no template name is supplied?",
+    "reference_answer": "True.",
+    "source_document": "src/flask/sansio/app.py",
+    "source_start_line": 534,
+    "source_end_line": 547,
+    "id": "test-098"
+  },
+  {
+    "category": "app",
+    "question": "In what order does iter_blueprints return blueprints?",
+    "reference_answer": "Registration order.",
+    "source_document": "src/flask/sansio/app.py",
+    "source_start_line": 598,
+    "source_end_line": 603,
+    "id": "test-099"
+  },
+  {
+    "category": "testing",
+    "question": "When are changes in a test client session transaction stored back?",
+    "reference_answer": "When the with block exits.",
+    "source_document": "src/flask/testing.py",
+    "source_start_line": 136,
+    "source_end_line": 156,
+    "id": "test-100"
+  }
+]

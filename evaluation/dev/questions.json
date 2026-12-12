@@ -1,0 +1,182 @@
+[
+  {
+    "category": "config",
+    "question": "How can a subset of settings matching a prefix be returned as a dictionary?",
+    "reference_answer": "Use Config.get_namespace.",
+    "source_document": "src/flask/config.py",
+    "source_start_line": 323,
+    "source_end_line": 354,
+    "id": "dev-001"
+  },
+  {
+    "category": "Architecture",
+    "question": "What does a blueprint record before registration?",
+    "reference_answer": "Operations to perform when registered on an application.",
+    "source_document": "docs/blueprints.rst",
+    "source_start_line": 48,
+    "source_end_line": 62,
+    "id": "dev-002"
+  },
+  {
+    "category": "app",
+    "question": "How does Flask finalize the return value of a view?",
+    "reference_answer": "Convert it to a response and invoke postprocessing.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 1056,
+    "source_end_line": 1079,
+    "id": "dev-003"
+  },
+  {
+    "category": "Configuration",
+    "question": "Does loading a configuration class with from_object instantiate it?",
+    "reference_answer": "No; instantiate it explicitly if needed.",
+    "source_document": "docs/config.rst",
+    "source_start_line": 701,
+    "source_end_line": 715,
+    "id": "dev-004"
+  },
+  {
+    "category": "tag",
+    "question": "What does untag do?",
+    "reference_answer": "Convert a tagged representation back to its original type.",
+    "source_document": "src/flask/json/tag.py",
+    "source_start_line": 297,
+    "source_end_line": 300,
+    "id": "dev-005"
+  },
+  {
+    "category": "helpers",
+    "question": "What happens on repeated calls to get_flashed_messages in a single request?",
+    "reference_answer": "The same messages are returned.",
+    "source_document": "src/flask/helpers.py",
+    "source_start_line": 360,
+    "source_end_line": 392,
+    "id": "dev-006"
+  },
+  {
+    "category": "Configuration",
+    "question": "What happens to exceptions when testing mode is enabled?",
+    "reference_answer": "They propagate rather than being handled by application error handlers.",
+    "source_document": "docs/config.rst",
+    "source_start_line": 79,
+    "source_end_line": 93,
+    "id": "dev-007"
+  },
+  {
+    "category": "blueprints",
+    "question": "Does a blueprint before_app_request callback run only for its own views?",
+    "reference_answer": "No; it runs before every request.",
+    "source_document": "src/flask/sansio/blueprints.py",
+    "source_start_line": 614,
+    "source_end_line": 619,
+    "id": "dev-008"
+  },
+  {
+    "category": "Debugging",
+    "question": "Which two options disable the built-in debugger and reloader when using an external debugger?",
+    "reference_answer": "--no-debugger and --no-reload.",
+    "source_document": "docs/debugging.rst",
+    "source_start_line": 72,
+    "source_end_line": 86,
+    "id": "dev-009"
+  },
+  {
+    "category": "Architecture",
+    "question": "How can an application context be pushed manually during initialization?",
+    "reference_answer": "Use with app.app_context().",
+    "source_document": "docs/appcontext.rst",
+    "source_start_line": 50,
+    "source_end_line": 64,
+    "id": "dev-010"
+  },
+  {
+    "category": "Configuration",
+    "question": "What other cookie setting is implicitly enabled when partitioned cookies are enabled?",
+    "reference_answer": "SESSION_COOKIE_SECURE.",
+    "source_document": "docs/config.rst",
+    "source_start_line": 202,
+    "source_end_line": 216,
+    "id": "dev-011"
+  },
+  {
+    "category": "Async",
+    "question": "Which method should an extension use to support both synchronous and async views?",
+    "reference_answer": "Flask.ensure_sync.",
+    "source_document": "docs/async-await.rst",
+    "source_start_line": 93,
+    "source_end_line": 107,
+    "id": "dev-012"
+  },
+  {
+    "category": "Deployment",
+    "question": "How can Gunicorn be configured to print access logs to stdout?",
+    "reference_answer": "Use --access-logfile=-.",
+    "source_document": "docs/deploying/gunicorn.rst",
+    "source_start_line": 68,
+    "source_end_line": 82,
+    "id": "dev-013"
+  },
+  {
+    "category": "app",
+    "question": "Which callbacks normally run while processing a response?",
+    "reference_answer": "Functions decorated with after_request.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 1441,
+    "source_end_line": 1459,
+    "id": "dev-014"
+  },
+  {
+    "category": "Routing and sessions",
+    "question": "What library supplies Flask signals?",
+    "reference_answer": "Blinker.",
+    "source_document": "docs/api.rst",
+    "source_start_line": 324,
+    "source_end_line": 338,
+    "id": "dev-015"
+  },
+  {
+    "category": "Architecture",
+    "question": "If two blueprints provide the same relative template path, which wins?",
+    "reference_answer": "The first registered blueprint.",
+    "source_document": "docs/blueprints.rst",
+    "source_start_line": 233,
+    "source_end_line": 247,
+    "id": "dev-016"
+  },
+  {
+    "category": "sessions",
+    "question": "What expiration date is returned for a browser-only session?",
+    "reference_answer": "None.",
+    "source_document": "src/flask/sessions.py",
+    "source_start_line": 223,
+    "source_end_line": 230,
+    "id": "dev-017"
+  },
+  {
+    "category": "testing",
+    "question": "How can FlaskCliRunner execute a CLI command for testing?",
+    "reference_answer": "Use invoke, which executes it in an isolated environment.",
+    "source_document": "src/flask/testing.py",
+    "source_start_line": 275,
+    "source_end_line": 293,
+    "id": "dev-018"
+  },
+  {
+    "category": "Deployment",
+    "question": "Does Gunicorn run natively on Windows according to the deployment guide?",
+    "reference_answer": "No; it can run under WSL.",
+    "source_document": "docs/deploying/gunicorn.rst",
+    "source_start_line": 5,
+    "source_end_line": 19,
+    "id": "dev-019"
+  },
+  {
+    "category": "app",
+    "question": "What does full_dispatch_request add to ordinary dispatch?",
+    "reference_answer": "Preprocessing, postprocessing, HTTP exception catching and error handling.",
+    "source_document": "src/flask/app.py",
+    "source_start_line": 1023,
+    "source_end_line": 1035,
+    "id": "dev-020"
+  }
+]
