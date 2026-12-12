@@ -9,3 +9,6 @@ data/repositories/
 data/indexes/
 *.faiss
 *.gguf
+
+/data/documents.json
+/data/chunks.json
