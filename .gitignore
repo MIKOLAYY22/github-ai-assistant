@@ -13,3 +13,4 @@ data/indexes/
 /data/documents.json
 /data/chunks.json
 .vscode/
+evaluation/results/test_checkpoint.json

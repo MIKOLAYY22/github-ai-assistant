@@ -1,0 +1,73 @@
+{
+  "review_status": "AI-assisted preliminary; human confirmation required",
+  "rubric": "Core expected facts, semantically equivalent wording accepted; materially incorrect added details/examples or missing required distinctions receive 0. Correct answer without exact wording accepted. Borderline cases marked. Retrieval misses are separate from answer correctness.",
+  "methods": {
+    "baseline": {
+      "n": 100,
+      "correct": 36,
+      "incorrect": 64,
+      "accuracy": 0.36,
+      "error_counts": {
+        "Incomplete Answer": 14,
+        "Wrong Entity": 16,
+        "Incorrect Fact": 26,
+        "Incorrect Example": 5,
+        "Unanswered": 3
+      },
+      "avg_response_time": 1.3245,
+      "citation_count": 0,
+      "wrong_with_document_hit": 0,
+      "wrong_without_document_hit": 0,
+      "wrong_with_line_hit": 0
+    },
+    "bm25": {
+      "n": 100,
+      "correct": 78,
+      "incorrect": 22,
+      "accuracy": 0.78,
+      "error_counts": {
+        "Incomplete Answer": 6,
+        "Wrong Entity": 6,
+        "Incorrect Fact": 8,
+        "Unanswered": 1,
+        "Incorrect Example": 1
+      },
+      "avg_response_time": 11.1299,
+      "citation_count": 19,
+      "wrong_with_document_hit": 15,
+      "wrong_without_document_hit": 7,
+      "wrong_with_line_hit": 10,
+      "hit_at_1": 0.53,
+      "line_hit_at_1": 0.46,
+      "hit_at_3": 0.81,
+      "line_hit_at_3": 0.72,
+      "hit_at_5": 0.87,
+      "line_hit_at_5": 0.81
+    },
+    "embedding": {
+      "n": 100,
+      "correct": 70,
+      "incorrect": 30,
+      "accuracy": 0.7,
+      "error_counts": {
+        "Contradictory Answer": 4,
+        "Wrong Entity": 7,
+        "Incomplete Answer": 6,
+        "Incorrect Fact": 9,
+        "Incorrect Example": 2,
+        "Unanswered": 2
+      },
+      "avg_response_time": 9.52224,
+      "citation_count": 11,
+      "wrong_with_document_hit": 16,
+      "wrong_without_document_hit": 14,
+      "wrong_with_line_hit": 11,
+      "hit_at_1": 0.4,
+      "line_hit_at_1": 0.33,
+      "hit_at_3": 0.67,
+      "line_hit_at_3": 0.58,
+      "hit_at_5": 0.76,
+      "line_hit_at_5": 0.66
+    }
+  }
+}
