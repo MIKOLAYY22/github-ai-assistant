@@ -1,0 +1,2602 @@
+[
+  {
+    "question": "How can a subset of settings matching a prefix be returned as a dictionary?",
+    "answer": "To return a subset of settings matching a prefix as a dictionary in a Flask application, you can use the `app.config.get_namespace()` method. This method allows you to retrieve all configuration keys that start with a specified prefix. Here's how you can use it:\n\n```python\nfrom flask import Flask\n\napp = Flask(__name__)\napp.config.update({\n    'DATABASE_URL': 'sqlite:///example.db',\n    'DATABASE_USER': 'admin',\n    'DATABASE_PASSWORD': 'secret',\n    'DEBUG': True\n})\n\n# Get all settings with the prefix 'DATABASE_'\ndatabase_settings = app.config.get_namespace('DATABASE_')\n\nprint(database_settings)\n```\n\nThis will output:\n\n```python\n{'DATABASE_URL': 'sqlite:///example.db', 'DATABASE_USER': 'admin', 'DATABASE_PASSWORD': 'secret'}\n```\n\nThe `get_namespace()` method is a convenient way to filter configuration settings based on a common prefix, making it easier to manage and access related settings together.",
+    "response_time": 4.666,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-001",
+    "category": "config",
+    "reference_answer": "Use Config.get_namespace.",
+    "source_document": "src/flask/config.py",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Factual error",
+    "review_note": "Incorrect example output: default get_namespace strips prefix and lowercases keys.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How can a subset of settings matching a prefix be returned as a dictionary?",
+    "method": "bm25",
+    "answer": "To return a subset of settings matching a prefix as a dictionary, you can use the `get_namespace` method of the Flask app's config object. This method allows you to specify a namespace prefix and returns a dictionary containing configuration options that match that prefix.\n\nHere's an example of how to use the `get_namespace` method:\n\n```python\nfrom flask import Flask\n\napp = Flask(__name__)\napp.config['IMAGE_STORE_TYPE'] = 'fs'\napp.config['IMAGE_STORE_PATH'] = '/var/app/images'\napp.config['IMAGE_STORE_BASE_URL'] = 'http://img.website.com'\n\n# Get a dictionary of configuration options that start with 'IMAGE_STORE_'\nimage_store_config = app.config.get_namespace('IMAGE_STORE_')\n\nprint(image_store_config)\n```\n\nThis will output:\n\n```python\n{\n    'type': 'fs',\n    'path': '/var/app/images',\n    'base_url': 'http://img.website.com'\n}\n```\n\nThe `get_namespace` method also allows you to specify whether the keys in the resulting dictionary should be lowercase and whether the keys should include the namespace prefix.",
+    "retrieval_time": 0.0064,
+    "generation_time": 14.579,
+    "response_time": 14.586,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/config.py",
+        "start_line": 301,
+        "end_line": 367,
+        "score": 25.678893860683353
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/patterns/viewdecorators.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 25.248740311245403
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/config.rst",
+        "start_line": 481,
+        "end_line": 560,
+        "score": 23.42103830834239
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/sansio/app.py",
+        "start_line": 301,
+        "end_line": 380,
+        "score": 23.388654664505435
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/api.rst",
+        "start_line": 601,
+        "end_line": 680,
+        "score": 23.362732178389965
+      }
+    ],
+    "id": "dev-001",
+    "category": "config",
+    "reference_answer": "Use Config.get_namespace.",
+    "source_document": "src/flask/config.py",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How can a subset of settings matching a prefix be returned as a dictionary?",
+    "method": "embedding",
+    "answer": "To return a subset of settings matching a prefix as a dictionary, you can use the `get_namespace` method of the Flask `Config` class. This method allows you to specify a namespace/prefix and returns a dictionary containing configuration options that match the specified prefix. You can also control whether the keys in the resulting dictionary should be lowercase and whether they should include the namespace.\n\nHere's an example of how to use the `get_namespace` method:\n\n```python\napp.config['IMAGE_STORE_TYPE'] = 'fs'\napp.config['IMAGE_STORE_PATH'] = '/var/app/images'\napp.config['IMAGE_STORE_BASE_URL'] = 'http://img.website.com'\n\nimage_store_config = app.config.get_namespace('IMAGE_STORE_')\n\n# image_store_config will be:\n# {\n#     'type': 'fs',\n#     'path': '/var/app/images',\n#     'base_url': 'http://img.website.com'\n# }\n```\n\nThis method is useful when configuration options map directly to keyword arguments in functions or class constructors, making it easier to manage and use configuration settings in your Flask application.",
+    "retrieval_time": 0.0165,
+    "generation_time": 13.916,
+    "response_time": 13.932,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/config.rst",
+        "start_line": 601,
+        "end_line": 680,
+        "score": 0.6998645067214966
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/config.py",
+        "start_line": 301,
+        "end_line": 367,
+        "score": 0.6817210912704468
+      },
+      {
+        "source_number": 3,
+        "file_path": "src/flask/config.py",
+        "start_line": 121,
+        "end_line": 200,
+        "score": 0.6683781147003174
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/config.rst",
+        "start_line": 541,
+        "end_line": 620,
+        "score": 0.6438902020454407
+      },
+      {
+        "source_number": 5,
+        "file_path": "src/flask/sansio/blueprints.py",
+        "start_line": 361,
+        "end_line": 440,
+        "score": 0.6363446712493896
+      }
+    ],
+    "id": "dev-001",
+    "category": "config",
+    "reference_answer": "Use Config.get_namespace.",
+    "source_document": "src/flask/config.py",
+    "correctness": 1,
+    "hit_at_1": 0,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What does a blueprint record before registration?",
+    "answer": "A blueprint in Flask records its name and the URL prefix before registration.",
+    "response_time": 0.476,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-002",
+    "category": "Architecture",
+    "reference_answer": "Operations to perform when registered on an application.",
+    "source_document": "docs/blueprints.rst",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Incomplete",
+    "review_note": "Does not identify deferred operations.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What does a blueprint record before registration?",
+    "method": "bm25",
+    "answer": "A blueprint records operations to execute when it is registered on an application. These operations include view functions, static files, templates, and other utilities. When a function is decorated with a blueprint, the blueprint records the intention of registering that function on the application when it is later registered. Additionally, it prefixes the endpoint of the function with the name of the blueprint.",
+    "retrieval_time": 0.0026,
+    "generation_time": 11.336,
+    "response_time": 11.339,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/blueprints.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 13.196249746998962
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/sansio/blueprints.py",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 12.010780709882303
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/blueprints.rst",
+        "start_line": 121,
+        "end_line": 200,
+        "score": 11.538920088303925
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/signals.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 10.734976414053447
+      },
+      {
+        "source_number": 5,
+        "file_path": "src/flask/sansio/blueprints.py",
+        "start_line": 121,
+        "end_line": 200,
+        "score": 10.121096268544076
+      }
+    ],
+    "id": "dev-002",
+    "category": "Architecture",
+    "reference_answer": "Operations to perform when registered on an application.",
+    "source_document": "docs/blueprints.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What does a blueprint record before registration?",
+    "method": "embedding",
+    "answer": "A blueprint records before registration by calling the `record` method with a `BlueprintSetupState` object. This method is decorated with `@setupmethod`, indicating it is a setup method for the blueprint. The `record` method is responsible for registering views and callbacks with the application. It also handles options passed during registration, such as `name_prefix` and `name`. If the blueprint is being registered for the first time, it sets `first_registration` to `True`. [Source 1]",
+    "retrieval_time": 0.0089,
+    "generation_time": 10.127,
+    "response_time": 10.136,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/sansio/blueprints.py",
+        "start_line": 241,
+        "end_line": 320,
+        "score": 0.7242131233215332
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/sansio/blueprints.py",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 0.7134989500045776
+      },
+      {
+        "source_number": 3,
+        "file_path": "src/flask/sansio/blueprints.py",
+        "start_line": 121,
+        "end_line": 200,
+        "score": 0.7035472989082336
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/blueprints.rst",
+        "start_line": 121,
+        "end_line": 200,
+        "score": 0.6975300312042236
+      },
+      {
+        "source_number": 5,
+        "file_path": "tests/test_async.py",
+        "start_line": 121,
+        "end_line": 145,
+        "score": 0.6810128688812256
+      }
+    ],
+    "id": "dev-002",
+    "category": "Architecture",
+    "reference_answer": "Operations to perform when registered on an application.",
+    "source_document": "docs/blueprints.rst",
+    "correctness": 0,
+    "hit_at_1": 0,
+    "hit_at_3": 0,
+    "hit_at_5": 1,
+    "error_type": "incorrect_api",
+    "review_note": "record accepts a deferred function, not BlueprintSetupState; state is passed to the function later.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How does Flask finalize the return value of a view?",
+    "answer": "Flask finalizes the return value of a view by converting it into a response object. If the return value is already a response object, it is returned as is. If it is a string, Flask creates a response object with that string as the body and a default status code of 200. If it is a tuple, Flask creates a response object with the first element as the body, the second element as the status code, and the third element as the headers.",
+    "response_time": 2.114,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-003",
+    "category": "app",
+    "reference_answer": "Convert it to a response and invoke postprocessing.",
+    "source_document": "src/flask/app.py",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Incomplete",
+    "review_note": "Omits response postprocessing.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How does Flask finalize the return value of a view?",
+    "method": "bm25",
+    "answer": "Flask finalizes the return value of a view by converting it into a response object. The conversion logic is as follows:\n\n1. If a response object is returned directly, it is used as is.\n2. If a string is returned, it is converted into a response object with the string as the body, a 200 OK status, and a text/html mimetype.\n3. If a dict or list is returned, `jsonify` is called to convert it into a JSON response.\n4. If a tuple is returned, it can provide extra information such as status code and headers. The tuple must be in the form `(response, status)`, `(response, headers)`, or `(response, status, headers)`.\n5. If none of the above, Flask assumes the return value is a valid WSGI application and converts it into a response object.\n\nThis conversion ensures that the return value from a view function is always a response object, which can then be processed by the WSGI server to generate an HTTP response.",
+    "retrieval_time": 0.0035,
+    "generation_time": 15.459,
+    "response_time": 15.463,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/lifecycle.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 17.926602185873616
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/patterns/fileuploads.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 17.875282439906798
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/quickstart.rst",
+        "start_line": 601,
+        "end_line": 680,
+        "score": 17.336389928519353
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/blueprints.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 17.197005126193456
+      },
+      {
+        "source_number": 5,
+        "file_path": "src/flask/helpers.py",
+        "start_line": 121,
+        "end_line": 200,
+        "score": 17.049101703771733
+      }
+    ],
+    "id": "dev-003",
+    "category": "app",
+    "reference_answer": "Convert it to a response and invoke postprocessing.",
+    "source_document": "src/flask/app.py",
+    "correctness": 0,
+    "hit_at_1": 0,
+    "hit_at_3": 0,
+    "hit_at_5": 0,
+    "error_type": "Incomplete",
+    "review_note": "Omits response postprocessing.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How does Flask finalize the return value of a view?",
+    "method": "embedding",
+    "answer": "Flask finalizes the return value of a view by converting it into a response object. The conversion logic follows these steps:\n\n1. If the return value is a response object, it is returned directly.\n2. If it's a string, a response object is created with that data, a `200 OK` status code, and a `text/html` mimetype.\n3. If it's an iterator or generator returning strings or bytes, it is treated as a streaming response.\n4. If it's a dict or list, a response object is created using `jsonify`.\n5. If a tuple is returned, the items in the tuple can provide extra information. Such tuples must be in the form `(response, status)`, `(response, headers)`, or `(response, status, headers)`. The `status` value overrides the status code, and `headers` can be a list or dictionary of additional header values.\n6. If none of the above applies, Flask assumes the return value is a valid WSGI application and converts that into a response object.\n\nThis conversion ensures that the return value is always a response object, which can then be further manipulated or returned to the client [Source 2].",
+    "retrieval_time": 0.0109,
+    "generation_time": 12.084,
+    "response_time": 12.095,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "tests/test_views.py",
+        "start_line": 241,
+        "end_line": 271,
+        "score": 0.7558701634407043
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/quickstart.rst",
+        "start_line": 601,
+        "end_line": 680,
+        "score": 0.7467068433761597
+      },
+      {
+        "source_number": 3,
+        "file_path": "tests/test_views.py",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 0.7464259266853333
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/quickstart.rst",
+        "start_line": 661,
+        "end_line": 740,
+        "score": 0.7364843487739563
+      },
+      {
+        "source_number": 5,
+        "file_path": "tests/test_views.py",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 0.7349181175231934
+      }
+    ],
+    "id": "dev-003",
+    "category": "app",
+    "reference_answer": "Convert it to a response and invoke postprocessing.",
+    "source_document": "src/flask/app.py",
+    "correctness": 0,
+    "hit_at_1": 0,
+    "hit_at_3": 0,
+    "hit_at_5": 0,
+    "error_type": "Incomplete",
+    "review_note": "Omits response postprocessing.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Does loading a configuration class with from_object instantiate it?",
+    "answer": "Yes, loading a configuration class with `from_object` instantiates it.",
+    "response_time": 0.429,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-004",
+    "category": "Configuration",
+    "reference_answer": "No; instantiate it explicitly if needed.",
+    "source_document": "docs/config.rst",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Factual error",
+    "review_note": "Incorrectly says from_object instantiates class.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Does loading a configuration class with from_object instantiate it?",
+    "method": "bm25",
+    "answer": "No, loading a configuration class with `from_object` does not instantiate it. If you need to instantiate the class, such as to access a property, then you must do so before calling `from_object`.",
+    "retrieval_time": 0.0035,
+    "generation_time": 9.969,
+    "response_time": 9.972,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/config.rst",
+        "start_line": 661,
+        "end_line": 740,
+        "score": 21.957716637732595
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/config.py",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 19.102084031668497
+      },
+      {
+        "source_number": 3,
+        "file_path": "src/flask/config.py",
+        "start_line": 121,
+        "end_line": 200,
+        "score": 17.698067075343673
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/config.py",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 17.129709932152906
+      },
+      {
+        "source_number": 5,
+        "file_path": "src/flask/config.py",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 16.851392670969556
+      }
+    ],
+    "id": "dev-004",
+    "category": "Configuration",
+    "reference_answer": "No; instantiate it explicitly if needed.",
+    "source_document": "docs/config.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Does loading a configuration class with from_object instantiate it?",
+    "method": "embedding",
+    "answer": "No, loading a configuration class with `from_object` does not instantiate it. If you need to instantiate the class, such as to access a property, then you must do so before calling `from_object`.",
+    "retrieval_time": 0.0112,
+    "generation_time": 10.1,
+    "response_time": 10.112,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/config.py",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 0.700432538986206
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/config.py",
+        "start_line": 241,
+        "end_line": 320,
+        "score": 0.6919258236885071
+      },
+      {
+        "source_number": 3,
+        "file_path": "src/flask/views.py",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 0.6627539396286011
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/config.py",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 0.6621904969215393
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/config.rst",
+        "start_line": 661,
+        "end_line": 740,
+        "score": 0.6618975400924683
+      }
+    ],
+    "id": "dev-004",
+    "category": "Configuration",
+    "reference_answer": "No; instantiate it explicitly if needed.",
+    "source_document": "docs/config.rst",
+    "correctness": 1,
+    "hit_at_1": 0,
+    "hit_at_3": 0,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What does untag do?",
+    "answer": "Untag is a command used in Git to remove a tag from a repository. Tags are used to mark specific points in the commit history, such as releases or important milestones. When you untag a commit, you are essentially removing the reference to that tag, which can be useful if the tag was created in error or if you want to change the tag's name or reference.",
+    "response_time": 1.688,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-005",
+    "category": "tag",
+    "reference_answer": "Convert a tagged representation back to its original type.",
+    "source_document": "src/flask/json/tag.py",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Wrong entity",
+    "review_note": "Confuses Git tags or untag with recursive _untag_scan.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What does untag do?",
+    "method": "bm25",
+    "answer": "The `untag` method in the Flask repository is used to convert a tagged representation back to the original type. It checks if the input value is a dictionary and, if so, it recursively untags each item in the dictionary. Then, it calls the `untag` method to convert the dictionary itself. If the input value is a list, it recursively untags each item in the list. If the input value is not a dictionary or list, it returns the value as is. This method is useful for deserializing any tagged objects that were previously serialized using the `tag` method.",
+    "retrieval_time": 0.0018,
+    "generation_time": 9.95,
+    "response_time": 9.952,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/json/tag.py",
+        "start_line": 301,
+        "end_line": 327,
+        "score": 11.355765961923815
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/json/tag.py",
+        "start_line": 241,
+        "end_line": 320,
+        "score": 10.532707047357292
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/patterns/caching.rst",
+        "start_line": 1,
+        "end_line": 16,
+        "score": 7.78002657623208
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/patterns/fileuploads.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 7.387310241641108
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/design.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 7.100520115984574
+      }
+    ],
+    "id": "dev-005",
+    "category": "tag",
+    "reference_answer": "Convert a tagged representation back to its original type.",
+    "source_document": "src/flask/json/tag.py",
+    "correctness": 0,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": "Factual error",
+    "review_note": "Confuses Git tags or untag with recursive _untag_scan.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What does untag do?",
+    "method": "embedding",
+    "answer": "The `untag` method in the `TaggedJSONSerializer` class is responsible for converting a tagged representation back to the original type. It checks if the input value is a dictionary and, if so, recursively untags each item. If the input value is a dictionary with a single key, it untags the value associated with that key using the corresponding tag from the `tags` dictionary. If the input value is not a dictionary, it returns the value as is. This method ensures that any tagged objects are properly deserialized back to their original types when loading data from a JSON string.",
+    "retrieval_time": 0.009,
+    "generation_time": 6.43,
+    "response_time": 6.439,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/json/tag.py",
+        "start_line": 301,
+        "end_line": 327,
+        "score": 0.610994815826416
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/json/tag.py",
+        "start_line": 241,
+        "end_line": 320,
+        "score": 0.5852141976356506
+      },
+      {
+        "source_number": 3,
+        "file_path": "src/flask/json/tag.py",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 0.5620748400688171
+      },
+      {
+        "source_number": 4,
+        "file_path": "tests/test_json_tag.py",
+        "start_line": 61,
+        "end_line": 86,
+        "score": 0.5404963493347168
+      },
+      {
+        "source_number": 5,
+        "file_path": "src/flask/app.py",
+        "start_line": 541,
+        "end_line": 620,
+        "score": 0.5214655995368958
+      }
+    ],
+    "id": "dev-005",
+    "category": "tag",
+    "reference_answer": "Convert a tagged representation back to its original type.",
+    "source_document": "src/flask/json/tag.py",
+    "correctness": 0,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": "Factual error",
+    "review_note": "Confuses Git tags or untag with recursive _untag_scan.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What happens on repeated calls to get_flashed_messages in a single request?",
+    "answer": "On repeated calls to `get_flashed_messages` in a single request, the messages are consumed and not re-flashed. The first call to `get_flashed_messages` retrieves and removes all flashed messages from the session. Subsequent calls within the same request will return an empty list because there are no messages left to retrieve.",
+    "response_time": 1.501,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-006",
+    "category": "helpers",
+    "reference_answer": "The same messages are returned.",
+    "source_document": "src/flask/helpers.py",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Factual error",
+    "review_note": "Incorrect or contradictory claim that repeated calls return an empty list.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What happens on repeated calls to get_flashed_messages in a single request?",
+    "method": "bm25",
+    "answer": "On repeated calls to `get_flashed_messages` in a single request, the function returns the same messages. This is because the messages are pulled from the session and then removed from the session to prevent them from being displayed again in subsequent requests. Therefore, further calls within the same request will return an empty list.",
+    "retrieval_time": 0.0035,
+    "generation_time": 9.162,
+    "response_time": 9.166,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/patterns/lazyloading.rst",
+        "start_line": 61,
+        "end_line": 109,
+        "score": 17.271071368657815
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/json/__init__.py",
+        "start_line": 121,
+        "end_line": 170,
+        "score": 15.325379018756427
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/patterns/deferredcallbacks.rst",
+        "start_line": 1,
+        "end_line": 44,
+        "score": 14.589127031595241
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/signals.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 14.47604737423122
+      },
+      {
+        "source_number": 5,
+        "file_path": "src/flask/helpers.py",
+        "start_line": 301,
+        "end_line": 380,
+        "score": 14.357511301086628
+      }
+    ],
+    "id": "dev-006",
+    "category": "helpers",
+    "reference_answer": "The same messages are returned.",
+    "source_document": "src/flask/helpers.py",
+    "correctness": 0,
+    "hit_at_1": 0,
+    "hit_at_3": 0,
+    "hit_at_5": 1,
+    "error_type": "Contradiction",
+    "review_note": "Incorrect or contradictory claim that repeated calls return an empty list.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What happens on repeated calls to get_flashed_messages in a single request?",
+    "method": "embedding",
+    "answer": "On repeated calls to `get_flashed_messages` in a single request, the messages are consumed and not re-accessible. The first call to `get_flashed_messages` retrieves and removes all flashed messages from the session. Subsequent calls within the same request will return an empty list, as the messages have already been accessed and removed. This behavior ensures that each message is shown only once to the user.",
+    "retrieval_time": 0.0104,
+    "generation_time": 9.155,
+    "response_time": 9.165,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/patterns/flashing.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 0.7218714356422424
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/patterns/flashing.rst",
+        "start_line": 121,
+        "end_line": 148,
+        "score": 0.7007831335067749
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/quickstart.rst",
+        "start_line": 781,
+        "end_line": 858,
+        "score": 0.6922733187675476
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/tutorial/templates.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 0.6684263348579407
+      },
+      {
+        "source_number": 5,
+        "file_path": "tests/test_basic.py",
+        "start_line": 601,
+        "end_line": 680,
+        "score": 0.6626625061035156
+      }
+    ],
+    "id": "dev-006",
+    "category": "helpers",
+    "reference_answer": "The same messages are returned.",
+    "source_document": "src/flask/helpers.py",
+    "correctness": 0,
+    "hit_at_1": 0,
+    "hit_at_3": 0,
+    "hit_at_5": 0,
+    "error_type": "Factual error",
+    "review_note": "Incorrect or contradictory claim that repeated calls return an empty list.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What happens to exceptions when testing mode is enabled?",
+    "answer": "When testing mode is enabled in a Flask application, exceptions are not automatically propagated to the browser. Instead, Flask provides a debugger that allows developers to interactively debug the application directly from the browser. This means that exceptions are not shown as a traceback in the browser, but rather as a debugger interface that allows you to inspect the state of the application at the time of the exception. This is done to prevent sensitive information from being exposed in a production environment.",
+    "response_time": 1.951,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-007",
+    "category": "Configuration",
+    "reference_answer": "They propagate rather than being handled by application error handlers.",
+    "source_document": "docs/config.rst",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Factual error",
+    "review_note": "Confuses testing mode with debugger behavior.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What happens to exceptions when testing mode is enabled?",
+    "method": "bm25",
+    "answer": "When testing mode is enabled, exceptions are propagated rather than handled by the app's error handlers. This means that if an unhandled exception occurs, it will not be caught and handled by Flask's error handling mechanism, but instead, it will be propagated up the call stack, allowing you to see the full traceback and debug the issue more easily. This is useful during testing to ensure that all exceptions are properly handled and that the application behaves as expected under error conditions.",
+    "retrieval_time": 0.0036,
+    "generation_time": 11.919,
+    "response_time": 11.922,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/config.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 18.579475014555364
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/config.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 15.903254802376573
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/api.rst",
+        "start_line": 361,
+        "end_line": 440,
+        "score": 14.643954501214472
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/sansio/app.py",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 14.332150573274657
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/config.rst",
+        "start_line": 301,
+        "end_line": 380,
+        "score": 14.279579355429954
+      }
+    ],
+    "id": "dev-007",
+    "category": "Configuration",
+    "reference_answer": "They propagate rather than being handled by application error handlers.",
+    "source_document": "docs/config.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What happens to exceptions when testing mode is enabled?",
+    "method": "embedding",
+    "answer": "When testing mode is enabled, exceptions are propagated rather than being handled by the app's error handlers. This allows extensions and the application to change their behavior to facilitate easier testing. [Source 1]",
+    "retrieval_time": 0.0099,
+    "generation_time": 7.158,
+    "response_time": 7.168,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/config.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 0.6794880032539368
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/app.py",
+        "start_line": 781,
+        "end_line": 860,
+        "score": 0.6780369281768799
+      },
+      {
+        "source_number": 3,
+        "file_path": "tests/test_subclassing.py",
+        "start_line": 1,
+        "end_line": 21,
+        "score": 0.6651431322097778
+      },
+      {
+        "source_number": 4,
+        "file_path": "tests/test_basic.py",
+        "start_line": 1021,
+        "end_line": 1100,
+        "score": 0.6611247062683105
+      },
+      {
+        "source_number": 5,
+        "file_path": "CHANGES.rst",
+        "start_line": 1381,
+        "end_line": 1460,
+        "score": 0.6597561836242676
+      }
+    ],
+    "id": "dev-007",
+    "category": "Configuration",
+    "reference_answer": "They propagate rather than being handled by application error handlers.",
+    "source_document": "docs/config.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Does a blueprint before_app_request callback run only for its own views?",
+    "answer": "A blueprint before_app_request callback runs for all views registered with that blueprint, not just its own views.",
+    "response_time": 0.629,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-008",
+    "category": "blueprints",
+    "reference_answer": "No; it runs before every request.",
+    "source_document": "src/flask/sansio/blueprints.py",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Factual error",
+    "review_note": "Incorrect scope of before_app_request.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Does a blueprint before_app_request callback run only for its own views?",
+    "method": "bm25",
+    "answer": "Yes, a `before_app_request` callback registered on a blueprint runs only for requests handled by that blueprint. If you want to register a callback that runs for all requests, including those handled by other blueprints, you should use `before_request` on the app object instead.",
+    "retrieval_time": 0.0037,
+    "generation_time": 12.984,
+    "response_time": 12.988,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/sansio/scaffold.py",
+        "start_line": 541,
+        "end_line": 620,
+        "score": 15.19544455094995
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/tutorial/views.rst",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 14.462982119059575
+      },
+      {
+        "source_number": 3,
+        "file_path": "CHANGES.rst",
+        "start_line": 1441,
+        "end_line": 1520,
+        "score": 13.999913662394434
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/sansio/scaffold.py",
+        "start_line": 481,
+        "end_line": 560,
+        "score": 13.94146624662036
+      },
+      {
+        "source_number": 5,
+        "file_path": "src/flask/sansio/blueprints.py",
+        "start_line": 241,
+        "end_line": 320,
+        "score": 13.758772226452662
+      }
+    ],
+    "id": "dev-008",
+    "category": "blueprints",
+    "reference_answer": "No; it runs before every request.",
+    "source_document": "src/flask/sansio/blueprints.py",
+    "correctness": 0,
+    "hit_at_1": 0,
+    "hit_at_3": 0,
+    "hit_at_5": 1,
+    "error_type": "Scope confusion",
+    "review_note": "Incorrect scope of before_app_request.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Does a blueprint before_app_request callback run only for its own views?",
+    "method": "embedding",
+    "answer": "Yes, a `before_app_request` callback registered on a blueprint runs only for requests that the blueprint handles. This means it does not run for requests handled by other blueprints or the main application.",
+    "retrieval_time": 0.0136,
+    "generation_time": 9.421,
+    "response_time": 9.435,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/sansio/scaffold.py",
+        "start_line": 481,
+        "end_line": 560,
+        "score": 0.7783874273300171
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/sansio/scaffold.py",
+        "start_line": 541,
+        "end_line": 620,
+        "score": 0.7749544382095337
+      },
+      {
+        "source_number": 3,
+        "file_path": "tests/test_async.py",
+        "start_line": 121,
+        "end_line": 145,
+        "score": 0.7381452322006226
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/sansio/blueprints.py",
+        "start_line": 121,
+        "end_line": 200,
+        "score": 0.7267768383026123
+      },
+      {
+        "source_number": 5,
+        "file_path": "src/flask/wrappers.py",
+        "start_line": 181,
+        "end_line": 255,
+        "score": 0.7113879323005676
+      }
+    ],
+    "id": "dev-008",
+    "category": "blueprints",
+    "reference_answer": "No; it runs before every request.",
+    "source_document": "src/flask/sansio/blueprints.py",
+    "correctness": 0,
+    "hit_at_1": 0,
+    "hit_at_3": 0,
+    "hit_at_5": 1,
+    "error_type": "Scope confusion",
+    "review_note": "Incorrect scope of before_app_request.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Which two options disable the built-in debugger and reloader when using an external debugger?",
+    "answer": "To disable the built-in debugger and reloader when using an external debugger in Flask, you should set the following options:\n\n1. `debug=False`\n2. `use_reloader=False`\n\nThese settings ensure that Flask does not start its own debugger and reloader, allowing you to use an external debugger for better performance and more features.",
+    "response_time": 1.568,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-009",
+    "category": "Debugging",
+    "reference_answer": "--no-debugger and --no-reload.",
+    "source_document": "docs/debugging.rst",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Factual error",
+    "review_note": "Incorrect debugger options.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Which two options disable the built-in debugger and reloader when using an external debugger?",
+    "method": "bm25",
+    "answer": "To disable the built-in debugger and reloader when using an external debugger, you should use the following options:\n\n1. `--no-debugger`\n2. `--no-reload`\n\nThese options can be passed to the `flask run` command to ensure that the built-in debugger and reloader do not interfere with the external debugger.",
+    "retrieval_time": 0.0028,
+    "generation_time": 10.183,
+    "response_time": 10.185,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/debugging.rst",
+        "start_line": 61,
+        "end_line": 99,
+        "score": 40.87537620082754
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/debugging.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 39.69428620231191
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/cli.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 29.833347707960932
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/cli.py",
+        "start_line": 841,
+        "end_line": 920,
+        "score": 29.589447284659602
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/server.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 28.549953390410753
+      }
+    ],
+    "id": "dev-009",
+    "category": "Debugging",
+    "reference_answer": "--no-debugger and --no-reload.",
+    "source_document": "docs/debugging.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Which two options disable the built-in debugger and reloader when using an external debugger?",
+    "method": "embedding",
+    "answer": "To disable the built-in debugger and reloader when using an external debugger, you should use the following options:\n\n1. `--no-debugger`\n2. `--no-reload`\n\nThese options can be passed to the `flask run` command or set in the `app.run()` method in Python code.",
+    "retrieval_time": 0.0109,
+    "generation_time": 8.741,
+    "response_time": 8.752,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/debugging.rst",
+        "start_line": 61,
+        "end_line": 99,
+        "score": 0.7931376695632935
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/cli.py",
+        "start_line": 901,
+        "end_line": 980,
+        "score": 0.7201696634292603
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/debugging.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 0.6872988939285278
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/app.py",
+        "start_line": 661,
+        "end_line": 740,
+        "score": 0.6721614599227905
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/quickstart.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 0.6449481248855591
+      }
+    ],
+    "id": "dev-009",
+    "category": "Debugging",
+    "reference_answer": "--no-debugger and --no-reload.",
+    "source_document": "docs/debugging.rst",
+    "correctness": 0,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": "incorrect_api",
+    "review_note": "Correct CLI flags, but incorrectly claims those flags can be set in app.run; Python uses use_debugger=False and use_reloader=False.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How can an application context be pushed manually during initialization?",
+    "answer": "To manually push an application context during initialization in a Flask application, you can use the `app.app_context()` method. This method returns a context manager that you can use to push the application context onto the stack. Here's an example:\n\n```python\nfrom flask import Flask\n\napp = Flask(__name__)\n\n# Manually push the application context\nwith app.app_context():\n    # Your code that requires the application context\n    pass\n```\n\nThis ensures that the application context is available for the duration of the block, allowing you to access application-specific configurations and other resources.",
+    "response_time": 2.602,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-010",
+    "category": "Architecture",
+    "reference_answer": "Use with app.app_context().",
+    "source_document": "docs/appcontext.rst",
+    "correctness": 1,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How can an application context be pushed manually during initialization?",
+    "method": "bm25",
+    "answer": "To manually push an application context during initialization, you can use the `app.app_context()` method within a `with` block. This ensures that the application context is active during the setup process, allowing you to access context-aware objects like `current_app` and `g`.\n\nHere's an example:\n\n```python\ndef create_app():\n    app = Flask(__name__)\n\n    with app.app_context():\n        init_db()  # Example function that uses current_app and g\n\n    return app\n```\n\nIn this example, `init_db()` can safely use `current_app` and `g` because the application context is pushed during the `create_app` function. This pattern is useful for initializing extensions or setting up application-specific data that requires access to the current application context.",
+    "retrieval_time": 0.0021,
+    "generation_time": 12.968,
+    "response_time": 12.971,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/appcontext.rst",
+        "start_line": 121,
+        "end_line": 187,
+        "score": 18.41381465828126
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/app.py",
+        "start_line": 1501,
+        "end_line": 1580,
+        "score": 18.401502648004517
+      },
+      {
+        "source_number": 3,
+        "file_path": "src/flask/ctx.py",
+        "start_line": 241,
+        "end_line": 320,
+        "score": 16.92606359103716
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/appcontext.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 15.064975169091369
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/extensions.rst",
+        "start_line": 1,
+        "end_line": 48,
+        "score": 14.321845303933593
+      }
+    ],
+    "id": "dev-010",
+    "category": "Architecture",
+    "reference_answer": "Use with app.app_context().",
+    "source_document": "docs/appcontext.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How can an application context be pushed manually during initialization?",
+    "method": "embedding",
+    "answer": "To push an application context manually during initialization, you can use the `app.app_context()` method within a `with` block. This ensures that the context is properly set up and torn down. Here's an example:\n\n```python\ndef create_app():\n    app = Flask(__name__)\n\n    with app.app_context():\n        init_db()\n\n    return app\n```\n\nIn this example, `init_db()` is called within the application context, ensuring that any resources or configurations needed for the database initialization are available. This pattern is useful when you need to perform setup tasks that require access to the application context.",
+    "retrieval_time": 0.0113,
+    "generation_time": 11.081,
+    "response_time": 11.092,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/ctx.py",
+        "start_line": 421,
+        "end_line": 500,
+        "score": 0.7350640892982483
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/ctx.py",
+        "start_line": 241,
+        "end_line": 320,
+        "score": 0.722271203994751
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/appcontext.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 0.7065682411193848
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/appcontext.rst",
+        "start_line": 121,
+        "end_line": 187,
+        "score": 0.6979313492774963
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/shell.rst",
+        "start_line": 61,
+        "end_line": 81,
+        "score": 0.6907625794410706
+      }
+    ],
+    "id": "dev-010",
+    "category": "Architecture",
+    "reference_answer": "Use with app.app_context().",
+    "source_document": "docs/appcontext.rst",
+    "correctness": 1,
+    "hit_at_1": 0,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What other cookie setting is implicitly enabled when partitioned cookies are enabled?",
+    "answer": "When partitioned cookies are enabled in the Flask repository, the `SameSite` attribute of cookies is implicitly set to `Lax`. This setting helps to mitigate cross-site request forgery (CSRF) attacks by restricting the scope of cookies in cross-site requests.",
+    "response_time": 1.255,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-011",
+    "category": "Configuration",
+    "reference_answer": "SESSION_COOKIE_SECURE.",
+    "source_document": "docs/config.rst",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Factual error",
+    "review_note": "Incorrect cookie setting.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What other cookie setting is implicitly enabled when partitioned cookies are enabled?",
+    "method": "bm25",
+    "answer": "When partitioned cookies are enabled using the `SESSION_COOKIE_PARTITIONED` setting, the `SESSION_COOKIE_SECURE` setting is implicitly enabled as well. This is because partitioned cookies are only valid when served over HTTPS, and enabling `SESSION_COOKIE_SECURE` ensures that cookies are only sent over secure connections.",
+    "retrieval_time": 0.0048,
+    "generation_time": 11.325,
+    "response_time": 11.33,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/config.rst",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 25.86419940483301
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/sansio/app.py",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 20.566904412479847
+      },
+      {
+        "source_number": 3,
+        "file_path": "src/flask/sessions.py",
+        "start_line": 301,
+        "end_line": 380,
+        "score": 20.466020249074703
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/config.rst",
+        "start_line": 241,
+        "end_line": 320,
+        "score": 20.135625930859863
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/config.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 19.109021477972213
+      }
+    ],
+    "id": "dev-011",
+    "category": "Configuration",
+    "reference_answer": "SESSION_COOKIE_SECURE.",
+    "source_document": "docs/config.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What other cookie setting is implicitly enabled when partitioned cookies are enabled?",
+    "method": "embedding",
+    "answer": "When partitioned cookies are enabled, the `SESSION_COOKIE_SECURE` setting is implicitly enabled as well. This is because partitioned cookies are only valid when served over HTTPS. [Source 2]",
+    "retrieval_time": 0.0141,
+    "generation_time": 9.742,
+    "response_time": 9.756,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/sessions.py",
+        "start_line": 361,
+        "end_line": 385,
+        "score": 0.7321988940238953
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/config.rst",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 0.7018033266067505
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/web-security.rst",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 0.6854766607284546
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/sessions.py",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 0.6851096153259277
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/web-security.rst",
+        "start_line": 241,
+        "end_line": 316,
+        "score": 0.6753964424133301
+      }
+    ],
+    "id": "dev-011",
+    "category": "Configuration",
+    "reference_answer": "SESSION_COOKIE_SECURE.",
+    "source_document": "docs/config.rst",
+    "correctness": 1,
+    "hit_at_1": 0,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Which method should an extension use to support both synchronous and async views?",
+    "answer": "An extension should use the `@app.view_decorator` method to support both synchronous and async views.",
+    "response_time": 0.568,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-012",
+    "category": "Async",
+    "reference_answer": "Flask.ensure_sync.",
+    "source_document": "docs/async-await.rst",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Factual error",
+    "review_note": "Incorrect method name.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Which method should an extension use to support both synchronous and async views?",
+    "method": "bm25",
+    "answer": "An extension should use the `ensure_sync` method to support both synchronous and async views. This method ensures that the function is synchronous for WSGI workers, wrapping `async def` functions to run and wait for the response.",
+    "retrieval_time": 0.0056,
+    "generation_time": 10.563,
+    "response_time": 10.569,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/async-await.rst",
+        "start_line": 61,
+        "end_line": 119,
+        "score": 27.497863614872845
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/async-await.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 23.7087029619066
+      },
+      {
+        "source_number": 3,
+        "file_path": "src/flask/app.py",
+        "start_line": 1081,
+        "end_line": 1160,
+        "score": 22.502264946323216
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/extensiondev.rst",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 20.91664911967768
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/extensiondev.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 19.79581276213834
+      }
+    ],
+    "id": "dev-012",
+    "category": "Async",
+    "reference_answer": "Flask.ensure_sync.",
+    "source_document": "docs/async-await.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Which method should an extension use to support both synchronous and async views?",
+    "method": "embedding",
+    "answer": "An extension should use the `flask.Flask.ensure_sync` method to support both synchronous and async views. This method ensures that synchronous functions are returned as-is, while async functions are wrapped to run and wait for the response. For example:\n\n```python\ndef extension(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        ...  # Extension logic\n        return current_app.ensure_sync(func)(*args, **kwargs)\n\n    return wrapper\n```\n\nThis approach allows the extension to work seamlessly with both synchronous and async views in Flask applications.",
+    "retrieval_time": 0.012,
+    "generation_time": 5.758,
+    "response_time": 5.77,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/async-await.rst",
+        "start_line": 61,
+        "end_line": 119,
+        "score": 0.7101408243179321
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/async-await.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 0.7001732587814331
+      },
+      {
+        "source_number": 3,
+        "file_path": "src/flask/app.py",
+        "start_line": 1081,
+        "end_line": 1160,
+        "score": 0.6942576169967651
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/design.rst",
+        "start_line": 181,
+        "end_line": 229,
+        "score": 0.6741384267807007
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/gevent.rst",
+        "start_line": 61,
+        "end_line": 125,
+        "score": 0.669148325920105
+      }
+    ],
+    "id": "dev-012",
+    "category": "Async",
+    "reference_answer": "Flask.ensure_sync.",
+    "source_document": "docs/async-await.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How can Gunicorn be configured to print access logs to stdout?",
+    "answer": "To configure Gunicorn to print access logs to stdout, you can use the `-ac` or `--access-logfile` option and set it to `-`. For example:\n\n```sh\ngunicorn -ac - myapp:app\n```\n\nThis will direct the access logs to the standard output.",
+    "response_time": 1.532,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-013",
+    "category": "Deployment",
+    "reference_answer": "Use --access-logfile=-.",
+    "source_document": "docs/deploying/gunicorn.rst",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Invalid example",
+    "review_note": "Does not adequately match reference.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How can Gunicorn be configured to print access logs to stdout?",
+    "method": "bm25",
+    "answer": "To configure Gunicorn to print access logs to stdout, you can use the `--access-logfile=-` option. This will direct the access logs to the standard output, allowing you to see them in the terminal where Gunicorn is running.",
+    "retrieval_time": 0.0041,
+    "generation_time": 9.315,
+    "response_time": 9.319,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/deploying/gunicorn.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 31.617707470570313
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/deploying/gunicorn.rst",
+        "start_line": 61,
+        "end_line": 116,
+        "score": 29.81037057558749
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/patterns/sqlite3.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 18.053650755612107
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/deploying/mod_wsgi.rst",
+        "start_line": 61,
+        "end_line": 94,
+        "score": 17.634744100366426
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/deploying/waitress.rst",
+        "start_line": 1,
+        "end_line": 75,
+        "score": 16.92151975497175
+      }
+    ],
+    "id": "dev-013",
+    "category": "Deployment",
+    "reference_answer": "Use --access-logfile=-.",
+    "source_document": "docs/deploying/gunicorn.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How can Gunicorn be configured to print access logs to stdout?",
+    "method": "embedding",
+    "answer": "To configure Gunicorn to print access logs to stdout, you can use the `--access-logfile=-` option. This tells Gunicorn to output the access logs to the standard output stream, which is typically where you would see the logs when running the application in a terminal.",
+    "retrieval_time": 0.015,
+    "generation_time": 5.943,
+    "response_time": 5.958,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/deploying/gunicorn.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 0.6870651841163635
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/deploying/gunicorn.rst",
+        "start_line": 61,
+        "end_line": 116,
+        "score": 0.686700701713562
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/deploying/gevent.rst",
+        "start_line": 1,
+        "end_line": 76,
+        "score": 0.6017361283302307
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/logging.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 0.5851407051086426
+      },
+      {
+        "source_number": 5,
+        "file_path": "CHANGES.rst",
+        "start_line": 1621,
+        "end_line": 1667,
+        "score": 0.5744978785514832
+      }
+    ],
+    "id": "dev-013",
+    "category": "Deployment",
+    "reference_answer": "Use --access-logfile=-.",
+    "source_document": "docs/deploying/gunicorn.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Which callbacks normally run while processing a response?",
+    "answer": "In Flask, callbacks that normally run while processing a response include:\n\n1. **Before Request**: These functions run before the request is processed. They can modify the request object or perform some initial setup.\n2. **After Request**: These functions run after the request is processed but before the response is sent back to the client. They can modify the response object or perform some cleanup.\n3. **Teardown Request**: These functions run after the request is processed, regardless of whether an exception was raised or not. They are used for cleanup tasks that need to be performed after each request.\n\nThese callbacks are defined using decorators provided by Flask, such as `@app.before_request`, `@app.after_request`, and `@app.teardown_request`.",
+    "response_time": 3.338,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-014",
+    "category": "app",
+    "reference_answer": "Functions decorated with after_request.",
+    "source_document": "src/flask/app.py",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Scope confusion",
+    "review_note": "Confuses response processing with teardown or before-request callbacks.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Which callbacks normally run while processing a response?",
+    "method": "bm25",
+    "answer": "During the response processing in Flask, the following callbacks normally run:\n\n1. **teardown_request**: These callbacks are called after the request is processed but before the response is sent. They are useful for cleaning up resources that were used during the request.\n\n2. **teardown_appcontext**: These callbacks are called after the app context is popped. They are useful for cleaning up resources that were associated with the app context.\n\nThese callbacks are triggered automatically by Flask when the response is being processed. They are part of the request lifecycle and help in managing resources efficiently.",
+    "retrieval_time": 0.0026,
+    "generation_time": 10.889,
+    "response_time": 10.892,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/appcontext.rst",
+        "start_line": 121,
+        "end_line": 187,
+        "score": 12.784875456516222
+      },
+      {
+        "source_number": 2,
+        "file_path": "CHANGES.rst",
+        "start_line": 1321,
+        "end_line": 1400,
+        "score": 12.351357255108438
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/shell.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 11.387474367427163
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/patterns/celery.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 11.245454728785674
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/tutorial/tests.rst",
+        "start_line": 301,
+        "end_line": 380,
+        "score": 11.187813785863408
+      }
+    ],
+    "id": "dev-014",
+    "category": "app",
+    "reference_answer": "Functions decorated with after_request.",
+    "source_document": "src/flask/app.py",
+    "correctness": 0,
+    "hit_at_1": 0,
+    "hit_at_3": 0,
+    "hit_at_5": 0,
+    "error_type": "Wrong context",
+    "review_note": "Confuses response processing with teardown or before-request callbacks.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Which callbacks normally run while processing a response?",
+    "method": "embedding",
+    "answer": "During the response processing in Flask, the following callbacks normally run:\n\n1. **After Request Callbacks**: These are functions decorated with `@app.after_request`. They are called in reverse order of registration after the request is dispatched and the response is created. They can modify the response or replace it.\n\n2. **Teardown Request Callbacks**: These are functions decorated with `@app.teardown_request`. They are called after the request is dispatched and the response is finalized, right before the request context is popped. They are used to clean up resources that were needed by the request context.\n\n3. **Teardown App Context Callbacks**: These are functions decorated with `@app.teardown_appcontext`. They are called right before the application context is popped. They are used to clean up resources that were needed by the application context.\n\nThese callbacks are managed and executed by the `process_response` and `do_teardown_request` methods in the Flask application [Source 1].",
+    "retrieval_time": 0.0104,
+    "generation_time": 11.784,
+    "response_time": 11.794,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/app.py",
+        "start_line": 1441,
+        "end_line": 1520,
+        "score": 0.7309366464614868
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/patterns/deferredcallbacks.rst",
+        "start_line": 1,
+        "end_line": 44,
+        "score": 0.7300857305526733
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/shell.rst",
+        "start_line": 61,
+        "end_line": 81,
+        "score": 0.7006272077560425
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/app.py",
+        "start_line": 1381,
+        "end_line": 1460,
+        "score": 0.6979262828826904
+      },
+      {
+        "source_number": 5,
+        "file_path": "src/flask/app.py",
+        "start_line": 1021,
+        "end_line": 1100,
+        "score": 0.6964287161827087
+      }
+    ],
+    "id": "dev-014",
+    "category": "app",
+    "reference_answer": "Functions decorated with after_request.",
+    "source_document": "src/flask/app.py",
+    "correctness": 0,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": "Scope confusion",
+    "review_note": "Confuses response processing with teardown or before-request callbacks.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What library supplies Flask signals?",
+    "answer": "Flask signals are provided by the `blinker` library.",
+    "response_time": 0.362,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-015",
+    "category": "Routing and sessions",
+    "reference_answer": "Blinker.",
+    "source_document": "docs/api.rst",
+    "correctness": 1,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What library supplies Flask signals?",
+    "method": "bm25",
+    "answer": "Flask signals are supplied by the `Blinker`_ library.",
+    "retrieval_time": 0.0014,
+    "generation_time": 9.381,
+    "response_time": 9.383,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/signals.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 15.028340309597702
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/signals.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 12.69672021470791
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/api.rst",
+        "start_line": 301,
+        "end_line": 380,
+        "score": 11.707172954453837
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/__init__.py",
+        "start_line": 1,
+        "end_line": 39,
+        "score": 9.443395278073917
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/design.rst",
+        "start_line": 181,
+        "end_line": 229,
+        "score": 9.007388937666004
+      }
+    ],
+    "id": "dev-015",
+    "category": "Routing and sessions",
+    "reference_answer": "Blinker.",
+    "source_document": "docs/api.rst",
+    "correctness": 1,
+    "hit_at_1": 0,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What library supplies Flask signals?",
+    "method": "embedding",
+    "answer": "Flask signals are supplied by the `Blinker`_ library.",
+    "retrieval_time": 0.0121,
+    "generation_time": 8.91,
+    "response_time": 8.922,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/signals.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 0.7278828620910645
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/quickstart.rst",
+        "start_line": 781,
+        "end_line": 858,
+        "score": 0.7028668522834778
+      },
+      {
+        "source_number": 3,
+        "file_path": "CHANGES.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 0.6923904418945312
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/signals.py",
+        "start_line": 1,
+        "end_line": 17,
+        "score": 0.6913549900054932
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/lifecycle.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 0.6842693090438843
+      }
+    ],
+    "id": "dev-015",
+    "category": "Routing and sessions",
+    "reference_answer": "Blinker.",
+    "source_document": "docs/api.rst",
+    "correctness": 1,
+    "hit_at_1": 0,
+    "hit_at_3": 0,
+    "hit_at_5": 0,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "If two blueprints provide the same relative template path, which wins?",
+    "answer": "If two blueprints provide the same relative template path, the template from the blueprint that is registered later will take precedence.",
+    "response_time": 0.678,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-016",
+    "category": "Architecture",
+    "reference_answer": "The first registered blueprint.",
+    "source_document": "docs/blueprints.rst",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Factual error",
+    "review_note": "Incorrect registration order.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "If two blueprints provide the same relative template path, which wins?",
+    "method": "bm25",
+    "answer": "If two blueprints provide the same relative template path, the first blueprint registered takes precedence over the others.",
+    "retrieval_time": 0.0034,
+    "generation_time": 10.879,
+    "response_time": 10.882,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/blueprints.rst",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 21.92606397620517
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/blueprints.py",
+        "start_line": 61,
+        "end_line": 128,
+        "score": 17.220455712515143
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/blueprints.rst",
+        "start_line": 121,
+        "end_line": 200,
+        "score": 17.0916904838009
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/blueprints.rst",
+        "start_line": 241,
+        "end_line": 315,
+        "score": 16.678784282471295
+      },
+      {
+        "source_number": 5,
+        "file_path": "src/flask/app.py",
+        "start_line": 361,
+        "end_line": 440,
+        "score": 15.92807690187216
+      }
+    ],
+    "id": "dev-016",
+    "category": "Architecture",
+    "reference_answer": "The first registered blueprint.",
+    "source_document": "docs/blueprints.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "If two blueprints provide the same relative template path, which wins?",
+    "method": "embedding",
+    "answer": "If two blueprints provide the same relative template path, the template from the blueprint that is registered later will take precedence. This is because Flask uses the first match it finds when resolving template paths, and it does not merge template folders from different blueprints.",
+    "retrieval_time": 0.0139,
+    "generation_time": 10.505,
+    "response_time": 10.519,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/blueprints.rst",
+        "start_line": 121,
+        "end_line": 200,
+        "score": 0.7385133504867554
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/sansio/blueprints.py",
+        "start_line": 121,
+        "end_line": 200,
+        "score": 0.7142333388328552
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/blueprints.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 0.7018458843231201
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/debughelpers.py",
+        "start_line": 121,
+        "end_line": 179,
+        "score": 0.6950114369392395
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/blueprints.rst",
+        "start_line": 241,
+        "end_line": 315,
+        "score": 0.6937062740325928
+      }
+    ],
+    "id": "dev-016",
+    "category": "Architecture",
+    "reference_answer": "The first registered blueprint.",
+    "source_document": "docs/blueprints.rst",
+    "correctness": 0,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": "Factual error",
+    "review_note": "Incorrect registration order.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What expiration date is returned for a browser-only session?",
+    "answer": "The Flask repository does not specify an expiration date for a browser-only session. The expiration date for a session in Flask is determined by the `PERMANENT_SESSION_LIFETIME` configuration variable, which defaults to 31 days. However, this is a server-side setting and does not directly affect the browser's session cookie. The browser's session cookie will expire when the user closes the browser or when the session cookie is cleared by the user.",
+    "response_time": 2.056,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-017",
+    "category": "sessions",
+    "reference_answer": "None.",
+    "source_document": "src/flask/sessions.py",
+    "correctness": 1,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What expiration date is returned for a browser-only session?",
+    "method": "bm25",
+    "answer": "For a browser-only session, the `get_expiration_time` method returns `None`. This means the session is linked to the browser session and does not have an expiration date set.",
+    "retrieval_time": 0.0042,
+    "generation_time": 11.817,
+    "response_time": 11.822,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/sessions.py",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 18.406975148732716
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/web-security.rst",
+        "start_line": 241,
+        "end_line": 316,
+        "score": 18.03029100604708
+      },
+      {
+        "source_number": 3,
+        "file_path": "src/flask/sansio/app.py",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 16.704765683571885
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/config.rst",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 16.703748313394744
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/web-security.rst",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 16.469184518222683
+      }
+    ],
+    "id": "dev-017",
+    "category": "sessions",
+    "reference_answer": "None.",
+    "source_document": "src/flask/sessions.py",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What expiration date is returned for a browser-only session?",
+    "method": "embedding",
+    "answer": "For a browser-only session, the expiration date is set based on the `PERMANENT_SESSION_LIFETIME` configuration. If `session.permanent` is set to `True`, the cookie's expiration will be set to this number of seconds in the future. The default value for `PERMANENT_SESSION_LIFETIME` is `timedelta(days=31)`, which is 2678400 seconds. This means that if a session is marked as permanent, the cookie will expire after 31 days if not refreshed.",
+    "retrieval_time": 0.0135,
+    "generation_time": 11.201,
+    "response_time": 11.215,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "tests/test_basic.py",
+        "start_line": 421,
+        "end_line": 500,
+        "score": 0.735358476638794
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/web-security.rst",
+        "start_line": 241,
+        "end_line": 316,
+        "score": 0.7268805503845215
+      },
+      {
+        "source_number": 3,
+        "file_path": "src/flask/sessions.py",
+        "start_line": 361,
+        "end_line": 385,
+        "score": 0.7170337438583374
+      },
+      {
+        "source_number": 4,
+        "file_path": "CHANGES.rst",
+        "start_line": 361,
+        "end_line": 440,
+        "score": 0.7054569721221924
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/config.rst",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 0.6833692193031311
+      }
+    ],
+    "id": "dev-017",
+    "category": "sessions",
+    "reference_answer": "None.",
+    "source_document": "src/flask/sessions.py",
+    "correctness": 0,
+    "hit_at_1": 0,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": "Scope confusion",
+    "review_note": "Describes permanent rather than browser-only session.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How can FlaskCliRunner execute a CLI command for testing?",
+    "answer": "FlaskCliRunner is a utility provided by Flask for testing command-line interfaces (CLI) commands. To execute a CLI command for testing, you can use the `invoke` method of the FlaskCliRunner instance. This method takes the command name and any arguments as parameters and returns the result of the command execution.\n\nHere's a basic example of how to use FlaskCliRunner to execute a CLI command:\n\n```python\nfrom flask.cli import FlaskCliRunner\n\n# Assuming 'app' is your Flask application instance\nrunner = FlaskCliRunner(app=app)\n\n# Execute a CLI command\nresult = runner.invoke('command_name', ['arg1', 'arg2'])\n\n# Check the result\nif result.exit_code == 0:\n    print(\"Command executed successfully\")\n    print(\"Output:\", result.output)\nelse:\n    print(\"Command failed with exit code:\", result.exit_code)\n    print(\"Error:\", result.output)\n```\n\nIn this example, `'command_name'` is the name of the CLI command you want to execute, and `['arg1', 'arg2']` are the arguments to pass to the command. The `invoke` method returns a `Result` object that contains the output of the command and the exit code. You can use this information to assert the expected behavior of your CLI command in tests.",
+    "response_time": 6.054,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-018",
+    "category": "testing",
+    "reference_answer": "Use invoke, which executes it in an isolated environment.",
+    "source_document": "src/flask/testing.py",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Invalid example",
+    "review_note": "Omits isolation and gives incorrect runner import/example.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How can FlaskCliRunner execute a CLI command for testing?",
+    "method": "bm25",
+    "answer": "FlaskCliRunner executes a CLI command for testing by using the `invoke` method. This method takes a command object and arguments, and runs the command in an isolated environment. The runner captures the output in a Result object, which can be used to assert the expected behavior of the command. [Source 1]",
+    "retrieval_time": 0.0045,
+    "generation_time": 10.269,
+    "response_time": 10.273,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/testing.py",
+        "start_line": 241,
+        "end_line": 298,
+        "score": 21.547988813563354
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/testing.rst",
+        "start_line": 241,
+        "end_line": 318,
+        "score": 20.26461269507754
+      },
+      {
+        "source_number": 3,
+        "file_path": "src/flask/app.py",
+        "start_line": 781,
+        "end_line": 860,
+        "score": 18.83290960175645
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/testing.rst",
+        "start_line": 181,
+        "end_line": 260,
+        "score": 17.614534098618606
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/cli.rst",
+        "start_line": 301,
+        "end_line": 380,
+        "score": 16.671539060108117
+      }
+    ],
+    "id": "dev-018",
+    "category": "testing",
+    "reference_answer": "Use invoke, which executes it in an isolated environment.",
+    "source_document": "src/flask/testing.py",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "How can FlaskCliRunner execute a CLI command for testing?",
+    "method": "embedding",
+    "answer": "FlaskCliRunner executes a CLI command for testing by using the `invoke` method. This method takes a command object and arguments to invoke the command in an isolated environment. If the `obj` argument is not provided, it passes an instance of `ScriptInfo` that knows how to load the Flask app being tested. The `invoke` method returns a `Result` object containing the output and status of the command execution.",
+    "retrieval_time": 0.0143,
+    "generation_time": 8.337,
+    "response_time": 8.352,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/testing.rst",
+        "start_line": 241,
+        "end_line": 318,
+        "score": 0.7932144999504089
+      },
+      {
+        "source_number": 2,
+        "file_path": "tests/test_cli.py",
+        "start_line": 301,
+        "end_line": 380,
+        "score": 0.7421590089797974
+      },
+      {
+        "source_number": 3,
+        "file_path": "src/flask/testing.py",
+        "start_line": 241,
+        "end_line": 298,
+        "score": 0.7375082969665527
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/cli.rst",
+        "start_line": 361,
+        "end_line": 440,
+        "score": 0.7349236607551575
+      },
+      {
+        "source_number": 5,
+        "file_path": "examples/tutorial/tests/test_factory.py",
+        "start_line": 1,
+        "end_line": 12,
+        "score": 0.7349052429199219
+      }
+    ],
+    "id": "dev-018",
+    "category": "testing",
+    "reference_answer": "Use invoke, which executes it in an isolated environment.",
+    "source_document": "src/flask/testing.py",
+    "correctness": 1,
+    "hit_at_1": 0,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Does Gunicorn run natively on Windows according to the deployment guide?",
+    "answer": "No, Gunicorn does not run natively on Windows according to the deployment guide.",
+    "response_time": 0.593,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-019",
+    "category": "Deployment",
+    "reference_answer": "No; it can run under WSL.",
+    "source_document": "docs/deploying/gunicorn.rst",
+    "correctness": 1,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Does Gunicorn run natively on Windows according to the deployment guide?",
+    "method": "bm25",
+    "answer": "No, Gunicorn does not run natively on Windows according to the deployment guide. The guide states that \"It does not support Windows (but does run on WSL).\"",
+    "retrieval_time": 0.0074,
+    "generation_time": 10.026,
+    "response_time": 10.034,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/deploying/gunicorn.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 24.92116969720821
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/tutorial/deploy.rst",
+        "start_line": 61,
+        "end_line": 111,
+        "score": 17.57778941879065
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/deploying/gunicorn.rst",
+        "start_line": 61,
+        "end_line": 116,
+        "score": 16.752179958371478
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/server.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 14.873104908085342
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/cli.rst",
+        "start_line": 121,
+        "end_line": 200,
+        "score": 14.70409933141773
+      }
+    ],
+    "id": "dev-019",
+    "category": "Deployment",
+    "reference_answer": "No; it can run under WSL.",
+    "source_document": "docs/deploying/gunicorn.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "Does Gunicorn run natively on Windows according to the deployment guide?",
+    "method": "embedding",
+    "answer": "No, Gunicorn does not run natively on Windows according to the deployment guide. However, it does run on Windows under Windows Subsystem for Linux (WSL).",
+    "retrieval_time": 0.0157,
+    "generation_time": 4.957,
+    "response_time": 4.973,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "docs/deploying/gunicorn.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 0.7675909399986267
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/deploying/gunicorn.rst",
+        "start_line": 61,
+        "end_line": 116,
+        "score": 0.6345552206039429
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/deploying/gevent.rst",
+        "start_line": 1,
+        "end_line": 76,
+        "score": 0.6270040273666382
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/deploying/index.rst",
+        "start_line": 1,
+        "end_line": 78,
+        "score": 0.62469881772995
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/deploying/uwsgi.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 0.5788965225219727
+      }
+    ],
+    "id": "dev-019",
+    "category": "Deployment",
+    "reference_answer": "No; it can run under WSL.",
+    "source_document": "docs/deploying/gunicorn.rst",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Core answer matches reference; no material error identified in preliminary review.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What does full_dispatch_request add to ordinary dispatch?",
+    "answer": "`full_dispatch_request` in Flask adds several important steps to the request handling process beyond what is done by the ordinary `dispatch_request`. Specifically, it includes:\n\n1. **Preprocessing**: It calls `before_request` functions registered with the app.\n2. **Request Dispatching**: It dispatches the request to the appropriate view function.\n3. **Postprocessing**: It calls `after_request` functions registered with the app.\n4. **Error Handling**: It handles any exceptions raised during the request processing, calling `teardown_request` functions and returning an appropriate error response.\n\nThis comprehensive approach ensures that all necessary steps are taken to properly handle a request, from setup to teardown, and error handling.",
+    "response_time": 3.558,
+    "method": "baseline",
+    "sources": [],
+    "id": "dev-020",
+    "category": "app",
+    "reference_answer": "Preprocessing, postprocessing, HTTP exception catching and error handling.",
+    "source_document": "src/flask/app.py",
+    "correctness": 0,
+    "hit_at_1": null,
+    "hit_at_3": null,
+    "hit_at_5": null,
+    "error_type": "Scope confusion",
+    "review_note": "Incorrectly attributes teardown to full_dispatch_request.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What does full_dispatch_request add to ordinary dispatch?",
+    "method": "bm25",
+    "answer": "`full_dispatch_request` adds several important features to ordinary dispatch:\n\n1. **Request Preprocessing**: It handles any request preprocessing that needs to occur before the actual view function is called.\n2. **Error Handling**: It catches exceptions that occur during the request dispatching process and handles them appropriately.\n3. **Postprocessing**: It performs any necessary postprocessing after the view function has been called and the response has been generated.\n4. **HTTP Exception Catching**: It catches HTTP exceptions and handles them using the appropriate error handler.\n5. **Error Handling**: It ensures that errors are logged and handled gracefully, providing a better user experience by returning appropriate error responses.\n\nThis method encapsulates the entire request handling process, making it easier to manage and extend Flask applications.",
+    "retrieval_time": 0.0061,
+    "generation_time": 14.074,
+    "response_time": 14.08,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/app.py",
+        "start_line": 961,
+        "end_line": 1040,
+        "score": 14.500785113938566
+      },
+      {
+        "source_number": 2,
+        "file_path": "src/flask/app.py",
+        "start_line": 1621,
+        "end_line": 1686,
+        "score": 11.96955442998891
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/config.rst",
+        "start_line": 241,
+        "end_line": 320,
+        "score": 11.36067138568627
+      },
+      {
+        "source_number": 4,
+        "file_path": "docs/patterns/appdispatch.rst",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 9.267215482529842
+      },
+      {
+        "source_number": 5,
+        "file_path": "docs/design.rst",
+        "start_line": 121,
+        "end_line": 200,
+        "score": 8.964327128769112
+      }
+    ],
+    "id": "dev-020",
+    "category": "app",
+    "reference_answer": "Preprocessing, postprocessing, HTTP exception catching and error handling.",
+    "source_document": "src/flask/app.py",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Includes all four reference elements and no longer claims dispatch calls teardown. Logging is an overgeneralization; core answer accepted.",
+    "review_status": "AI-assisted provisional; human verification required"
+  },
+  {
+    "question": "What does full_dispatch_request add to ordinary dispatch?",
+    "method": "embedding",
+    "answer": "`full_dispatch_request` adds several important features to ordinary dispatch in Flask:\n\n1. **Request Preprocessing**: It calls `preprocess_request` to perform any necessary preprocessing on the request before dispatching it to the view function.\n\n2. **Error Handling**: It includes comprehensive error handling. If an exception occurs during request dispatching or while handling an error, it calls `handle_user_exception` to manage the exception appropriately.\n\n3. **Postprocessing**: After the view function is called and returns a response, it calls `process_response` to perform any necessary postprocessing on the response.\n\n4. **Request Finalization**: Finally, it calls `finalize_request` to finalize the response, which includes making the response object and sending signals.\n\n5. **Deprecation Warnings**: It issues deprecation warnings for certain methods, guiding developers to use newer, recommended practices.\n\nThese steps ensure that the request is handled robustly, with proper error management and postprocessing, making `full_dispatch_request` a crucial part of Flask's request handling mechanism.",
+    "retrieval_time": 0.0168,
+    "generation_time": 14.214,
+    "response_time": 14.231,
+    "sources": [
+      {
+        "source_number": 1,
+        "file_path": "src/flask/app.py",
+        "start_line": 1021,
+        "end_line": 1100,
+        "score": 0.680054247379303
+      },
+      {
+        "source_number": 2,
+        "file_path": "docs/patterns/appdispatch.rst",
+        "start_line": 1,
+        "end_line": 80,
+        "score": 0.6289931535720825
+      },
+      {
+        "source_number": 3,
+        "file_path": "docs/config.rst",
+        "start_line": 301,
+        "end_line": 380,
+        "score": 0.6262263059616089
+      },
+      {
+        "source_number": 4,
+        "file_path": "src/flask/debughelpers.py",
+        "start_line": 61,
+        "end_line": 140,
+        "score": 0.612021803855896
+      },
+      {
+        "source_number": 5,
+        "file_path": "CHANGES.rst",
+        "start_line": 1621,
+        "end_line": 1667,
+        "score": 0.6082032918930054
+      }
+    ],
+    "id": "dev-020",
+    "category": "app",
+    "reference_answer": "Preprocessing, postprocessing, HTTP exception catching and error handling.",
+    "source_document": "src/flask/app.py",
+    "correctness": 1,
+    "hit_at_1": 1,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "error_type": null,
+    "review_note": "Includes preprocessing, postprocessing and exception handling; deprecation warning is present in this repository snapshot.",
+    "review_status": "AI-assisted provisional; human verification required"
+  }
+]
