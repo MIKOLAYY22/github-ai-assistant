@@ -28,7 +28,7 @@ Answer:
         prompt=prompt,
         options={
             "temperature": 0,
-            "num_predict": 256,
+            "num_predict": 512,
             "num_ctx": 8192
         }
     )
