@@ -24,7 +24,7 @@ class EmbeddingRetriever:
         self.chunks = chunks
         self.index = None
 
-    def build_index(self, batch_size=16):
+    def build_index(self, batch_size=16, truncate=False):
 
         embeddings = []
 
@@ -45,7 +45,7 @@ class EmbeddingRetriever:
             response = client.embed(
                 model=MODEL,
                 input=texts,
-                truncate=False
+                truncate=truncate
             )
 
             embeddings.extend(response["embeddings"])
