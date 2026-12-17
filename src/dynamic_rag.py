@@ -125,7 +125,9 @@ Follow these rules:
 - Cite relevant evidence using [Source 1],
   [Source 2], and so on.
 - If the context is insufficient, say so.
-- Provide code examples only when useful.
+- Provide short code examples only when necessary.
+- Do not generate full applications unless explicitly requested.
+- Prefer a direct answer in 2-5 sentences for simple questions.
 - Keep the answer clear and concise.
 
 Retrieved context:
@@ -144,7 +146,7 @@ Answer:
             prompt=prompt,
             options={
                 "temperature": 0,
-                "num_predict": 512,
+                "num_predict": 1024,
                 "num_ctx": 8192
             }
         )
