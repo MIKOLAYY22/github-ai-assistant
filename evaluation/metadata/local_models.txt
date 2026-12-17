@@ -1,0 +1,3 @@
+NAME                       ID              SIZE      MODIFIED   
+nomic-embed-text:latest    0a109f422b47    274 MB    5 days ago    
+qwen2.5-coder:7b           dae161e27b0e    4.7 GB    5 days ago    

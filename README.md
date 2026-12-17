@@ -1,6 +1,6 @@
 # GitHub AI Assistant Using Local RAG
 
-![Python](https://img.shields.io/badge/Python-3.12-blue)
+![Python](https://img.shields.io/badge/Python-3.9-blue)
 ![Ollama](https://img.shields.io/badge/Ollama-Local_AI-black)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Application-red)
 ![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-green)
@@ -229,7 +229,7 @@ annotations are stored separately for transparency.
 
 ### Prerequisites
 
-- Python 3.12
+- Python 3.9.6 (current application environment)
 - Git
 - Ollama
 
