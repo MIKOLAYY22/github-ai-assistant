@@ -1,0 +1,25 @@
+{
+  "evaluation_type": "AI-assisted, human-verified",
+  "questions": 30,
+  "reviewed_answers": 90,
+  "methods": {
+    "baseline": {
+      "correct": 9,
+      "incorrect": 21,
+      "total": 30,
+      "accuracy": 0.3
+    },
+    "bm25": {
+      "correct": 22,
+      "incorrect": 8,
+      "total": 30,
+      "accuracy": 0.7333
+    },
+    "embedding": {
+      "correct": 20,
+      "incorrect": 10,
+      "total": 30,
+      "accuracy": 0.6667
+    }
+  }
+}

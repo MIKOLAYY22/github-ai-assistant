@@ -18,13 +18,14 @@
     "error_type": "Incomplete Answer",
     "review_note": "Does not establish .env precedence over .flaskenv.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "``FLASK_APP`` manually, and to set configuration using environment\nvariables similar to how some deployment services work.\n\nVariables set on the command line are used over those set in :file:`.env`,\nwhich are used over those set in :file:`.flaskenv`. :file:`.flaskenv` should be\nused for public variables, such as ``FLASK_APP``, while :file:`.env` should not\nbe committed to your repository so that it can set private variables.\n\nDirectories are scanned upwards from the directory you call ``flask``\nfrom to locate the files.\n\nThe files are only loaded by the ``flask`` command or calling\n:meth:`~Flask.run`. If you would like to load these files when running in\nproduction, you should call :func:`~cli.load_dotenv` manually.\n",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": true
+    "review_borderline": true,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What is the priority of CLI values compared with .env and .flaskenv?",
@@ -83,13 +84,14 @@
     "error_type": "Incomplete Answer",
     "review_note": "Does not establish .env precedence over .flaskenv.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "``FLASK_APP`` manually, and to set configuration using environment\nvariables similar to how some deployment services work.\n\nVariables set on the command line are used over those set in :file:`.env`,\nwhich are used over those set in :file:`.flaskenv`. :file:`.flaskenv` should be\nused for public variables, such as ``FLASK_APP``, while :file:`.env` should not\nbe committed to your repository so that it can set private variables.\n\nDirectories are scanned upwards from the directory you call ``flask``\nfrom to locate the files.\n\nThe files are only loaded by the ``flask`` command or calling\n:meth:`~Flask.run`. If you would like to load these files when running in\nproduction, you should call :func:`~cli.load_dotenv` manually.\n",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": true
+    "review_borderline": true,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What is the priority of CLI values compared with .env and .flaskenv?",
@@ -148,13 +150,14 @@
     "error_type": "Contradictory Answer",
     "review_note": "Claims both CLI precedence and precedence of dotenv values over CLI; does not give full order.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "``FLASK_APP`` manually, and to set configuration using environment\nvariables similar to how some deployment services work.\n\nVariables set on the command line are used over those set in :file:`.env`,\nwhich are used over those set in :file:`.flaskenv`. :file:`.flaskenv` should be\nused for public variables, such as ``FLASK_APP``, while :file:`.env` should not\nbe committed to your repository so that it can set private variables.\n\nDirectories are scanned upwards from the directory you call ``flask``\nfrom to locate the files.\n\nThe files are only loaded by the ``flask`` command or calling\n:meth:`~Flask.run`. If you would like to load these files when running in\nproduction, you should call :func:`~cli.load_dotenv` manually.\n",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 0,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which Gunicorn option sets the number of worker processes?",
@@ -489,13 +492,14 @@
     "error_type": "Wrong Entity",
     "review_note": "Names methods rather than required_methods.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    decorators that want to customize the ``OPTIONS`` response on a per-view\n    basis.\n\n-   `required_methods`: if this attribute is set, Flask will always add\n    these methods when registering a URL rule even if the methods were\n    explicitly overridden in the ``route()`` call.\n\nFull example::\n\n    def index():\n        if request.method == 'OPTIONS':\n            # custom options handling here\n            ...\n        return 'Hello World!'\n    index.provide_automatic_options = False",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What view-function attribute forces extra HTTP methods to be registered even when methods were overridden?",
@@ -554,13 +558,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    decorators that want to customize the ``OPTIONS`` response on a per-view\n    basis.\n\n-   `required_methods`: if this attribute is set, Flask will always add\n    these methods when registering a URL rule even if the methods were\n    explicitly overridden in the ``route()`` call.\n\nFull example::\n\n    def index():\n        if request.method == 'OPTIONS':\n            # custom options handling here\n            ...\n        return 'Hello World!'\n    index.provide_automatic_options = False",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What view-function attribute forces extra HTTP methods to be registered even when methods were overridden?",
@@ -619,13 +624,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    decorators that want to customize the ``OPTIONS`` response on a per-view\n    basis.\n\n-   `required_methods`: if this attribute is set, Flask will always add\n    these methods when registering a URL rule even if the methods were\n    explicitly overridden in the ``route()`` call.\n\nFull example::\n\n    def index():\n        if request.method == 'OPTIONS':\n            # custom options handling here\n            ...\n        return 'Hello World!'\n    index.provide_automatic_options = False",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How are CLI factory arguments interpreted?",
@@ -646,13 +652,14 @@
     "error_type": "Incomplete Answer",
     "review_note": "Does not explain literal parsing and positional/keyword arguments.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "found, the command looks for a factory function named ``create_app`` or\n``make_app`` that returns an instance.\n\nIf parentheses follow the factory name, their contents are parsed as\nPython literals and passed as arguments and keyword arguments to the\nfunction. This means that strings must still be in quotes.\n\n\nRun the Development Server\n--------------------------\n\nThe :func:`run <cli.run_command>` command will start the development server. It\nreplaces the :meth:`Flask.run` method in most cases. ::\n\n    $ flask --app hello run",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How are CLI factory arguments interpreted?",
@@ -711,13 +718,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "found, the command looks for a factory function named ``create_app`` or\n``make_app`` that returns an instance.\n\nIf parentheses follow the factory name, their contents are parsed as\nPython literals and passed as arguments and keyword arguments to the\nfunction. This means that strings must still be in quotes.\n\n\nRun the Development Server\n--------------------------\n\nThe :func:`run <cli.run_command>` command will start the development server. It\nreplaces the :meth:`Flask.run` method in most cases. ::\n\n    $ flask --app hello run",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How are CLI factory arguments interpreted?",
@@ -776,13 +784,14 @@
     "error_type": "Wrong Entity",
     "review_note": "Discusses FlaskCliRunner instead of literal parsing of factory arguments.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "found, the command looks for a factory function named ``create_app`` or\n``make_app`` that returns an instance.\n\nIf parentheses follow the factory name, their contents are parsed as\nPython literals and passed as arguments and keyword arguments to the\nfunction. This means that strings must still be in quotes.\n\n\nRun the Development Server\n--------------------------\n\nThe :func:`run <cli.run_command>` command will start the development server. It\nreplaces the :meth:`Flask.run` method in most cases. ::\n\n    $ flask --app hello run",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 0,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which adapter is recommended to serve Flask through an ASGI server?",
@@ -1745,13 +1754,14 @@
     "error_type": "Wrong Entity",
     "review_note": "Names asyncio rather than the async installation extra.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "\nRoutes, error handlers, before request, after request, and teardown\nfunctions can all be coroutine functions if Flask is installed with the\n``async`` extra (``pip install flask[async]``). This allows views to be\ndefined with ``async def`` and use ``await``.\n\n.. code-block:: python\n\n    @app.route(\"/get-data\")\n    async def get_data():\n        data = await async_db_query(...)\n        return jsonify(data)\n\nPluggable class-based views also support handlers that are implemented as\ncoroutines. This applies to the :meth:`~flask.views.View.dispatch_request`",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What installation extra enables coroutine views?",
@@ -1810,13 +1820,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\nRoutes, error handlers, before request, after request, and teardown\nfunctions can all be coroutine functions if Flask is installed with the\n``async`` extra (``pip install flask[async]``). This allows views to be\ndefined with ``async def`` and use ``await``.\n\n.. code-block:: python\n\n    @app.route(\"/get-data\")\n    async def get_data():\n        data = await async_db_query(...)\n        return jsonify(data)\n\nPluggable class-based views also support handlers that are implemented as\ncoroutines. This applies to the :meth:`~flask.views.View.dispatch_request`",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What installation extra enables coroutine views?",
@@ -1875,13 +1886,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\nRoutes, error handlers, before request, after request, and teardown\nfunctions can all be coroutine functions if Flask is installed with the\n``async`` extra (``pip install flask[async]``). This allows views to be\ndefined with ``async def`` and use ``await``.\n\n.. code-block:: python\n\n    @app.route(\"/get-data\")\n    async def get_data():\n        data = await async_db_query(...)\n        return jsonify(data)\n\nPluggable class-based views also support handlers that are implemented as\ncoroutines. This applies to the :meth:`~flask.views.View.dispatch_request`",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How can a streaming response generator retain access to request data?",
@@ -2059,13 +2071,14 @@
     "error_type": "Incomplete Answer",
     "review_note": "Omits SESSION_COOKIE_PATH and the configuration fallback chain.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def get_cookie_path(self, app: Flask) -> str:\n        \"\"\"Returns the path for which the cookie should be valid.  The\n        default implementation uses the value from the ``SESSION_COOKIE_PATH``\n        config var if it's set, and falls back to ``APPLICATION_ROOT`` or\n        uses ``/`` if it's ``None``.\n        \"\"\"\n        return app.config[\"SESSION_COOKIE_PATH\"] or app.config[\"APPLICATION_ROOT\"]  # type: ignore[no-any-return]",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How is the session cookie path selected by default?",
@@ -2124,13 +2137,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def get_cookie_path(self, app: Flask) -> str:\n        \"\"\"Returns the path for which the cookie should be valid.  The\n        default implementation uses the value from the ``SESSION_COOKIE_PATH``\n        config var if it's set, and falls back to ``APPLICATION_ROOT`` or\n        uses ``/`` if it's ``None``.\n        \"\"\"\n        return app.config[\"SESSION_COOKIE_PATH\"] or app.config[\"APPLICATION_ROOT\"]  # type: ignore[no-any-return]",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": true,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How is the session cookie path selected by default?",
@@ -2189,13 +2203,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def get_cookie_path(self, app: Flask) -> str:\n        \"\"\"Returns the path for which the cookie should be valid.  The\n        default implementation uses the value from the ``SESSION_COOKIE_PATH``\n        config var if it's set, and falls back to ``APPLICATION_ROOT`` or\n        uses ``/`` if it's ``None``.\n        \"\"\"\n        return app.config[\"SESSION_COOKIE_PATH\"] or app.config[\"APPLICATION_ROOT\"]  # type: ignore[no-any-return]",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": true,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What HTTP status is raised when the configured request body size is exceeded?",
@@ -2216,13 +2231,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\n.. py:data:: MAX_CONTENT_LENGTH\n\n    The maximum number of bytes that will be read during this request. If\n    this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`\n    error is raised. If it is set to ``None``, no limit is enforced at the\n    Flask application level. However, if it is ``None`` and the request has no\n    ``Content-Length`` header and the WSGI server does not indicate that it\n    terminates the stream, then no data is read to avoid an infinite stream.\n\n    Each request defaults to this config. It can be set on a specific\n    :attr:`.Request.max_content_length` to apply the limit to that specific\n    view. This should be set appropriately based on an application's or view's\n    specific needs.\n",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What HTTP status is raised when the configured request body size is exceeded?",
@@ -2281,13 +2297,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\n.. py:data:: MAX_CONTENT_LENGTH\n\n    The maximum number of bytes that will be read during this request. If\n    this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`\n    error is raised. If it is set to ``None``, no limit is enforced at the\n    Flask application level. However, if it is ``None`` and the request has no\n    ``Content-Length`` header and the WSGI server does not indicate that it\n    terminates the stream, then no data is read to avoid an infinite stream.\n\n    Each request defaults to this config. It can be set on a specific\n    :attr:`.Request.max_content_length` to apply the limit to that specific\n    view. This should be set appropriately based on an application's or view's\n    specific needs.\n",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What HTTP status is raised when the configured request body size is exceeded?",
@@ -2346,13 +2363,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\n.. py:data:: MAX_CONTENT_LENGTH\n\n    The maximum number of bytes that will be read during this request. If\n    this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`\n    error is raised. If it is set to ``None``, no limit is enforced at the\n    Flask application level. However, if it is ``None`` and the request has no\n    ``Content-Length`` header and the WSGI server does not indicate that it\n    terminates the stream, then no data is read to avoid an infinite stream.\n\n    Each request defaults to this config. It can be set on a specific\n    :attr:`.Request.max_content_length` to apply the limit to that specific\n    view. This should be set appropriately based on an application's or view's\n    specific needs.\n",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which method creates the object used by flask.abort to raise HTTP errors?",
@@ -2687,13 +2705,14 @@
     "error_type": "Incorrect Fact",
     "review_note": "Claims a list of Blueprint instances rather than registered names.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def blueprints(self) -> list[str]:\n        \"\"\"The registered names of the current blueprint upwards through\n        parent blueprints.\n\n        This will be an empty list if there is no current blueprint, or\n        if URL matching failed.\n\n        .. versionadded:: 2.0.1\n        \"\"\"\n        name = self.blueprint\n",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What does the plural Request.blueprints property represent?",
@@ -2752,13 +2771,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def blueprints(self) -> list[str]:\n        \"\"\"The registered names of the current blueprint upwards through\n        parent blueprints.\n\n        This will be an empty list if there is no current blueprint, or\n        if URL matching failed.\n\n        .. versionadded:: 2.0.1\n        \"\"\"\n        name = self.blueprint\n",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What does the plural Request.blueprints property represent?",
@@ -2817,13 +2837,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def blueprints(self) -> list[str]:\n        \"\"\"The registered names of the current blueprint upwards through\n        parent blueprints.\n\n        This will be an empty list if there is no current blueprint, or\n        if URL matching failed.\n\n        .. versionadded:: 2.0.1\n        \"\"\"\n        name = self.blueprint\n",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Does a blueprint name itself change the URL of a route?",
@@ -3943,13 +3964,14 @@
     "error_type": "Incorrect Fact",
     "review_note": "Describes route defaults merging rather than in-place URL-default injection.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def inject_url_defaults(self, endpoint: str, values: dict[str, t.Any]) -> None:\n        \"\"\"Injects the URL defaults for the given endpoint directly into\n        the values dictionary passed.  This is used internally and\n        automatically called on URL building.\n\n        .. versionadded:: 0.7\n        \"\"\"\n        names: t.Iterable[str | None] = (None,)\n",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How are URL defaults applied to the supplied values dictionary?",
@@ -4008,13 +4030,14 @@
     "error_type": "Incomplete Answer",
     "review_note": "Does not explicitly state that URL defaults mutate the supplied dictionary in place.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def inject_url_defaults(self, endpoint: str, values: dict[str, t.Any]) -> None:\n        \"\"\"Injects the URL defaults for the given endpoint directly into\n        the values dictionary passed.  This is used internally and\n        automatically called on URL building.\n\n        .. versionadded:: 0.7\n        \"\"\"\n        names: t.Iterable[str | None] = (None,)\n",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": true
+    "review_borderline": true,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How are URL defaults applied to the supplied values dictionary?",
@@ -4073,13 +4096,14 @@
     "error_type": "Incorrect Fact",
     "review_note": "Claims callback return values update the dictionary instead of direct in-place mutation.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def inject_url_defaults(self, endpoint: str, values: dict[str, t.Any]) -> None:\n        \"\"\"Injects the URL defaults for the given endpoint directly into\n        the values dictionary passed.  This is used internally and\n        automatically called on URL building.\n\n        .. versionadded:: 0.7\n        \"\"\"\n        names: t.Iterable[str | None] = (None,)\n",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which event loop library is directly supported by Flask?",
@@ -4257,13 +4281,14 @@
     "error_type": "Wrong Entity",
     "review_note": "Names teardown_appcontext rather than appcontext_popped.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "-   The :data:`.request_tearing_down` signal is sent.\n-   Any :meth:`.Flask.teardown_appcontext` decorated functions are called.\n-   The :data:`.appcontext_tearing_down` signal is sent.\n-   The app context is popped, the proxies are no longer available.\n-   The :data:`.appcontext_popped` signal is sent.\n\nThe teardown callbacks are called by the context when it is popped. They are\ncalled even if there is an unhandled exception during dispatch. They may be\ncalled multiple times in some test scenarios. This means there is no guarantee\nthat any other parts of the request dispatch have run. Be sure to write these\nfunctions in a way that does not depend on other callbacks. All callbacks are\ncalled even if any raise an error.\n\n\nHow the Context Works",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which signal is emitted immediately after the application context is popped?",
@@ -4322,13 +4347,14 @@
     "error_type": "Wrong Entity",
     "review_note": "Names appcontext_tearing_down instead of appcontext_popped.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "-   The :data:`.request_tearing_down` signal is sent.\n-   Any :meth:`.Flask.teardown_appcontext` decorated functions are called.\n-   The :data:`.appcontext_tearing_down` signal is sent.\n-   The app context is popped, the proxies are no longer available.\n-   The :data:`.appcontext_popped` signal is sent.\n\nThe teardown callbacks are called by the context when it is popped. They are\ncalled even if there is an unhandled exception during dispatch. They may be\ncalled multiple times in some test scenarios. This means there is no guarantee\nthat any other parts of the request dispatch have run. Be sure to write these\nfunctions in a way that does not depend on other callbacks. All callbacks are\ncalled even if any raise an error.\n\n\nHow the Context Works",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which signal is emitted immediately after the application context is popped?",
@@ -4387,13 +4413,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "-   The :data:`.request_tearing_down` signal is sent.\n-   Any :meth:`.Flask.teardown_appcontext` decorated functions are called.\n-   The :data:`.appcontext_tearing_down` signal is sent.\n-   The app context is popped, the proxies are no longer available.\n-   The :data:`.appcontext_popped` signal is sent.\n\nThe teardown callbacks are called by the context when it is popped. They are\ncalled even if there is an unhandled exception during dispatch. They may be\ncalled multiple times in some test scenarios. This means there is no guarantee\nthat any other parts of the request dispatch have run. Be sure to write these\nfunctions in a way that does not depend on other callbacks. All callbacks are\ncalled even if any raise an error.\n\n\nHow the Context Works",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 0,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What is the fallback when no registered HTTP exception handler handles the exception?",
@@ -4414,13 +4441,14 @@
     "error_type": "Incorrect Fact",
     "review_note": "Confuses unhandled HTTP exceptions with generic internal errors.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def handle_http_exception(\n        self, ctx: AppContext, e: HTTPException\n    ) -> HTTPException | ft.ResponseReturnValue:\n        \"\"\"Handles an HTTP exception.  By default this will invoke the\n        registered error handlers and fall back to returning the\n        exception as response.\n\n        .. versionchanged:: 3.2\n            Takes ``ctx: AppContext`` as the first parameter. The old signature\n            is deprecated and will not be supported in Flask 4.0.\n\n        .. versionchanged:: 1.0.3\n            ``RoutingException``, used internally for actions such as\n             slash redirects during routing, is not passed to error\n             handlers.\n\n        .. versionchanged:: 1.0\n            Exceptions are looked up by code *and* by MRO, so\n            ``HTTPException`` subclasses can be handled with a catch-all\n            handler for the base ``HTTPException``.\n\n        .. versionadded:: 0.3\n        \"\"\"\n        # Proxy exceptions don't have error codes.  We want to always return\n        # those unchanged as errors",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What is the fallback when no registered HTTP exception handler handles the exception?",
@@ -4479,13 +4507,14 @@
     "error_type": "Incorrect Fact",
     "review_note": "Confuses HTTP exception fallback with generic 500 error handling.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def handle_http_exception(\n        self, ctx: AppContext, e: HTTPException\n    ) -> HTTPException | ft.ResponseReturnValue:\n        \"\"\"Handles an HTTP exception.  By default this will invoke the\n        registered error handlers and fall back to returning the\n        exception as response.\n\n        .. versionchanged:: 3.2\n            Takes ``ctx: AppContext`` as the first parameter. The old signature\n            is deprecated and will not be supported in Flask 4.0.\n\n        .. versionchanged:: 1.0.3\n            ``RoutingException``, used internally for actions such as\n             slash redirects during routing, is not passed to error\n             handlers.\n\n        .. versionchanged:: 1.0\n            Exceptions are looked up by code *and* by MRO, so\n            ``HTTPException`` subclasses can be handled with a catch-all\n            handler for the base ``HTTPException``.\n\n        .. versionadded:: 0.3\n        \"\"\"\n        # Proxy exceptions don't have error codes.  We want to always return\n        # those unchanged as errors",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": true,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What is the fallback when no registered HTTP exception handler handles the exception?",
@@ -4544,13 +4573,14 @@
     "error_type": "Incorrect Fact",
     "review_note": "Confuses HTTP exception fallback with a generic 500 response.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def handle_http_exception(\n        self, ctx: AppContext, e: HTTPException\n    ) -> HTTPException | ft.ResponseReturnValue:\n        \"\"\"Handles an HTTP exception.  By default this will invoke the\n        registered error handlers and fall back to returning the\n        exception as response.\n\n        .. versionchanged:: 3.2\n            Takes ``ctx: AppContext`` as the first parameter. The old signature\n            is deprecated and will not be supported in Flask 4.0.\n\n        .. versionchanged:: 1.0.3\n            ``RoutingException``, used internally for actions such as\n             slash redirects during routing, is not passed to error\n             handlers.\n\n        .. versionchanged:: 1.0\n            Exceptions are looked up by code *and* by MRO, so\n            ``HTTPException`` subclasses can be handled with a catch-all\n            handler for the base ``HTTPException``.\n\n        .. versionadded:: 0.3\n        \"\"\"\n        # Proxy exceptions don't have error codes.  We want to always return\n        # those unchanged as errors",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": true,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which function renders Jinja source supplied as a string rather than a file name?",
@@ -4571,13 +4601,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "def render_template_string(source: str, **context: t.Any) -> str:\n    \"\"\"Render a template from the given source string with the given\n    context.\n\n    :param source: The source code of the template to render.\n    :param context: The variables to make available in the template.\n    \"\"\"\n    ctx = app_ctx._get_current_object()\n    template = ctx.app.jinja_env.from_string(source)",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which function renders Jinja source supplied as a string rather than a file name?",
@@ -4636,13 +4667,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "def render_template_string(source: str, **context: t.Any) -> str:\n    \"\"\"Render a template from the given source string with the given\n    context.\n\n    :param source: The source code of the template to render.\n    :param context: The variables to make available in the template.\n    \"\"\"\n    ctx = app_ctx._get_current_object()\n    template = ctx.app.jinja_env.from_string(source)",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which function renders Jinja source supplied as a string rather than a file name?",
@@ -4701,13 +4733,14 @@
     "error_type": "Wrong Entity",
     "review_note": "Names stream_template_string rather than render_template_string.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "def render_template_string(source: str, **context: t.Any) -> str:\n    \"\"\"Render a template from the given source string with the given\n    context.\n\n    :param source: The source code of the template to render.\n    :param context: The variables to make available in the template.\n    \"\"\"\n    ctx = app_ctx._get_current_object()\n    template = ctx.app.jinja_env.from_string(source)",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 0,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What is the default lifetime in days of a permanent session?",
@@ -4885,13 +4918,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\nFlask is a lightweight [WSGI] web application framework. It is designed\nto make getting started quick and easy, with the ability to scale up to\ncomplex applications. It began as a simple wrapper around [Werkzeug]\nand [Jinja], and has become one of the most popular Python web\napplication frameworks.\n\nFlask offers suggestions, but doesn't enforce any dependencies or\nproject layout. It is up to the developer to choose the tools and\nlibraries they want to use. There are many extensions provided by the\ncommunity that make adding new functionality easy.\n\n[WSGI]: https://wsgi.readthedocs.io/\n[Werkzeug]: https://werkzeug.palletsprojects.com/\n[Jinja]: https://jinja.palletsprojects.com/",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What two libraries did Flask originally wrap?",
@@ -4950,13 +4984,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\nFlask is a lightweight [WSGI] web application framework. It is designed\nto make getting started quick and easy, with the ability to scale up to\ncomplex applications. It began as a simple wrapper around [Werkzeug]\nand [Jinja], and has become one of the most popular Python web\napplication frameworks.\n\nFlask offers suggestions, but doesn't enforce any dependencies or\nproject layout. It is up to the developer to choose the tools and\nlibraries they want to use. There are many extensions provided by the\ncommunity that make adding new functionality easy.\n\n[WSGI]: https://wsgi.readthedocs.io/\n[Werkzeug]: https://werkzeug.palletsprojects.com/\n[Jinja]: https://jinja.palletsprojects.com/",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 0,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What two libraries did Flask originally wrap?",
@@ -5015,13 +5050,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\nFlask is a lightweight [WSGI] web application framework. It is designed\nto make getting started quick and easy, with the ability to scale up to\ncomplex applications. It began as a simple wrapper around [Werkzeug]\nand [Jinja], and has become one of the most popular Python web\napplication frameworks.\n\nFlask offers suggestions, but doesn't enforce any dependencies or\nproject layout. It is up to the developer to choose the tools and\nlibraries they want to use. There are many extensions provided by the\ncommunity that make adding new functionality easy.\n\n[WSGI]: https://wsgi.readthedocs.io/\n[Werkzeug]: https://werkzeug.palletsprojects.com/\n[Jinja]: https://jinja.palletsprojects.com/",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Why must the built-in debugger not be enabled in production?",
@@ -5513,13 +5549,14 @@
     "error_type": "Incomplete Answer",
     "review_note": "Mentions middleware but omits preserving the original app object.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def wsgi_app(\n        self, environ: WSGIEnvironment, start_response: StartResponse\n    ) -> cabc.Iterable[bytes]:\n        \"\"\"The actual WSGI application. This is not implemented in\n        :meth:`__call__` so that middlewares can be applied without\n        losing a reference to the app object. Instead of doing this::\n\n            app = MyMiddleware(app)\n\n        It's a better idea to do this instead::\n\n            app.wsgi_app = MyMiddleware(app.wsgi_app)\n\n        Then you still have the original application object around and\n        can continue to call methods on it.\n\n        .. versionchanged:: 0.7\n            Teardown events for the request and app contexts are called\n            even if an unhandled error occurs. Other events may not be\n            called depending on when an error occurs during dispatch.\n\n        :param environ: A WSGI environment.\n        :param start_response: A callable accepting a status code,\n            a list of headers, and an optional exception context to\n            start the response.\n        \"\"\"\n        ctx = self.request_context(environ)\n        error: BaseException | None = None",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": true
+    "review_borderline": true,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Why is the actual WSGI implementation separate from __call__?",
@@ -5578,13 +5615,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def wsgi_app(\n        self, environ: WSGIEnvironment, start_response: StartResponse\n    ) -> cabc.Iterable[bytes]:\n        \"\"\"The actual WSGI application. This is not implemented in\n        :meth:`__call__` so that middlewares can be applied without\n        losing a reference to the app object. Instead of doing this::\n\n            app = MyMiddleware(app)\n\n        It's a better idea to do this instead::\n\n            app.wsgi_app = MyMiddleware(app.wsgi_app)\n\n        Then you still have the original application object around and\n        can continue to call methods on it.\n\n        .. versionchanged:: 0.7\n            Teardown events for the request and app contexts are called\n            even if an unhandled error occurs. Other events may not be\n            called depending on when an error occurs during dispatch.\n\n        :param environ: A WSGI environment.\n        :param start_response: A callable accepting a status code,\n            a list of headers, and an optional exception context to\n            start the response.\n        \"\"\"\n        ctx = self.request_context(environ)\n        error: BaseException | None = None",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": true,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Why is the actual WSGI implementation separate from __call__?",
@@ -5643,13 +5681,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def wsgi_app(\n        self, environ: WSGIEnvironment, start_response: StartResponse\n    ) -> cabc.Iterable[bytes]:\n        \"\"\"The actual WSGI application. This is not implemented in\n        :meth:`__call__` so that middlewares can be applied without\n        losing a reference to the app object. Instead of doing this::\n\n            app = MyMiddleware(app)\n\n        It's a better idea to do this instead::\n\n            app.wsgi_app = MyMiddleware(app.wsgi_app)\n\n        Then you still have the original application object around and\n        can continue to call methods on it.\n\n        .. versionchanged:: 0.7\n            Teardown events for the request and app contexts are called\n            even if an unhandled error occurs. Other events may not be\n            called depending on when an error occurs during dispatch.\n\n        :param environ: A WSGI environment.\n        :param start_response: A callable accepting a status code,\n            a list of headers, and an optional exception context to\n            start the response.\n        \"\"\"\n        ctx = self.request_context(environ)\n        error: BaseException | None = None",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What two development problems does the active context pattern address?",
@@ -8155,13 +8194,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def make_response(self, rv: ft.ResponseReturnValue) -> Response:\n        \"\"\"Convert the return value from a view function to an instance of\n        :attr:`response_class`.\n\n        :param rv: the return value from the view function. The view function\n            must return a response. Returning ``None``, or the view ending\n            without returning, is not allowed. The following types are allowed\n            for ``view_rv``:\n\n            ``str``\n                A response object is created with the string encoded to UTF-8\n                as the body.\n\n            ``bytes``\n                A response object is created with the bytes as the body.\n\n            ``dict``\n                Converted to a JSON response.\n\n            ``list``\n                Converted to a JSON response.\n\n            ``generator`` or ``iterator``\n                A generator that returns ``str`` or ``bytes`` to be\n                streamed as the response.\n\n            ``tuple``\n                Either ``(body, status, headers)``, ``(body, status)``, or\n                ``(body, headers)``, where ``body`` is any of the other types\n                allowed here, ``status`` is a string or an integer, and\n                ``headers`` is a dictionary or a list of ``(key, value)``\n                tuples. If ``body`` is a :attr:`response_class` instance,\n                ``status`` overwrites the exiting value and ``headers`` are\n                extended.\n\n            :attr:`response_class`\n                The object is returned unchanged.\n\n            other :class:`~werkzeug.wrappers.Response` class\n                The object is coerced to :attr:`response_class`.\n\n            :func:`callable`\n                The function is called as a WSGI application. The result is\n                used to create a response object.\n\n        .. versionchanged:: 2.2\n            A generator will be converted to a streaming response.\n            A list will be converted to a JSON response.\n\n        .. versionchanged:: 1.1\n            A dict will be converted to a JSON response.\n\n        .. versionchanged:: 0.9\n           Previously a tuple was interpreted as the arguments for the\n           response object.\n        \"\"\"\n\n        status: int | None = None",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": ""
   },
   {
     "question": "How do template context processors expose variables?",
@@ -8339,13 +8379,14 @@
     "error_type": "Wrong Entity",
     "review_note": "Names SimpleCookie rather than NullSession.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def make_null_session(self, app: Flask) -> NullSession:\n        \"\"\"Creates a null session which acts as a replacement object if the\n        real session support could not be loaded due to a configuration\n        error.  This mainly aids the user experience because the job of the\n        null session is to still support lookup without complaining but\n        modifications are answered with a helpful error message of what\n        failed.\n\n        This creates an instance of :attr:`null_session_class` by default.\n        \"\"\"\n        return self.null_session_class()",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What replacement is created when session support cannot be loaded because of configuration?",
@@ -8404,13 +8445,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def make_null_session(self, app: Flask) -> NullSession:\n        \"\"\"Creates a null session which acts as a replacement object if the\n        real session support could not be loaded due to a configuration\n        error.  This mainly aids the user experience because the job of the\n        null session is to still support lookup without complaining but\n        modifications are answered with a helpful error message of what\n        failed.\n\n        This creates an instance of :attr:`null_session_class` by default.\n        \"\"\"\n        return self.null_session_class()",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What replacement is created when session support cannot be loaded because of configuration?",
@@ -8469,13 +8511,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def make_null_session(self, app: Flask) -> NullSession:\n        \"\"\"Creates a null session which acts as a replacement object if the\n        real session support could not be loaded due to a configuration\n        error.  This mainly aids the user experience because the job of the\n        null session is to still support lookup without complaining but\n        modifications are answered with a helpful error message of what\n        failed.\n\n        This creates an instance of :attr:`null_session_class` by default.\n        \"\"\"\n        return self.null_session_class()",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How are nested environment configuration keys separated?",
@@ -8496,13 +8539,14 @@
     "error_type": "Incorrect Example",
     "review_note": "Correct separator, but the example accesses a flat key rather than a nested dictionary.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "non-empty string is considered ``True`` by Python.\n\nIt is possible to set keys in nested dictionaries by separating the\nkeys with double underscore (``__``). Any intermediate keys that don't\nexist on the parent dict will be initialized to an empty dict.\n\n.. code-block:: text\n\n    $ export FLASK_MYAPI__credentials__username=user123\n\n.. code-block:: python\n\n    app.config[\"MYAPI\"][\"credentials\"][\"username\"]  # Is \"user123\"\n\nOn Windows, environment variable keys are always uppercase, therefore",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How are nested environment configuration keys separated?",
@@ -8561,13 +8605,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "non-empty string is considered ``True`` by Python.\n\nIt is possible to set keys in nested dictionaries by separating the\nkeys with double underscore (``__``). Any intermediate keys that don't\nexist on the parent dict will be initialized to an empty dict.\n\n.. code-block:: text\n\n    $ export FLASK_MYAPI__credentials__username=user123\n\n.. code-block:: python\n\n    app.config[\"MYAPI\"][\"credentials\"][\"username\"]  # Is \"user123\"\n\nOn Windows, environment variable keys are always uppercase, therefore",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How are nested environment configuration keys separated?",
@@ -8626,13 +8671,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "non-empty string is considered ``True`` by Python.\n\nIt is possible to set keys in nested dictionaries by separating the\nkeys with double underscore (``__``). Any intermediate keys that don't\nexist on the parent dict will be initialized to an empty dict.\n\n.. code-block:: text\n\n    $ export FLASK_MYAPI__credentials__username=user123\n\n.. code-block:: python\n\n    app.config[\"MYAPI\"][\"credentials\"][\"username\"]  # Is \"user123\"\n\nOn Windows, environment variable keys are always uppercase, therefore",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which resource-opening method permits writing files in the instance folder?",
@@ -8967,13 +9013,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\n.. module:: flask.json\n\nFlask uses Python's built-in :mod:`json` module for handling JSON by\ndefault. The JSON implementation can be changed by assigning a different\nprovider to :attr:`flask.Flask.json_provider_class` or\n:attr:`flask.Flask.json`. The functions provided by ``flask.json`` will\nuse methods on ``app.json`` if an app context is active.\n\nJinja's ``|tojson`` filter is configured to use the app's JSON provider.\nThe filter marks the output with ``|safe``. Use it to render data inside\nHTML ``<script>`` tags.\n\n.. sourcecode:: html+jinja\n",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which built-in Python module handles JSON by default?",
@@ -9032,13 +9079,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\n.. module:: flask.json\n\nFlask uses Python's built-in :mod:`json` module for handling JSON by\ndefault. The JSON implementation can be changed by assigning a different\nprovider to :attr:`flask.Flask.json_provider_class` or\n:attr:`flask.Flask.json`. The functions provided by ``flask.json`` will\nuse methods on ``app.json`` if an app context is active.\n\nJinja's ``|tojson`` filter is configured to use the app's JSON provider.\nThe filter marks the output with ``|safe``. Use it to render data inside\nHTML ``<script>`` tags.\n\n.. sourcecode:: html+jinja\n",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which built-in Python module handles JSON by default?",
@@ -9097,13 +9145,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\n.. module:: flask.json\n\nFlask uses Python's built-in :mod:`json` module for handling JSON by\ndefault. The JSON implementation can be changed by assigning a different\nprovider to :attr:`flask.Flask.json_provider_class` or\n:attr:`flask.Flask.json`. The functions provided by ``flask.json`` will\nuse methods on ``app.json`` if an app context is active.\n\nJinja's ``|tojson`` filter is configured to use the app's JSON provider.\nThe filter marks the output with ``|safe``. Use it to render data inside\nHTML ``<script>`` tags.\n\n.. sourcecode:: html+jinja\n",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which method adds a new tag to the tagged JSON serializer?",
@@ -10066,13 +10115,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "def has_app_context() -> bool:\n    \"\"\"Test if an app context is active. Unlike :func:`has_request_context`\n    this can be true outside a request, such as in a CLI command.\n\n    .. code-block:: python\n\n        from flask import has_app_context, g\n\n        if has_app_context():\n            g.cached_data = ...\n\n    If an app context is active, the :data:`.g` and :data:`.current_app` context\n    proxies will available and ``True``, otherwise ``False``. You can use that\n    to test the data you use, rather than using this function.\n\n        from flask import g\n\n        if g:\n            g.cached_data = ...\n\n    .. versionadded:: 0.9\n    \"\"\"\n    return _cv_app.get(None) is not None",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Can has_app_context return true outside an HTTP request?",
@@ -10131,13 +10181,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "def has_app_context() -> bool:\n    \"\"\"Test if an app context is active. Unlike :func:`has_request_context`\n    this can be true outside a request, such as in a CLI command.\n\n    .. code-block:: python\n\n        from flask import has_app_context, g\n\n        if has_app_context():\n            g.cached_data = ...\n\n    If an app context is active, the :data:`.g` and :data:`.current_app` context\n    proxies will available and ``True``, otherwise ``False``. You can use that\n    to test the data you use, rather than using this function.\n\n        from flask import g\n\n        if g:\n            g.cached_data = ...\n\n    .. versionadded:: 0.9\n    \"\"\"\n    return _cv_app.get(None) is not None",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Can has_app_context return true outside an HTTP request?",
@@ -10196,13 +10247,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "def has_app_context() -> bool:\n    \"\"\"Test if an app context is active. Unlike :func:`has_request_context`\n    this can be true outside a request, such as in a CLI command.\n\n    .. code-block:: python\n\n        from flask import has_app_context, g\n\n        if has_app_context():\n            g.cached_data = ...\n\n    If an app context is active, the :data:`.g` and :data:`.current_app` context\n    proxies will available and ``True``, otherwise ``False``. You can use that\n    to test the data you use, rather than using this function.\n\n        from flask import g\n\n        if g:\n            g.cached_data = ...\n\n    .. versionadded:: 0.9\n    \"\"\"\n    return _cv_app.get(None) is not None",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What is the default threshold in bytes for warnings about large cookie headers?",
@@ -10851,13 +10903,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "          # appending to a list is not detected\n          session[\"numbers\"].append(42)\n          # so mark it as modified yourself\n          session.modified = True\n\n    The session is persisted across requests using a cookie. By default the\n    users's browser will clear the cookie when it is closed. Set\n    :attr:`~.SessionMixin.permanent` to ``True`` to persist the cookie for\n    :data:`PERMANENT_SESSION_LIFETIME`.\n\n\nSession Interface\n-----------------\n\n.. versionadded:: 0.8",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What must be done after mutating a list inside the session in place?",
@@ -10916,13 +10969,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "          # appending to a list is not detected\n          session[\"numbers\"].append(42)\n          # so mark it as modified yourself\n          session.modified = True\n\n    The session is persisted across requests using a cookie. By default the\n    users's browser will clear the cookie when it is closed. Set\n    :attr:`~.SessionMixin.permanent` to ``True`` to persist the cookie for\n    :data:`PERMANENT_SESSION_LIFETIME`.\n\n\nSession Interface\n-----------------\n\n.. versionadded:: 0.8",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 0,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What must be done after mutating a list inside the session in place?",
@@ -10981,13 +11035,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "          # appending to a list is not detected\n          session[\"numbers\"].append(42)\n          # so mark it as modified yourself\n          session.modified = True\n\n    The session is persisted across requests using a cookie. By default the\n    users's browser will clear the cookie when it is closed. Set\n    :attr:`~.SessionMixin.permanent` to ``True`` to persist the cookie for\n    :data:`PERMANENT_SESSION_LIFETIME`.\n\n\nSession Interface\n-----------------\n\n.. versionadded:: 0.8",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How does ensure_sync treat ordinary def functions compared with async def functions?",
@@ -11138,13 +11193,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def ensure_sync(self, func: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:\n        \"\"\"Ensure that the function is synchronous for WSGI workers.\n        Plain ``def`` functions are returned as-is. ``async def``\n        functions are wrapped to run and wait for the response.\n\n        Override this method to change how the app runs async views.\n\n        .. versionadded:: 2.0\n        \"\"\"\n        if iscoroutinefunction(func):\n            return self.async_to_sync(func)",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": ""
   },
   {
     "question": "What minimum greenlet version is required when using gevent with PyPy?",
@@ -11165,13 +11221,14 @@
     "error_type": "Incorrect Fact",
     "review_note": "Gives greenlet 0.4 instead of 1.0.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "Installing\n----------\n\nWhen using gevent, greenlet>=1.0 is required. When using PyPy,\nPyPy>=7.3.7 is required.\n\nCreate a virtualenv, install your application, then install ``gevent``.\n\n.. code-block:: text\n\n    $ cd hello-app\n    $ python -m venv .venv\n    $ . .venv/bin/activate\n    $ pip install .  # install your application\n    $ pip install gevent",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What minimum greenlet version is required when using gevent with PyPy?",
@@ -11230,13 +11287,14 @@
     "error_type": "Wrong Entity",
     "review_note": "Gives the PyPy version rather than the greenlet version.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "Installing\n----------\n\nWhen using gevent, greenlet>=1.0 is required. When using PyPy,\nPyPy>=7.3.7 is required.\n\nCreate a virtualenv, install your application, then install ``gevent``.\n\n.. code-block:: text\n\n    $ cd hello-app\n    $ python -m venv .venv\n    $ . .venv/bin/activate\n    $ pip install .  # install your application\n    $ pip install gevent",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What minimum greenlet version is required when using gevent with PyPy?",
@@ -11295,13 +11353,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "Installing\n----------\n\nWhen using gevent, greenlet>=1.0 is required. When using PyPy,\nPyPy>=7.3.7 is required.\n\nCreate a virtualenv, install your application, then install ``gevent``.\n\n.. code-block:: text\n\n    $ cd hello-app\n    $ python -m venv .venv\n    $ . .venv/bin/activate\n    $ pip install .  # install your application\n    $ pip install gevent",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How can old signing keys remain usable after key rotation?",
@@ -11793,13 +11852,14 @@
     "error_type": "Wrong Entity",
     "review_note": "Names dotenv_values instead of json.loads.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "``prefix`` argument of :meth:`~flask.Config.from_prefixed_env`.\n\nValues will be parsed to attempt to convert them to a more specific type\nthan strings. By default :func:`json.loads` is used, so any valid JSON\nvalue is possible, including lists and dicts. This is configurable via\nthe ``loads`` argument of :meth:`~flask.Config.from_prefixed_env`.\n\nWhen adding a boolean value with the default JSON parsing, only \"true\"\nand \"false\", lowercase, are valid values. Keep in mind that any\nnon-empty string is considered ``True`` by Python.\n\nIt is possible to set keys in nested dictionaries by separating the\nkeys with double underscore (``__``). Any intermediate keys that don't\nexist on the parent dict will be initialized to an empty dict.\n",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which parser is used by default for values loaded from prefixed environment variables?",
@@ -11858,13 +11918,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "``prefix`` argument of :meth:`~flask.Config.from_prefixed_env`.\n\nValues will be parsed to attempt to convert them to a more specific type\nthan strings. By default :func:`json.loads` is used, so any valid JSON\nvalue is possible, including lists and dicts. This is configurable via\nthe ``loads`` argument of :meth:`~flask.Config.from_prefixed_env`.\n\nWhen adding a boolean value with the default JSON parsing, only \"true\"\nand \"false\", lowercase, are valid values. Keep in mind that any\nnon-empty string is considered ``True`` by Python.\n\nIt is possible to set keys in nested dictionaries by separating the\nkeys with double underscore (``__``). Any intermediate keys that don't\nexist on the parent dict will be initialized to an empty dict.\n",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which parser is used by default for values loaded from prefixed environment variables?",
@@ -11923,13 +11984,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "``prefix`` argument of :meth:`~flask.Config.from_prefixed_env`.\n\nValues will be parsed to attempt to convert them to a more specific type\nthan strings. By default :func:`json.loads` is used, so any valid JSON\nvalue is possible, including lists and dicts. This is configurable via\nthe ``loads`` argument of :meth:`~flask.Config.from_prefixed_env`.\n\nWhen adding a boolean value with the default JSON parsing, only \"true\"\nand \"false\", lowercase, are valid values. Keep in mind that any\nnon-empty string is considered ``True`` by Python.\n\nIt is possible to set keys in nested dictionaries by separating the\nkeys with double underscore (``__``). Any intermediate keys that don't\nexist on the parent dict will be initialized to an empty dict.\n",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "When is a session opened relative to matching the URL?",
@@ -12107,13 +12169,14 @@
     "error_type": "Wrong Entity",
     "review_note": "Names register_blueprint rather than record_once.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def record_once(self, func: DeferredSetupFunction) -> None:\n        \"\"\"Works like :meth:`record` but wraps the function in another\n        function that will ensure the function is only called once.  If the\n        blueprint is registered a second time on the application, the\n        function passed is not called.\n        \"\"\"\n\n        def wrapper(state: BlueprintSetupState) -> None:",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which callback registration method avoids rerunning a callback on repeated blueprint registration?",
@@ -12172,13 +12235,14 @@
     "error_type": "Wrong Entity",
     "review_note": "Names register instead of record_once; repeated registration under distinct names is possible.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def record_once(self, func: DeferredSetupFunction) -> None:\n        \"\"\"Works like :meth:`record` but wraps the function in another\n        function that will ensure the function is only called once.  If the\n        blueprint is registered a second time on the application, the\n        function passed is not called.\n        \"\"\"\n\n        def wrapper(state: BlueprintSetupState) -> None:",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 0,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which callback registration method avoids rerunning a callback on repeated blueprint registration?",
@@ -12237,13 +12301,14 @@
     "error_type": "Incorrect Example",
     "review_note": "Correct method name but fabricated implementation uses state.registered instead of state.first_registration.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def record_once(self, func: DeferredSetupFunction) -> None:\n        \"\"\"Works like :meth:`record` but wraps the function in another\n        function that will ensure the function is only called once.  If the\n        blueprint is registered a second time on the application, the\n        function passed is not called.\n        \"\"\"\n\n        def wrapper(state: BlueprintSetupState) -> None:",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 0,
     "has_inline_citation": false,
-    "review_borderline": true
+    "review_borderline": true,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What library enables task switching in gevent without async/await?",
@@ -12735,13 +12800,14 @@
     "error_type": "Incorrect Example",
     "review_note": "Omits the leading dot needed for the relative endpoint in the example.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "template and you want to link to another endpoint of the same blueprint,\nyou can use relative redirects by prefixing the endpoint with a dot only::\n\n    url_for('.index')\n\nThis will link to ``admin.index`` for instance in case the current request\nwas dispatched to any other admin blueprint endpoint.\n\n\nBlueprint Error Handlers\n------------------------\n\nBlueprints support the ``errorhandler`` decorator just like the :class:`Flask`\napplication object, so it is easy to make Blueprint-specific custom error\npages.",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How can a view generate a URL for another endpoint in its own blueprint without naming the blueprint explicitly?",
@@ -12800,13 +12866,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "template and you want to link to another endpoint of the same blueprint,\nyou can use relative redirects by prefixing the endpoint with a dot only::\n\n    url_for('.index')\n\nThis will link to ``admin.index`` for instance in case the current request\nwas dispatched to any other admin blueprint endpoint.\n\n\nBlueprint Error Handlers\n------------------------\n\nBlueprints support the ``errorhandler`` decorator just like the :class:`Flask`\napplication object, so it is easy to make Blueprint-specific custom error\npages.",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How can a view generate a URL for another endpoint in its own blueprint without naming the blueprint explicitly?",
@@ -12865,13 +12932,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "template and you want to link to another endpoint of the same blueprint,\nyou can use relative redirects by prefixing the endpoint with a dot only::\n\n    url_for('.index')\n\nThis will link to ``admin.index`` for instance in case the current request\nwas dispatched to any other admin blueprint endpoint.\n\n\nBlueprint Error Handlers\n------------------------\n\nBlueprints support the ``errorhandler`` decorator just like the :class:`Flask`\napplication object, so it is easy to make Blueprint-specific custom error\npages.",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 0,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What redirect status is used when a URL contains a default value and is simplified?",
@@ -13206,13 +13274,14 @@
     "error_type": "Incorrect Fact",
     "review_note": "Includes current_app as an injected default variable and omits processor values.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def update_template_context(\n        self, ctx: AppContext, context: dict[str, t.Any]\n    ) -> None:\n        \"\"\"Update the template context with some commonly used variables.\n        This injects request, session, config and g into the template\n        context as well as everything template context processors want\n        to inject.\n\n        :param ctx: The current app context.\n        :param context: The context dict that will be passed to the template.\n\n        .. versionchanged:: 3.2\n            Takes ``ctx: AppContext`` as the first parameter. The old signature\n            is deprecated and will not be supported in Flask 4.0.\n\n        .. versionchanged:: 0.6\n            Context keys passed to ``render_template`` are not overwritten.\n        \"\"\"\n        names: t.Iterable[str | None] = (None,)\n",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which common variables are injected into the template context by the application?",
@@ -13271,13 +13340,14 @@
     "error_type": "Incomplete Answer",
     "review_note": "Omits context processor values required by the reference.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def update_template_context(\n        self, ctx: AppContext, context: dict[str, t.Any]\n    ) -> None:\n        \"\"\"Update the template context with some commonly used variables.\n        This injects request, session, config and g into the template\n        context as well as everything template context processors want\n        to inject.\n\n        :param ctx: The current app context.\n        :param context: The context dict that will be passed to the template.\n\n        .. versionchanged:: 3.2\n            Takes ``ctx: AppContext`` as the first parameter. The old signature\n            is deprecated and will not be supported in Flask 4.0.\n\n        .. versionchanged:: 0.6\n            Context keys passed to ``render_template`` are not overwritten.\n        \"\"\"\n        names: t.Iterable[str | None] = (None,)\n",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 0,
     "has_inline_citation": true,
-    "review_borderline": true
+    "review_borderline": true,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which common variables are injected into the template context by the application?",
@@ -13336,13 +13406,14 @@
     "error_type": "Incomplete Answer",
     "review_note": "Omits config and context processor values.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def update_template_context(\n        self, ctx: AppContext, context: dict[str, t.Any]\n    ) -> None:\n        \"\"\"Update the template context with some commonly used variables.\n        This injects request, session, config and g into the template\n        context as well as everything template context processors want\n        to inject.\n\n        :param ctx: The current app context.\n        :param context: The context dict that will be passed to the template.\n\n        .. versionchanged:: 3.2\n            Takes ``ctx: AppContext`` as the first parameter. The old signature\n            is deprecated and will not be supported in Flask 4.0.\n\n        .. versionchanged:: 0.6\n            Context keys passed to ``render_template`` are not overwritten.\n        \"\"\"\n        names: t.Iterable[str | None] = (None,)\n",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What is the default name of the browser session cookie?",
@@ -13520,13 +13591,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def is_null_session(self, obj: object) -> bool:\n        \"\"\"Checks if a given object is a null session.  Null sessions are\n        not asked to be saved.\n\n        This checks if the object is an instance of :attr:`null_session_class`\n        by default.\n        \"\"\"\n        return isinstance(obj, self.null_session_class)",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Are null sessions passed to the saving routine?",
@@ -13585,13 +13657,14 @@
     "error_type": "Incorrect Fact",
     "review_note": "Correct yes/no conclusion but incorrectly claims is_null_session returns False for null sessions.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def is_null_session(self, obj: object) -> bool:\n        \"\"\"Checks if a given object is a null session.  Null sessions are\n        not asked to be saved.\n\n        This checks if the object is an instance of :attr:`null_session_class`\n        by default.\n        \"\"\"\n        return isinstance(obj, self.null_session_class)",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Are null sessions passed to the saving routine?",
@@ -13650,13 +13723,14 @@
     "error_type": "Contradictory Answer",
     "review_note": "Contradicts correct initial answer by saying null sessions are not instances of NullSession and saving is not skipped.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def is_null_session(self, obj: object) -> bool:\n        \"\"\"Checks if a given object is a null session.  Null sessions are\n        not asked to be saved.\n\n        This checks if the object is an instance of :attr:`null_session_class`\n        by default.\n        \"\"\"\n        return isinstance(obj, self.null_session_class)",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Can a user read the contents of the default Flask session cookie?",
@@ -13834,13 +13908,14 @@
     "error_type": "Wrong Entity",
     "review_note": "Does not give both create_app and make_app.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "\nWithin the given import, the command looks for an application instance named\n``app`` or ``application``, then any application instance. If no instance is\nfound, the command looks for a factory function named ``create_app`` or\n``make_app`` that returns an instance.\n\nIf parentheses follow the factory name, their contents are parsed as\nPython literals and passed as arguments and keyword arguments to the\nfunction. This means that strings must still be in quotes.\n\n\nRun the Development Server\n--------------------------\n\nThe :func:`run <cli.run_command>` command will start the development server. It",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which factory names are automatically detected by the CLI?",
@@ -13899,13 +13974,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\nWithin the given import, the command looks for an application instance named\n``app`` or ``application``, then any application instance. If no instance is\nfound, the command looks for a factory function named ``create_app`` or\n``make_app`` that returns an instance.\n\nIf parentheses follow the factory name, their contents are parsed as\nPython literals and passed as arguments and keyword arguments to the\nfunction. This means that strings must still be in quotes.\n\n\nRun the Development Server\n--------------------------\n\nThe :func:`run <cli.run_command>` command will start the development server. It",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which factory names are automatically detected by the CLI?",
@@ -13964,13 +14040,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\nWithin the given import, the command looks for an application instance named\n``app`` or ``application``, then any application instance. If no instance is\nfound, the command looks for a factory function named ``create_app`` or\n``make_app`` that returns an instance.\n\nIf parentheses follow the factory name, their contents are parsed as\nPython literals and passed as arguments and keyword arguments to the\nfunction. This means that strings must still be in quotes.\n\n\nRun the Development Server\n--------------------------\n\nThe :func:`run <cli.run_command>` command will start the development server. It",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 0,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How can an installed extension automatically expose CLI commands?",
@@ -13991,13 +14068,14 @@
     "error_type": "Incomplete Answer",
     "review_note": "Omits the flask.commands entry point.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "Plugins\n-------\n\nFlask will automatically load commands specified in the ``flask.commands``\n`entry point`_. This is useful for extensions that want to add commands when\nthey are installed. Entry points are specified in :file:`pyproject.toml`:\n\n.. code-block:: toml\n\n    [project.entry-points.\"flask.commands\"]\n    my-command = \"my_extension.commands:cli\"\n\n.. _entry point: https://packaging.python.org/tutorials/packaging-projects/#entry-points\n\nInside :file:`my_extension/commands.py` you can then export a Click",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How can an installed extension automatically expose CLI commands?",
@@ -14056,13 +14134,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "Plugins\n-------\n\nFlask will automatically load commands specified in the ``flask.commands``\n`entry point`_. This is useful for extensions that want to add commands when\nthey are installed. Entry points are specified in :file:`pyproject.toml`:\n\n.. code-block:: toml\n\n    [project.entry-points.\"flask.commands\"]\n    my-command = \"my_extension.commands:cli\"\n\n.. _entry point: https://packaging.python.org/tutorials/packaging-projects/#entry-points\n\nInside :file:`my_extension/commands.py` you can then export a Click",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "How can an installed extension automatically expose CLI commands?",
@@ -14121,13 +14200,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "Plugins\n-------\n\nFlask will automatically load commands specified in the ``flask.commands``\n`entry point`_. This is useful for extensions that want to add commands when\nthey are installed. Entry points are specified in :file:`pyproject.toml`:\n\n.. code-block:: toml\n\n    [project.entry-points.\"flask.commands\"]\n    my-command = \"my_extension.commands:cli\"\n\n.. _entry point: https://packaging.python.org/tutorials/packaging-projects/#entry-points\n\nInside :file:`my_extension/commands.py` you can then export a Click",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Which flag makes session cookies unavailable to browser JavaScript?",
@@ -14619,13 +14699,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "=============== ==========================================================\n`rule`          the URL rule as string\n`endpoint`      the endpoint for the registered URL rule. Flask itself\n                assumes that the name of the view function is the name\n                of the endpoint if not explicitly stated.\n`view_func`     the function to call when serving a request to the\n                provided endpoint. If this is not provided one can\n                specify the function later by storing it in the\n                :attr:`~flask.Flask.view_functions` dictionary with the\n                endpoint as key.\n`defaults`      A dictionary with defaults for this rule. See the\n                example above for how defaults work.\n`subdomain`     specifies the rule for the subdomain in case subdomain\n                matching is in use. If not specified the default\n                subdomain is assumed.",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What endpoint name is assumed when none is explicitly specified?",
@@ -14684,13 +14765,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "=============== ==========================================================\n`rule`          the URL rule as string\n`endpoint`      the endpoint for the registered URL rule. Flask itself\n                assumes that the name of the view function is the name\n                of the endpoint if not explicitly stated.\n`view_func`     the function to call when serving a request to the\n                provided endpoint. If this is not provided one can\n                specify the function later by storing it in the\n                :attr:`~flask.Flask.view_functions` dictionary with the\n                endpoint as key.\n`defaults`      A dictionary with defaults for this rule. See the\n                example above for how defaults work.\n`subdomain`     specifies the rule for the subdomain in case subdomain\n                matching is in use. If not specified the default\n                subdomain is assumed.",
     "line_hit_at_1": 1,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": true,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What endpoint name is assumed when none is explicitly specified?",
@@ -14749,13 +14831,14 @@
     "error_type": "Incorrect Fact",
     "review_note": "Correct endpoint name but falsely attributes defaulting to @app.endpoint instead of route registration.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "=============== ==========================================================\n`rule`          the URL rule as string\n`endpoint`      the endpoint for the registered URL rule. Flask itself\n                assumes that the name of the view function is the name\n                of the endpoint if not explicitly stated.\n`view_func`     the function to call when serving a request to the\n                provided endpoint. If this is not provided one can\n                specify the function later by storing it in the\n                :attr:`~flask.Flask.view_functions` dictionary with the\n                endpoint as key.\n`defaults`      A dictionary with defaults for this rule. See the\n                example above for how defaults work.\n`subdomain`     specifies the rule for the subdomain in case subdomain\n                matching is in use. If not specified the default\n                subdomain is assumed.",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 0,
     "has_inline_citation": false,
-    "review_borderline": true
+    "review_borderline": true,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Can a registered blueprint be unregistered without destroying the application?",
@@ -14776,13 +14859,14 @@
     "error_type": "Incorrect Fact",
     "review_note": "Claims registered blueprints can be unregistered.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "\nBlueprints instead provide separation at the Flask level, share\napplication config, and can change an application object as necessary with\nbeing registered. The downside is that you cannot unregister a blueprint\nonce an application was created without having to destroy the whole\napplication object.\n\nThe Concept of Blueprints\n-------------------------\n\nThe basic concept of blueprints is that they record operations to execute\nwhen registered on an application.  Flask associates view functions with\nblueprints when dispatching requests and generating URLs from one endpoint\nto another.\n",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Can a registered blueprint be unregistered without destroying the application?",
@@ -14841,13 +14925,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\nBlueprints instead provide separation at the Flask level, share\napplication config, and can change an application object as necessary with\nbeing registered. The downside is that you cannot unregister a blueprint\nonce an application was created without having to destroy the whole\napplication object.\n\nThe Concept of Blueprints\n-------------------------\n\nThe basic concept of blueprints is that they record operations to execute\nwhen registered on an application.  Flask associates view functions with\nblueprints when dispatching requests and generating URLs from one endpoint\nto another.\n",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "Can a registered blueprint be unregistered without destroying the application?",
@@ -14906,13 +14991,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "\nBlueprints instead provide separation at the Flask level, share\napplication config, and can change an application object as necessary with\nbeing registered. The downside is that you cannot unregister a blueprint\nonce an application was created without having to destroy the whole\napplication object.\n\nThe Concept of Blueprints\n-------------------------\n\nThe basic concept of blueprints is that they record operations to execute\nwhen registered on an application.  Flask associates view functions with\nblueprints when dispatching requests and generating URLs from one endpoint\nto another.\n",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What status is produced for an otherwise unhandled exception?",
@@ -14933,13 +15019,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def handle_exception(self, ctx: AppContext, e: Exception) -> Response:\n        \"\"\"Handle an exception that did not have an error handler\n        associated with it, or that was raised from an error handler.\n        This always causes a 500 ``InternalServerError``.\n\n        Always sends the :data:`got_request_exception` signal.\n\n        If :data:`PROPAGATE_EXCEPTIONS` is ``True``, such as in debug\n        mode, the error will be re-raised so that the debugger can\n        display it. Otherwise, the original exception is logged, and\n        an :exc:`~werkzeug.exceptions.InternalServerError` is returned.\n\n        If an error handler is registered for ``InternalServerError`` or\n        ``500``, it will be used. For consistency, the handler will\n        always receive the ``InternalServerError``. The original\n        unhandled exception is available as ``e.original_exception``.\n\n        .. versionchanged:: 3.2\n            Takes ``ctx: AppContext`` as the first parameter. The old signature\n            is deprecated and will not be supported in Flask 4.0.\n\n        .. versionchanged:: 1.1.0\n            Always passes the ``InternalServerError`` instance to the\n            handler, setting ``original_exception`` to the unhandled\n            error.\n\n        .. versionchanged:: 1.1.0\n            ``after_request`` functions and other finalization is done\n            even for the default 500 response when there is no handler.\n\n        .. versionadded:: 0.3\n        \"\"\"\n        exc_info = sys.exc_info()\n        got_request_exception.send(self, _async_wrapper=self.ensure_sync, exception=e)",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What status is produced for an otherwise unhandled exception?",
@@ -14998,13 +15085,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def handle_exception(self, ctx: AppContext, e: Exception) -> Response:\n        \"\"\"Handle an exception that did not have an error handler\n        associated with it, or that was raised from an error handler.\n        This always causes a 500 ``InternalServerError``.\n\n        Always sends the :data:`got_request_exception` signal.\n\n        If :data:`PROPAGATE_EXCEPTIONS` is ``True``, such as in debug\n        mode, the error will be re-raised so that the debugger can\n        display it. Otherwise, the original exception is logged, and\n        an :exc:`~werkzeug.exceptions.InternalServerError` is returned.\n\n        If an error handler is registered for ``InternalServerError`` or\n        ``500``, it will be used. For consistency, the handler will\n        always receive the ``InternalServerError``. The original\n        unhandled exception is available as ``e.original_exception``.\n\n        .. versionchanged:: 3.2\n            Takes ``ctx: AppContext`` as the first parameter. The old signature\n            is deprecated and will not be supported in Flask 4.0.\n\n        .. versionchanged:: 1.1.0\n            Always passes the ``InternalServerError`` instance to the\n            handler, setting ``original_exception`` to the unhandled\n            error.\n\n        .. versionchanged:: 1.1.0\n            ``after_request`` functions and other finalization is done\n            even for the default 500 response when there is no handler.\n\n        .. versionadded:: 0.3\n        \"\"\"\n        exc_info = sys.exc_info()\n        got_request_exception.send(self, _async_wrapper=self.ensure_sync, exception=e)",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What status is produced for an otherwise unhandled exception?",
@@ -15063,13 +15151,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def handle_exception(self, ctx: AppContext, e: Exception) -> Response:\n        \"\"\"Handle an exception that did not have an error handler\n        associated with it, or that was raised from an error handler.\n        This always causes a 500 ``InternalServerError``.\n\n        Always sends the :data:`got_request_exception` signal.\n\n        If :data:`PROPAGATE_EXCEPTIONS` is ``True``, such as in debug\n        mode, the error will be re-raised so that the debugger can\n        display it. Otherwise, the original exception is logged, and\n        an :exc:`~werkzeug.exceptions.InternalServerError` is returned.\n\n        If an error handler is registered for ``InternalServerError`` or\n        ``500``, it will be used. For consistency, the handler will\n        always receive the ``InternalServerError``. The original\n        unhandled exception is available as ``e.original_exception``.\n\n        .. versionchanged:: 3.2\n            Takes ``ctx: AppContext`` as the first parameter. The old signature\n            is deprecated and will not be supported in Flask 4.0.\n\n        .. versionchanged:: 1.1.0\n            Always passes the ``InternalServerError`` instance to the\n            handler, setting ``original_exception`` to the unhandled\n            error.\n\n        .. versionchanged:: 1.1.0\n            ``after_request`` functions and other finalization is done\n            even for the default 500 response when there is no handler.\n\n        .. versionadded:: 0.3\n        \"\"\"\n        exc_info = sys.exc_info()\n        got_request_exception.send(self, _async_wrapper=self.ensure_sync, exception=e)",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What option enables the interactive debugger and reloader by default?",
@@ -15247,13 +15336,14 @@
     "error_type": "Incorrect Fact",
     "review_note": "Returns False instead of True.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def select_jinja_autoescape(self, filename: str | None) -> bool:\n        \"\"\"Returns ``True`` if autoescaping should be active for the given\n        template name. If no template name is given, returns `True`.\n\n        .. versionchanged:: 3.2\n            Use case-insensitive comparison instead of only lower case.\n\n        .. versionchanged:: 2.2\n            Autoescaping is now enabled by default for ``.svg`` files.\n\n        .. versionadded:: 0.5\n        \"\"\"\n        if filename is None:\n            return True",
     "line_hit_at_1": null,
     "line_hit_at_3": null,
     "line_hit_at_5": null,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What does select_jinja_autoescape return when no template name is supplied?",
@@ -15312,13 +15402,14 @@
     "error_type": null,
     "review_note": "Core answer matches the expected answer; no material error identified in preliminary review.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 1,
     "reference_excerpt": "    def select_jinja_autoescape(self, filename: str | None) -> bool:\n        \"\"\"Returns ``True`` if autoescaping should be active for the given\n        template name. If no template name is given, returns `True`.\n\n        .. versionchanged:: 3.2\n            Use case-insensitive comparison instead of only lower case.\n\n        .. versionchanged:: 2.2\n            Autoescaping is now enabled by default for ``.svg`` files.\n\n        .. versionadded:: 0.5\n        \"\"\"\n        if filename is None:\n            return True",
     "line_hit_at_1": 0,
     "line_hit_at_3": 1,
     "line_hit_at_5": 1,
     "has_inline_citation": true,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "What does select_jinja_autoescape return when no template name is supplied?",
@@ -15377,13 +15468,14 @@
     "error_type": "Unanswered",
     "review_note": "Does not give True.",
     "review_status": "AI_assisted_preliminary_not_human_confirmed",
-    "human_correctness": null,
+    "human_correctness": 0,
     "reference_excerpt": "    def select_jinja_autoescape(self, filename: str | None) -> bool:\n        \"\"\"Returns ``True`` if autoescaping should be active for the given\n        template name. If no template name is given, returns `True`.\n\n        .. versionchanged:: 3.2\n            Use case-insensitive comparison instead of only lower case.\n\n        .. versionchanged:: 2.2\n            Autoescaping is now enabled by default for ``.svg`` files.\n\n        .. versionadded:: 0.5\n        \"\"\"\n        if filename is None:\n            return True",
     "line_hit_at_1": 0,
     "line_hit_at_3": 0,
     "line_hit_at_5": 0,
     "has_inline_citation": false,
-    "review_borderline": false
+    "review_borderline": false,
+    "human_review_note": "AI-assisted assessment, confirmed by the student."
   },
   {
     "question": "In what order does iter_blueprints return blueprints?",

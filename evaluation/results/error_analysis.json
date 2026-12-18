@@ -1,0 +1,1472 @@
+{
+  "method": "bm25",
+  "evaluation_type": "AI-assisted full test evaluation",
+  "total_errors": 22,
+  "human_confirmed_errors": 8,
+  "categories": {
+    "Incorrect Fact": {
+      "count": 8,
+      "percentage": 36.36
+    },
+    "Incomplete Answer": {
+      "count": 6,
+      "percentage": 27.27
+    },
+    "Wrong Entity": {
+      "count": 6,
+      "percentage": 27.27
+    },
+    "Unanswered": {
+      "count": 1,
+      "percentage": 4.55
+    },
+    "Incorrect Example": {
+      "count": 1,
+      "percentage": 4.55
+    }
+  },
+  "retrieval_analysis": {
+    "expected_document_found": 15,
+    "expected_document_not_found": 7
+  },
+  "errors": [
+    {
+      "question": "What is the priority of CLI values compared with .env and .flaskenv?",
+      "method": "bm25",
+      "answer": "The priority of CLI values is higher than those set in `.env` and `.flaskenv` files. This means that if the same environment variable is defined in both a CLI command and in one of these files, the value from the CLI command will take precedence.",
+      "retrieval_time": 0.0032,
+      "generation_time": 11.563,
+      "response_time": 11.566,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "src/flask/cli.py",
+          "start_line": 481,
+          "end_line": 560,
+          "score": 23.372177429098777
+        },
+        {
+          "source_number": 2,
+          "file_path": "src/flask/cli.py",
+          "start_line": 661,
+          "end_line": 740,
+          "score": 23.295706756388196
+        },
+        {
+          "source_number": 3,
+          "file_path": "docs/cli.rst",
+          "start_line": 121,
+          "end_line": 200,
+          "score": 23.062714618049263
+        },
+        {
+          "source_number": 4,
+          "file_path": "src/flask/cli.py",
+          "start_line": 541,
+          "end_line": 620,
+          "score": 22.460029064782226
+        },
+        {
+          "source_number": 5,
+          "file_path": "src/flask/app.py",
+          "start_line": 661,
+          "end_line": 740,
+          "score": 21.23417982173136
+        }
+      ],
+      "id": "test-001",
+      "category": "CLI",
+      "reference_answer": "CLI values override .env, which overrides .flaskenv.",
+      "source_document": "docs/cli.rst",
+      "source_start_line": 167,
+      "source_end_line": 181,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "error_type": "Incomplete Answer",
+      "review_note": "Does not establish .env precedence over .flaskenv.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": 0,
+      "reference_excerpt": "``FLASK_APP`` manually, and to set configuration using environment\nvariables similar to how some deployment services work.\n\nVariables set on the command line are used over those set in :file:`.env`,\nwhich are used over those set in :file:`.flaskenv`. :file:`.flaskenv` should be\nused for public variables, such as ``FLASK_APP``, while :file:`.env` should not\nbe committed to your repository so that it can set private variables.\n\nDirectories are scanned upwards from the directory you call ``flask``\nfrom to locate the files.\n\nThe files are only loaded by the ``flask`` command or calling\n:meth:`~Flask.run`. If you would like to load these files when running in\nproduction, you should call :func:`~cli.load_dotenv` manually.\n",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 1,
+      "line_hit_at_5": 1,
+      "has_inline_citation": false,
+      "review_borderline": true,
+      "human_review_note": "AI-assisted assessment, confirmed by the student."
+    },
+    {
+      "question": "Which module names are tried if no application is specified on the CLI?",
+      "method": "bm25",
+      "answer": "If no application is specified on the CLI, Flask tries to locate an application by importing modules based on the current working directory and the `FLASK_APP` environment variable. The `locate_app` function attempts to import the module specified in `FLASK_APP` and returns the Flask application instance. If the module cannot be imported, it raises a `NoAppException`. The function also handles cases where the module name is not specified and attempts to infer the module name from the current working directory.",
+      "retrieval_time": 0.0011,
+      "generation_time": 12.035,
+      "response_time": 12.036,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "src/flask/debughelpers.py",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 18.850007339202335
+        },
+        {
+          "source_number": 2,
+          "file_path": "docs/blueprints.rst",
+          "start_line": 121,
+          "end_line": 200,
+          "score": 17.24741104860377
+        },
+        {
+          "source_number": 3,
+          "file_path": "docs/api.rst",
+          "start_line": 181,
+          "end_line": 260,
+          "score": 16.003789194818424
+        },
+        {
+          "source_number": 4,
+          "file_path": "CHANGES.rst",
+          "start_line": 541,
+          "end_line": 620,
+          "score": 15.46702410037878
+        },
+        {
+          "source_number": 5,
+          "file_path": "src/flask/cli.py",
+          "start_line": 181,
+          "end_line": 260,
+          "score": 15.445167466378853
+        }
+      ],
+      "id": "test-003",
+      "category": "CLI",
+      "reference_answer": "app and wsgi.",
+      "source_document": "docs/cli.rst",
+      "source_start_line": 51,
+      "source_end_line": 65,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 0,
+      "hit_at_5": 0,
+      "error_type": "Incomplete Answer",
+      "review_note": "Does not name the fallback modules app and wsgi.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": "    The ``create_app`` factory in ``hello`` is called with the string ``'dev'``\n    as the argument.\n\nIf ``--app`` is not set, the command will try to import \"app\" or\n\"wsgi\" (as a \".py\" file, or package) and try to detect an application\ninstance or factory.\n\nWithin the given import, the command looks for an application instance named\n``app`` or ``application``, then any application instance. If no instance is\nfound, the command looks for a factory function named ``create_app`` or\n``make_app`` that returns an instance.\n\nIf parentheses follow the factory name, their contents are parsed as\nPython literals and passed as arguments and keyword arguments to the\nfunction. This means that strings must still be in quotes.",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 0,
+      "line_hit_at_5": 0,
+      "has_inline_citation": false,
+      "review_borderline": false
+    },
+    {
+      "question": "What does dispatch_request return before response conversion?",
+      "method": "bm25",
+      "answer": "According to the context provided, `dispatch_request` in the `View` class is responsible for handling the request and returning a response. However, before the response is converted to a proper response object, it is returned directly from the `dispatch_request` method. The conversion to a response object is done by calling `make_response` on the return value of `dispatch_request`.",
+      "retrieval_time": 0.0029,
+      "generation_time": 11.44,
+      "response_time": 11.443,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "src/flask/views.py",
+          "start_line": 61,
+          "end_line": 140,
+          "score": 10.79773062029036
+        },
+        {
+          "source_number": 2,
+          "file_path": "src/flask/app.py",
+          "start_line": 961,
+          "end_line": 1040,
+          "score": 10.626275431334717
+        },
+        {
+          "source_number": 3,
+          "file_path": "src/flask/views.py",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 10.218787234881118
+        },
+        {
+          "source_number": 4,
+          "file_path": "tests/test_views.py",
+          "start_line": 121,
+          "end_line": 200,
+          "score": 9.926484494747832
+        },
+        {
+          "source_number": 5,
+          "file_path": "docs/patterns/fileuploads.rst",
+          "start_line": 61,
+          "end_line": 140,
+          "score": 9.04434896589052
+        }
+      ],
+      "id": "test-009",
+      "category": "app",
+      "reference_answer": "The return value of the matched view or error handler.",
+      "source_document": "src/flask/app.py",
+      "source_start_line": 993,
+      "source_end_line": 1008,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "error_type": "Wrong Entity",
+      "review_note": "Discusses View.dispatch_request rather than Flask dispatch and does not identify the matched view or error-handler result.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": "    def dispatch_request(self, ctx: AppContext) -> ft.ResponseReturnValue:\n        \"\"\"Does the request dispatching.  Matches the URL and returns the\n        return value of the view or error handler.  This does not have to\n        be a response object.  In order to convert the return value to a\n        proper response object, call :func:`make_response`.\n\n        .. versionchanged:: 3.2\n            Takes ``ctx: AppContext`` as the first parameter. The old signature\n            is deprecated and will not be supported in Flask 4.0.\n\n        .. versionchanged:: 0.7\n           This no longer does the exception handling, this code was\n           moved to the new :meth:`full_dispatch_request`.\n        \"\"\"\n        req = ctx.request\n",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 1,
+      "line_hit_at_5": 1,
+      "has_inline_citation": false,
+      "review_borderline": true
+    },
+    {
+      "question": "How does Config.from_file consume a custom data format?",
+      "method": "bm25",
+      "answer": "Config.from_file consumes a custom data format by accepting a filename and a load function. The load function is responsible for reading the file and returning a dictionary of configuration values. This allows Flask to support various data formats like JSON, TOML, and others by providing the appropriate load function. For example, to load a JSON file, you would use `app.config.from_file(\"config.json\", load=json.load)`.",
+      "retrieval_time": 0.0032,
+      "generation_time": 11.498,
+      "response_time": 11.501,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "docs/config.rst",
+          "start_line": 481,
+          "end_line": 560,
+          "score": 14.389215110583166
+        },
+        {
+          "source_number": 2,
+          "file_path": "src/flask/config.py",
+          "start_line": 241,
+          "end_line": 320,
+          "score": 10.884039567404052
+        },
+        {
+          "source_number": 3,
+          "file_path": "CHANGES.rst",
+          "start_line": 1081,
+          "end_line": 1160,
+          "score": 10.792697606807032
+        },
+        {
+          "source_number": 4,
+          "file_path": "tests/test_config.py",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 10.356065040426264
+        },
+        {
+          "source_number": 5,
+          "file_path": "docs/cli.rst",
+          "start_line": 481,
+          "end_line": 556,
+          "score": 9.706752842750092
+        }
+      ],
+      "id": "test-010",
+      "category": "config",
+      "reference_answer": "It uses the supplied load function and passes the loaded data to from_mapping.",
+      "source_document": "src/flask/config.py",
+      "source_start_line": 256,
+      "source_end_line": 291,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "error_type": "Incomplete Answer",
+      "review_note": "Explains the load callable but omits the from_mapping step in the reference.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": "    def from_file(\n        self,\n        filename: str | os.PathLike[str],\n        load: t.Callable[[t.IO[t.Any]], t.Mapping[str, t.Any]],\n        silent: bool = False,\n        text: bool = True,\n    ) -> bool:\n        \"\"\"Update the values in the config from a file that is loaded\n        using the ``load`` parameter. The loaded data is passed to the\n        :meth:`from_mapping` method.\n\n        .. code-block:: python\n\n            import json\n            app.config.from_file(\"config.json\", load=json.load)\n\n            import tomllib\n            app.config.from_file(\"config.toml\", load=tomllib.load, text=False)\n\n        :param filename: The path to the data file. This can be an\n            absolute path or relative to the config root path.\n        :param load: A callable that takes a file handle and returns a\n            mapping of loaded data from the file.\n        :type load: ``Callable[[Reader], Mapping]`` where ``Reader``\n            implements a ``read`` method.\n        :param silent: Ignore the file if it doesn't exist.\n        :param text: Open the file in text or binary mode.\n        :return: ``True`` if the file was loaded successfully.\n\n        .. versionchanged:: 2.3\n            The ``text`` parameter was added.\n\n        .. versionadded:: 2.0\n        \"\"\"\n        filename = os.path.join(self.root_path, filename)\n",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 1,
+      "line_hit_at_5": 1,
+      "has_inline_citation": false,
+      "review_borderline": true
+    },
+    {
+      "question": "What happens if a client adds a trailing slash to a route defined without one?",
+      "method": "bm25",
+      "answer": "If a client adds a trailing slash to a route that is defined without one, Flask will automatically redirect the request to the canonical URL with the trailing slash attached. This behavior is consistent with how web servers handle static files and helps ensure that URLs are unique, which can improve SEO.",
+      "retrieval_time": 0.0026,
+      "generation_time": 8.099,
+      "response_time": 8.101,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "docs/api.rst",
+          "start_line": 541,
+          "end_line": 620,
+          "score": 36.791272195078946
+        },
+        {
+          "source_number": 2,
+          "file_path": "src/flask/debughelpers.py",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 32.72242773587272
+        },
+        {
+          "source_number": 3,
+          "file_path": "docs/quickstart.rst",
+          "start_line": 181,
+          "end_line": 260,
+          "score": 32.35637213413665
+        },
+        {
+          "source_number": 4,
+          "file_path": "src/flask/debughelpers.py",
+          "start_line": 61,
+          "end_line": 140,
+          "score": 31.793263727421404
+        },
+        {
+          "source_number": 5,
+          "file_path": "docs/api.rst",
+          "start_line": 481,
+          "end_line": 560,
+          "score": 22.20164659941072
+        }
+      ],
+      "id": "test-024",
+      "category": "Routing and sessions",
+      "reference_answer": "A 404 Not Found is raised.",
+      "source_document": "docs/api.rst",
+      "source_start_line": 577,
+      "source_end_line": 591,
+      "correctness": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "error_type": "Incorrect Fact",
+      "review_note": "Predicts redirect rather than 404 for an extra slash.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": "1. If a rule ends with a slash and is requested without a slash by the\n   user, the user is automatically redirected to the same page with a\n   trailing slash attached.\n2. If a rule does not end with a trailing slash and the user requests the\n   page with a trailing slash, a 404 not found is raised.\n\nThis is consistent with how web servers deal with static files. This\nalso makes it possible to use relative link targets safely.\n\nYou can also define multiple rules for the same function. They have to be\nunique however. Defaults can also be specified. Here for example is a\ndefinition for a URL that accepts an optional page::\n\n    @app.route('/users/', defaults={'page': 1})\n    @app.route('/users/page/<int:page>')",
+      "line_hit_at_1": 1,
+      "line_hit_at_3": 1,
+      "line_hit_at_5": 1,
+      "has_inline_citation": false,
+      "review_borderline": false
+    },
+    {
+      "question": "How are URL defaults applied to the supplied values dictionary?",
+      "method": "bm25",
+      "answer": "URL defaults are applied to the supplied values dictionary through the `inject_url_defaults` method in the Flask application. This method is called internally and automatically when URL building occurs. It checks if there are any URL default functions associated with the given endpoint and applies them to the values dictionary. This allows for automatic injection of default values into URLs, simplifying the process of handling common URL patterns across multiple views.",
+      "retrieval_time": 0.0021,
+      "generation_time": 9.096,
+      "response_time": 9.099,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "docs/api.rst",
+          "start_line": 601,
+          "end_line": 680,
+          "score": 16.14921729147184
+        },
+        {
+          "source_number": 2,
+          "file_path": "docs/patterns/urlprocessors.rst",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 15.746052886964407
+        },
+        {
+          "source_number": 3,
+          "file_path": "src/flask/sansio/app.py",
+          "start_line": 901,
+          "end_line": 980,
+          "score": 15.665916457409706
+        },
+        {
+          "source_number": 4,
+          "file_path": "docs/patterns/urlprocessors.rst",
+          "start_line": 61,
+          "end_line": 126,
+          "score": 14.668315655555062
+        },
+        {
+          "source_number": 5,
+          "file_path": "src/flask/sansio/app.py",
+          "start_line": 241,
+          "end_line": 320,
+          "score": 14.655069649521486
+        }
+      ],
+      "id": "test-026",
+      "category": "app",
+      "reference_answer": "They are injected directly into the dictionary in place.",
+      "source_document": "src/flask/sansio/app.py",
+      "source_start_line": 961,
+      "source_end_line": 969,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "error_type": "Incomplete Answer",
+      "review_note": "Does not explicitly state that URL defaults mutate the supplied dictionary in place.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": 0,
+      "reference_excerpt": "    def inject_url_defaults(self, endpoint: str, values: dict[str, t.Any]) -> None:\n        \"\"\"Injects the URL defaults for the given endpoint directly into\n        the values dictionary passed.  This is used internally and\n        automatically called on URL building.\n\n        .. versionadded:: 0.7\n        \"\"\"\n        names: t.Iterable[str | None] = (None,)\n",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 1,
+      "line_hit_at_5": 1,
+      "has_inline_citation": false,
+      "review_borderline": true,
+      "human_review_note": "AI-assisted assessment, confirmed by the student."
+    },
+    {
+      "question": "Which signal is emitted immediately after the application context is popped?",
+      "method": "bm25",
+      "answer": "The signal emitted immediately after the application context is popped is :data:`.appcontext_tearing_down`.",
+      "retrieval_time": 0.0024,
+      "generation_time": 10.661,
+      "response_time": 10.663,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "docs/appcontext.rst",
+          "start_line": 121,
+          "end_line": 187,
+          "score": 24.041518308402775
+        },
+        {
+          "source_number": 2,
+          "file_path": "docs/signals.rst",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 23.886389878547746
+        },
+        {
+          "source_number": 3,
+          "file_path": "docs/lifecycle.rst",
+          "start_line": 121,
+          "end_line": 171,
+          "score": 23.72321784099485
+        },
+        {
+          "source_number": 4,
+          "file_path": "docs/api.rst",
+          "start_line": 421,
+          "end_line": 500,
+          "score": 23.529507554048468
+        },
+        {
+          "source_number": 5,
+          "file_path": "src/flask/app.py",
+          "start_line": 1441,
+          "end_line": 1520,
+          "score": 20.805083800474012
+        }
+      ],
+      "id": "test-028",
+      "category": "Architecture",
+      "reference_answer": "appcontext_popped.",
+      "source_document": "docs/appcontext.rst",
+      "source_start_line": 156,
+      "source_end_line": 170,
+      "correctness": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "error_type": "Wrong Entity",
+      "review_note": "Names appcontext_tearing_down instead of appcontext_popped.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": 0,
+      "reference_excerpt": "-   The :data:`.request_tearing_down` signal is sent.\n-   Any :meth:`.Flask.teardown_appcontext` decorated functions are called.\n-   The :data:`.appcontext_tearing_down` signal is sent.\n-   The app context is popped, the proxies are no longer available.\n-   The :data:`.appcontext_popped` signal is sent.\n\nThe teardown callbacks are called by the context when it is popped. They are\ncalled even if there is an unhandled exception during dispatch. They may be\ncalled multiple times in some test scenarios. This means there is no guarantee\nthat any other parts of the request dispatch have run. Be sure to write these\nfunctions in a way that does not depend on other callbacks. All callbacks are\ncalled even if any raise an error.\n\n\nHow the Context Works",
+      "line_hit_at_1": 1,
+      "line_hit_at_3": 1,
+      "line_hit_at_5": 1,
+      "has_inline_citation": false,
+      "review_borderline": false,
+      "human_review_note": "AI-assisted assessment, confirmed by the student."
+    },
+    {
+      "question": "What is the fallback when no registered HTTP exception handler handles the exception?",
+      "method": "bm25",
+      "answer": "When no registered HTTP exception handler handles the exception, Flask falls back to returning a 500 Internal Server Error. This behavior is defined in the `handle_exception` method in `src/flask/app.py` [Source 2]. If there is no error handler registered for `InternalServerError`, this will be invoked. As of Flask 1.1.0, this error handler will always be passed an instance of `InternalServerError`, not the original unhandled error. The original error is available as `e.original_exception`.",
+      "retrieval_time": 0.0012,
+      "generation_time": 12.318,
+      "response_time": 12.319,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "docs/errorhandling.rst",
+          "start_line": 121,
+          "end_line": 200,
+          "score": 26.92848588059635
+        },
+        {
+          "source_number": 2,
+          "file_path": "src/flask/app.py",
+          "start_line": 841,
+          "end_line": 920,
+          "score": 25.93569392688747
+        },
+        {
+          "source_number": 3,
+          "file_path": "docs/errorhandling.rst",
+          "start_line": 181,
+          "end_line": 260,
+          "score": 24.922326371482743
+        },
+        {
+          "source_number": 4,
+          "file_path": "src/flask/sansio/app.py",
+          "start_line": 841,
+          "end_line": 920,
+          "score": 24.030900987699038
+        },
+        {
+          "source_number": 5,
+          "file_path": "src/flask/app.py",
+          "start_line": 901,
+          "end_line": 980,
+          "score": 23.498214851796106
+        }
+      ],
+      "id": "test-029",
+      "category": "app",
+      "reference_answer": "Return the exception as a response.",
+      "source_document": "src/flask/app.py",
+      "source_start_line": 841,
+      "source_end_line": 865,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "error_type": "Incorrect Fact",
+      "review_note": "Confuses HTTP exception fallback with generic 500 error handling.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": 0,
+      "reference_excerpt": "    def handle_http_exception(\n        self, ctx: AppContext, e: HTTPException\n    ) -> HTTPException | ft.ResponseReturnValue:\n        \"\"\"Handles an HTTP exception.  By default this will invoke the\n        registered error handlers and fall back to returning the\n        exception as response.\n\n        .. versionchanged:: 3.2\n            Takes ``ctx: AppContext`` as the first parameter. The old signature\n            is deprecated and will not be supported in Flask 4.0.\n\n        .. versionchanged:: 1.0.3\n            ``RoutingException``, used internally for actions such as\n             slash redirects during routing, is not passed to error\n             handlers.\n\n        .. versionchanged:: 1.0\n            Exceptions are looked up by code *and* by MRO, so\n            ``HTTPException`` subclasses can be handled with a catch-all\n            handler for the base ``HTTPException``.\n\n        .. versionadded:: 0.3\n        \"\"\"\n        # Proxy exceptions don't have error codes.  We want to always return\n        # those unchanged as errors",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 1,
+      "line_hit_at_5": 1,
+      "has_inline_citation": true,
+      "review_borderline": false,
+      "human_review_note": "AI-assisted assessment, confirmed by the student."
+    },
+    {
+      "question": "Which templates take precedence when an application and a blueprint provide the same relative template path?",
+      "method": "bm25",
+      "answer": "When an application and a blueprint provide the same relative template path, the first blueprint registered takes precedence over the others. This is because Flask's template search path is structured such that it gives higher priority to templates defined in blueprints that are registered earlier.",
+      "retrieval_time": 0.0013,
+      "generation_time": 11.885,
+      "response_time": 11.886,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "docs/blueprints.rst",
+          "start_line": 181,
+          "end_line": 260,
+          "score": 35.40577287424416
+        },
+        {
+          "source_number": 2,
+          "file_path": "src/flask/sansio/blueprints.py",
+          "start_line": 121,
+          "end_line": 200,
+          "score": 31.2513138574173
+        },
+        {
+          "source_number": 3,
+          "file_path": "docs/blueprints.rst",
+          "start_line": 241,
+          "end_line": 315,
+          "score": 25.81282788439563
+        },
+        {
+          "source_number": 4,
+          "file_path": "docs/design.rst",
+          "start_line": 61,
+          "end_line": 140,
+          "score": 25.003151499334443
+        },
+        {
+          "source_number": 5,
+          "file_path": "docs/blueprints.rst",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 23.68712332457218
+        }
+      ],
+      "id": "test-041",
+      "category": "Architecture",
+      "reference_answer": "Application templates.",
+      "source_document": "docs/blueprints.rst",
+      "source_start_line": 228,
+      "source_end_line": 242,
+      "correctness": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "error_type": "Incorrect Fact",
+      "review_note": "Answers precedence between blueprints rather than application versus blueprint templates.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": "resource folder.\n\nThe template folder is added to the search path of templates but with a lower\npriority than the actual application's template folder. That way you can\neasily override templates that a blueprint provides in the actual application.\nThis also means that if you don't want a blueprint template to be accidentally\noverridden, make sure that no other blueprint or actual application template\nhas the same relative path. When multiple blueprints provide the same relative\ntemplate path the first blueprint registered takes precedence over the others.\n\n\nSo if you have a blueprint in the folder ``yourapplication/admin`` and you\nwant to render the template ``'admin/index.html'`` and you have provided\n``templates`` as a `template_folder` you will have to create a file like\nthis: :file:`yourapplication/admin/templates/admin/index.html`. The reason",
+      "line_hit_at_1": 1,
+      "line_hit_at_3": 1,
+      "line_hit_at_5": 1,
+      "has_inline_citation": false,
+      "review_borderline": false
+    },
+    {
+      "question": "How does a blueprint app_context_processor differ from a regular blueprint context processor?",
+      "method": "bm25",
+      "answer": "A blueprint app_context_processor is registered on a blueprint and affects all templates rendered from within the blueprint, while a regular blueprint context processor affects only templates rendered from the blueprint's views.",
+      "retrieval_time": 0.0024,
+      "generation_time": 10.846,
+      "response_time": 10.849,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "src/flask/sansio/app.py",
+          "start_line": 301,
+          "end_line": 380,
+          "score": 22.294719840959743
+        },
+        {
+          "source_number": 2,
+          "file_path": "src/flask/sansio/scaffold.py",
+          "start_line": 541,
+          "end_line": 620,
+          "score": 22.189867826804694
+        },
+        {
+          "source_number": 3,
+          "file_path": "docs/templating.rst",
+          "start_line": 181,
+          "end_line": 260,
+          "score": 20.868354837566905
+        },
+        {
+          "source_number": 4,
+          "file_path": "src/flask/templating.py",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 20.132984047560626
+        },
+        {
+          "source_number": 5,
+          "file_path": "tests/test_blueprints.py",
+          "start_line": 661,
+          "end_line": 740,
+          "score": 18.21932722702516
+        }
+      ],
+      "id": "test-049",
+      "category": "blueprints",
+      "reference_answer": "It applies to templates rendered by every view, not only the blueprint.",
+      "source_document": "src/flask/sansio/blueprints.py",
+      "source_start_line": 644,
+      "source_end_line": 651,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 0,
+      "hit_at_5": 0,
+      "error_type": "Incorrect Fact",
+      "review_note": "Incorrectly limits app_context_processor to the blueprint itself.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": "    def app_context_processor(\n        self, f: T_template_context_processor\n    ) -> T_template_context_processor:\n        \"\"\"Like :meth:`context_processor`, but for templates rendered by every view, not\n        only by the blueprint. Equivalent to :meth:`.Flask.context_processor`.\n        \"\"\"\n        self.record_once(\n            lambda s: s.app.template_context_processors.setdefault(None, []).append(f)",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 0,
+      "line_hit_at_5": 0,
+      "has_inline_citation": false,
+      "review_borderline": false
+    },
+    {
+      "question": "Which application attribute specifies the target response type when converting a view result?",
+      "method": "bm25",
+      "answer": "The application attribute that specifies the target response type when converting a view result is `current_app.json`. This is used in the `jsonify` function to serialize the given arguments as JSON and return a response object with the `application/json` mimetype.",
+      "retrieval_time": 0.002,
+      "generation_time": 10.722,
+      "response_time": 10.724,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "docs/api.rst",
+          "start_line": 601,
+          "end_line": 680,
+          "score": 16.011130568651666
+        },
+        {
+          "source_number": 2,
+          "file_path": "src/flask/app.py",
+          "start_line": 1021,
+          "end_line": 1100,
+          "score": 15.96583381028396
+        },
+        {
+          "source_number": 3,
+          "file_path": "docs/quickstart.rst",
+          "start_line": 601,
+          "end_line": 680,
+          "score": 15.249604415838979
+        },
+        {
+          "source_number": 4,
+          "file_path": "src/flask/json/__init__.py",
+          "start_line": 121,
+          "end_line": 170,
+          "score": 14.4176888825832
+        },
+        {
+          "source_number": 5,
+          "file_path": "docs/patterns/celery.rst",
+          "start_line": 121,
+          "end_line": 200,
+          "score": 14.36468814391825
+        }
+      ],
+      "id": "test-052",
+      "category": "app",
+      "reference_answer": "response_class.",
+      "source_document": "src/flask/app.py",
+      "source_start_line": 1267,
+      "source_end_line": 1324,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "error_type": "Wrong Entity",
+      "review_note": "Names current_app.json rather than response_class.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": "    def make_response(self, rv: ft.ResponseReturnValue) -> Response:\n        \"\"\"Convert the return value from a view function to an instance of\n        :attr:`response_class`.\n\n        :param rv: the return value from the view function. The view function\n            must return a response. Returning ``None``, or the view ending\n            without returning, is not allowed. The following types are allowed\n            for ``view_rv``:\n\n            ``str``\n                A response object is created with the string encoded to UTF-8\n                as the body.\n\n            ``bytes``\n                A response object is created with the bytes as the body.\n\n            ``dict``\n                Converted to a JSON response.\n\n            ``list``\n                Converted to a JSON response.\n\n            ``generator`` or ``iterator``\n                A generator that returns ``str`` or ``bytes`` to be\n                streamed as the response.\n\n            ``tuple``\n                Either ``(body, status, headers)``, ``(body, status)``, or\n                ``(body, headers)``, where ``body`` is any of the other types\n                allowed here, ``status`` is a string or an integer, and\n                ``headers`` is a dictionary or a list of ``(key, value)``\n                tuples. If ``body`` is a :attr:`response_class` instance,\n                ``status`` overwrites the exiting value and ``headers`` are\n                extended.\n\n            :attr:`response_class`\n                The object is returned unchanged.\n\n            other :class:`~werkzeug.wrappers.Response` class\n                The object is coerced to :attr:`response_class`.\n\n            :func:`callable`\n                The function is called as a WSGI application. The result is\n                used to create a response object.\n\n        .. versionchanged:: 2.2\n            A generator will be converted to a streaming response.\n            A list will be converted to a JSON response.\n\n        .. versionchanged:: 1.1\n            A dict will be converted to a JSON response.\n\n        .. versionchanged:: 0.9\n           Previously a tuple was interpreted as the arguments for the\n           response object.\n        \"\"\"\n\n        status: int | None = None",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 0,
+      "line_hit_at_5": 0,
+      "has_inline_citation": false,
+      "review_borderline": false
+    },
+    {
+      "question": "What is the default threshold in bytes for warnings about large cookie headers?",
+      "method": "bm25",
+      "answer": "The context provided does not contain information about a default threshold in bytes for warnings about large cookie headers. The context focuses on various aspects of Flask, including session management, configuration, and security, but it does not specifically address cookie header size limits or warnings.",
+      "retrieval_time": 0.0015,
+      "generation_time": 12.241,
+      "response_time": 12.243,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "docs/web-security.rst",
+          "start_line": 241,
+          "end_line": 316,
+          "score": 21.34284919464867
+        },
+        {
+          "source_number": 2,
+          "file_path": "CHANGES.rst",
+          "start_line": 1201,
+          "end_line": 1280,
+          "score": 19.669657366656622
+        },
+        {
+          "source_number": 3,
+          "file_path": "docs/quickstart.rst",
+          "start_line": 721,
+          "end_line": 800,
+          "score": 18.479292022261106
+        },
+        {
+          "source_number": 4,
+          "file_path": "docs/patterns/streaming.rst",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 18.433929318505317
+        },
+        {
+          "source_number": 5,
+          "file_path": "docs/config.rst",
+          "start_line": 301,
+          "end_line": 380,
+          "score": 17.7521302719533
+        }
+      ],
+      "id": "test-066",
+      "category": "Configuration",
+      "reference_answer": "4093 bytes.",
+      "source_document": "docs/config.rst",
+      "source_start_line": 385,
+      "source_end_line": 399,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 0,
+      "hit_at_5": 1,
+      "error_type": "Unanswered",
+      "review_note": "Does not supply the 4093-byte threshold.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": ".. py:data:: MAX_COOKIE_SIZE\n\n    Warn if cookie headers are larger than this many bytes. Defaults to\n    ``4093``. Larger cookies may be silently ignored by browsers. Set to\n    ``0`` to disable the warning.\n\n.. py:data:: PROVIDE_AUTOMATIC_OPTIONS\n\n    Set to ``False`` to disable the automatic addition of OPTIONS\n    responses. This can be overridden per route by altering the\n    ``provide_automatic_options`` attribute.\n\n.. versionadded:: 0.4\n   ``LOGGER_NAME``\n",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 0,
+      "line_hit_at_5": 0,
+      "has_inline_citation": false,
+      "review_borderline": false
+    },
+    {
+      "question": "What minimum greenlet version is required when using gevent with PyPy?",
+      "method": "bm25",
+      "answer": "When using gevent with PyPy, PyPy>=7.3.7 is required.",
+      "retrieval_time": 0.0018,
+      "generation_time": 8.388,
+      "response_time": 8.39,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "docs/installation.rst",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 32.7242033477005
+        },
+        {
+          "source_number": 2,
+          "file_path": "docs/gevent.rst",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 30.60479981760836
+        },
+        {
+          "source_number": 3,
+          "file_path": "docs/deploying/uwsgi.rst",
+          "start_line": 121,
+          "end_line": 143,
+          "score": 30.258597234720135
+        },
+        {
+          "source_number": 4,
+          "file_path": "docs/deploying/gunicorn.rst",
+          "start_line": 61,
+          "end_line": 116,
+          "score": 29.96693009601332
+        },
+        {
+          "source_number": 5,
+          "file_path": "docs/deploying/gevent.rst",
+          "start_line": 1,
+          "end_line": 76,
+          "score": 29.911388540442182
+        }
+      ],
+      "id": "test-072",
+      "category": "Deployment",
+      "reference_answer": "1.0.",
+      "source_document": "docs/deploying/gevent.rst",
+      "source_start_line": 21,
+      "source_end_line": 35,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 0,
+      "hit_at_5": 1,
+      "error_type": "Wrong Entity",
+      "review_note": "Gives the PyPy version rather than the greenlet version.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": 0,
+      "reference_excerpt": "Installing\n----------\n\nWhen using gevent, greenlet>=1.0 is required. When using PyPy,\nPyPy>=7.3.7 is required.\n\nCreate a virtualenv, install your application, then install ``gevent``.\n\n.. code-block:: text\n\n    $ cd hello-app\n    $ python -m venv .venv\n    $ . .venv/bin/activate\n    $ pip install .  # install your application\n    $ pip install gevent",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 0,
+      "line_hit_at_5": 1,
+      "has_inline_citation": false,
+      "review_borderline": false,
+      "human_review_note": "AI-assisted assessment, confirmed by the student."
+    },
+    {
+      "question": "How can a unit test supply request data without dispatching a complete request?",
+      "method": "bm25",
+      "answer": "A unit test can supply request data without dispatching a complete request by using the `test_request_context` method provided by the Flask application object. This method allows you to create a request context with the desired request information, such as path, base URL, subdomain, URL scheme, data, and JSON. You can then use this context as a `with` block to push it onto the application context stack, making the request data available for testing purposes.\n\nHere's an example of how to use `test_request_context`:\n\n```python\nwith app.test_request_context(path='/example', method='POST', data={'key': 'value'}):\n    # Your test code here\n    response = app.test_client().post('/example', data={'key': 'value'})\n    assert response.status_code == 200\n```\n\nIn this example, the `test_request_context` method is used to create a request context with a path of `/example`, a POST method, and form data containing a key-value pair. The `with` block ensures that the context is pushed onto the stack, and the test code can access the request data. The `test_client().post` method is then used to simulate a POST request to the specified path with the provided data, and the response is asserted to have a status code of 200.",
+      "retrieval_time": 0.0023,
+      "generation_time": 15.918,
+      "response_time": 15.92,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "docs/design.rst",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 14.919660363608223
+        },
+        {
+          "source_number": 2,
+          "file_path": ".github/pull_request_template.md",
+          "start_line": 1,
+          "end_line": 25,
+          "score": 14.236733784492142
+        },
+        {
+          "source_number": 3,
+          "file_path": "src/flask/app.py",
+          "start_line": 1561,
+          "end_line": 1640,
+          "score": 13.89103871890113
+        },
+        {
+          "source_number": 4,
+          "file_path": "docs/blueprints.rst",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 13.491127334633727
+        },
+        {
+          "source_number": 5,
+          "file_path": "docs/tutorial/tests.rst",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 13.041059099011829
+        }
+      ],
+      "id": "test-075",
+      "category": "Architecture",
+      "reference_answer": "Use Flask.test_request_context in a with block.",
+      "source_document": "docs/appcontext.rst",
+      "source_start_line": 95,
+      "source_end_line": 109,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 0,
+      "hit_at_5": 0,
+      "error_type": "Incorrect Example",
+      "review_note": "Example uses a test-client POST that dispatches a full request.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": "The primary way to solve this is to use :meth:`.Flask.test_client` to simulate\na full request.\n\nIf you only want to unit test one function, rather than a full request, use\n:meth:`.Flask.test_request_context` in a ``with`` block.\n\n.. code-block:: python\n\n    def generate_report(year):\n        format = request.args.get(\"format\")\n        ...\n\n    with app.test_request_context(\n        \"/make_report/2017\", query_string={\"format\": \"short\"}\n    ):",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 0,
+      "line_hit_at_5": 0,
+      "has_inline_citation": false,
+      "review_borderline": true
+    },
+    {
+      "question": "When is a session opened relative to matching the URL?",
+      "method": "bm25",
+      "answer": "A session is opened relative to matching the URL when the `subdomain_matching` parameter is set to `True`. This requires enabling subdomain matching manually by setting the `SERVER_NAME` configuration option.",
+      "retrieval_time": 0.0013,
+      "generation_time": 11.342,
+      "response_time": 11.343,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "src/flask/app.py",
+          "start_line": 421,
+          "end_line": 500,
+          "score": 19.45696962528651
+        },
+        {
+          "source_number": 2,
+          "file_path": "src/flask/app.py",
+          "start_line": 361,
+          "end_line": 440,
+          "score": 19.447908201305417
+        },
+        {
+          "source_number": 3,
+          "file_path": "src/flask/app.py",
+          "start_line": 181,
+          "end_line": 260,
+          "score": 19.11411385157302
+        },
+        {
+          "source_number": 4,
+          "file_path": "src/flask/blueprints.py",
+          "start_line": 61,
+          "end_line": 128,
+          "score": 18.884351814684194
+        },
+        {
+          "source_number": 5,
+          "file_path": "src/flask/sansio/app.py",
+          "start_line": 121,
+          "end_line": 200,
+          "score": 18.77444847611233
+        }
+      ],
+      "id": "test-077",
+      "category": "sessions",
+      "reference_answer": "After pushing the request context and before URL matching.",
+      "source_document": "src/flask/sessions.py",
+      "source_start_line": 249,
+      "source_end_line": 261,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 0,
+      "hit_at_5": 0,
+      "error_type": "Incorrect Fact",
+      "review_note": "Introduces unrelated subdomain matching instead of session timing.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": "    def open_session(self, app: Flask, request: Request) -> SessionMixin | None:\n        \"\"\"This is called at the beginning of each request, after\n        pushing the request context, before matching the URL.\n\n        This must return an object which implements a dictionary-like\n        interface as well as the :class:`SessionMixin` interface.\n\n        This will return ``None`` to indicate that loading failed in\n        some way that is not immediately an error. The request\n        context will fall back to using :meth:`make_null_session`\n        in this case.\n        \"\"\"\n        raise NotImplementedError()",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 0,
+      "line_hit_at_5": 0,
+      "has_inline_citation": false,
+      "review_borderline": false
+    },
+    {
+      "question": "Which callback registration method avoids rerunning a callback on repeated blueprint registration?",
+      "method": "bm25",
+      "answer": "The `register` method in the `Blueprint` class avoids rerunning a callback on repeated blueprint registration by checking if the blueprint has already been registered. If it has, it raises a `ValueError` with a message indicating that the name is already registered for a different blueprint. This ensures that each blueprint is only registered once per application.\n\nHere is the relevant code snippet from the `register` method:\n\n```python\nif name in app.blueprints:\n    bp_desc = \"this\" if app.blueprints[name] is self else \"a different\"\n    existing_at = f\" '{name}'\" if self_name != name else \"\"\n\n    raise ValueError(\n        f\"The name '{self_name}' is already registered for\"\n        f\" {bp_desc} blueprint{existing_at}. Use 'name=' to\"\n        f\" provide a unique name.\"\n    )\n```\n\nThis check ensures that the callback is not rerun when the blueprint is registered multiple times.",
+      "retrieval_time": 0.0011,
+      "generation_time": 13.923,
+      "response_time": 13.924,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "src/flask/sansio/blueprints.py",
+          "start_line": 241,
+          "end_line": 320,
+          "score": 15.731033861107964
+        },
+        {
+          "source_number": 2,
+          "file_path": "docs/patterns/deferredcallbacks.rst",
+          "start_line": 1,
+          "end_line": 44,
+          "score": 15.017986501005307
+        },
+        {
+          "source_number": 3,
+          "file_path": "src/flask/cli.py",
+          "start_line": 361,
+          "end_line": 440,
+          "score": 14.218344012706023
+        },
+        {
+          "source_number": 4,
+          "file_path": "src/flask/cli.py",
+          "start_line": 541,
+          "end_line": 620,
+          "score": 14.113702437905392
+        },
+        {
+          "source_number": 5,
+          "file_path": "src/flask/sansio/blueprints.py",
+          "start_line": 61,
+          "end_line": 140,
+          "score": 14.097853402128585
+        }
+      ],
+      "id": "test-078",
+      "category": "blueprints",
+      "reference_answer": "record_once.",
+      "source_document": "src/flask/sansio/blueprints.py",
+      "source_start_line": 233,
+      "source_end_line": 240,
+      "correctness": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "error_type": "Wrong Entity",
+      "review_note": "Names register instead of record_once; repeated registration under distinct names is possible.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": 0,
+      "reference_excerpt": "    def record_once(self, func: DeferredSetupFunction) -> None:\n        \"\"\"Works like :meth:`record` but wraps the function in another\n        function that will ensure the function is only called once.  If the\n        blueprint is registered a second time on the application, the\n        function passed is not called.\n        \"\"\"\n\n        def wrapper(state: BlueprintSetupState) -> None:",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 0,
+      "line_hit_at_5": 0,
+      "has_inline_citation": false,
+      "review_borderline": false,
+      "human_review_note": "AI-assisted assessment, confirmed by the student."
+    },
+    {
+      "question": "When does the session interface save a session?",
+      "method": "bm25",
+      "answer": "The session interface saves a session when the `modified` attribute of the session object is set to `True`. This can happen when data is added, removed, or modified in the session dictionary. Additionally, if the session is permanent and the `SESSION_REFRESH_EACH_REQUEST` configuration is set to `True`, the session will be saved on each request. The `should_set_cookie` method is used to determine if a `Set-Cookie` header should be set for the session cookie, based on whether the session has been modified or if it is permanent and configured to refresh on each request.",
+      "retrieval_time": 0.0015,
+      "generation_time": 12.681,
+      "response_time": 12.683,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "src/flask/sessions.py",
+          "start_line": 121,
+          "end_line": 200,
+          "score": 17.22005701459397
+        },
+        {
+          "source_number": 2,
+          "file_path": "src/flask/sessions.py",
+          "start_line": 61,
+          "end_line": 140,
+          "score": 17.09782259408366
+        },
+        {
+          "source_number": 3,
+          "file_path": "docs/api.rst",
+          "start_line": 61,
+          "end_line": 140,
+          "score": 16.60646640095969
+        },
+        {
+          "source_number": 4,
+          "file_path": "docs/testing.rst",
+          "start_line": 181,
+          "end_line": 260,
+          "score": 15.791911804940964
+        },
+        {
+          "source_number": 5,
+          "file_path": "src/flask/sessions.py",
+          "start_line": 181,
+          "end_line": 260,
+          "score": 15.620674267208923
+        }
+      ],
+      "id": "test-080",
+      "category": "sessions",
+      "reference_answer": "After generating the response and before removing the request context; null sessions are skipped.",
+      "source_document": "src/flask/sessions.py",
+      "source_start_line": 263,
+      "source_end_line": 270,
+      "correctness": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "error_type": "Incorrect Fact",
+      "review_note": "Confuses saving a session with deciding whether to set the cookie; omits the lifecycle and null-session rule.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": "    def save_session(\n        self, app: Flask, session: SessionMixin, response: Response\n    ) -> None:\n        \"\"\"This is called at the end of each request, after generating\n        a response, before removing the request context. It is skipped\n        if :meth:`is_null_session` returns ``True``.\n        \"\"\"\n        raise NotImplementedError()",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 0,
+      "line_hit_at_5": 0,
+      "has_inline_citation": false,
+      "review_borderline": false
+    },
+    {
+      "question": "What redirect status is used when a URL contains a default value and is simplified?",
+      "method": "bm25",
+      "answer": "The redirect status used when a URL contains a default value and is simplified is 303. This is the default status code used by the `redirect` function in Flask when no specific status code is provided.",
+      "retrieval_time": 0.002,
+      "generation_time": 11.829,
+      "response_time": 11.831,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "docs/tutorial/blog.rst",
+          "start_line": 241,
+          "end_line": 320,
+          "score": 23.461145367850886
+        },
+        {
+          "source_number": 2,
+          "file_path": "docs/quickstart.rst",
+          "start_line": 601,
+          "end_line": 680,
+          "score": 22.783053865763538
+        },
+        {
+          "source_number": 3,
+          "file_path": "docs/lifecycle.rst",
+          "start_line": 121,
+          "end_line": 171,
+          "score": 22.335455455137115
+        },
+        {
+          "source_number": 4,
+          "file_path": "docs/tutorial/blog.rst",
+          "start_line": 181,
+          "end_line": 260,
+          "score": 22.275313036685034
+        },
+        {
+          "source_number": 5,
+          "file_path": "src/flask/helpers.py",
+          "start_line": 241,
+          "end_line": 320,
+          "score": 21.94185072138249
+        }
+      ],
+      "id": "test-083",
+      "category": "Routing and sessions",
+      "reference_answer": "308.",
+      "source_document": "docs/api.rst",
+      "source_start_line": 595,
+      "source_end_line": 609,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 0,
+      "hit_at_5": 0,
+      "error_type": "Incorrect Fact",
+      "review_note": "Confuses routing normalization status 308 with redirect helper default 303.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": "This specifies that ``/users/`` will be the URL for page one and\n``/users/page/N`` will be the URL for page ``N``.\n\nIf a URL contains a default value, it will be redirected to its simpler\nform with a 308 redirect. In the above example, ``/users/page/1`` will\nbe redirected to ``/users/``. If your route handles ``GET`` and ``POST``\nrequests, make sure the default route only handles ``GET``, as redirects\ncan't preserve form data. ::\n\n   @app.route('/region/', defaults={'id': 1})\n   @app.route('/region/<int:id>', methods=['GET', 'POST'])\n   def region(id):\n      pass\n\nHere are the parameters that :meth:`~flask.Flask.route` and",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 0,
+      "line_hit_at_5": 0,
+      "has_inline_citation": false,
+      "review_borderline": false
+    },
+    {
+      "question": "How are the URL prefixes combined for nested blueprints?",
+      "method": "bm25",
+      "answer": "When nesting blueprints that were created with a `url_prefix` value, the URL prefixes are combined. This allows different blueprints with the same name to be nested at different locations. [Source 1]",
+      "retrieval_time": 0.0017,
+      "generation_time": 13.795,
+      "response_time": 13.797,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "CHANGES.rst",
+          "start_line": 541,
+          "end_line": 620,
+          "score": 17.09657600156732
+        },
+        {
+          "source_number": 2,
+          "file_path": "CHANGES.rst",
+          "start_line": 481,
+          "end_line": 560,
+          "score": 16.745235572976007
+        },
+        {
+          "source_number": 3,
+          "file_path": "docs/patterns/urlprocessors.rst",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 16.449973729235552
+        },
+        {
+          "source_number": 4,
+          "file_path": "docs/errorhandling.rst",
+          "start_line": 361,
+          "end_line": 440,
+          "score": 14.627074886427096
+        },
+        {
+          "source_number": 5,
+          "file_path": "src/flask/sansio/blueprints.py",
+          "start_line": 241,
+          "end_line": 320,
+          "score": 14.270140817298309
+        }
+      ],
+      "id": "test-084",
+      "category": "Architecture",
+      "reference_answer": "The child URL is prefixed with the parent URL prefix.",
+      "source_document": "docs/blueprints.rst",
+      "source_start_line": 133,
+      "source_end_line": 147,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 0,
+      "hit_at_5": 0,
+      "error_type": "Incomplete Answer",
+      "review_note": "Says prefixes combine but does not identify the parent-before-child ordering.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": "    app.register_blueprint(parent)\n\nThe child blueprint will gain the parent's name as a prefix to its\nname, and child URLs will be prefixed with the parent's URL prefix.\n\n.. code-block:: python\n\n    url_for('parent.child.create')\n    /parent/child/create\n\nIn addition a child blueprint's will gain their parent's subdomain,\nwith their subdomain as prefix if present i.e.\n\n.. code-block:: python\n",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 0,
+      "line_hit_at_5": 0,
+      "has_inline_citation": true,
+      "review_borderline": true
+    },
+    {
+      "question": "Which common variables are injected into the template context by the application?",
+      "method": "bm25",
+      "answer": "The common variables injected into the template context by the application include:\n\n- `config`: The current configuration object.\n- `request`: The current request object.\n- `session`: The current session object.\n- `g`: The request-bound object for global variables.\n- `url_for`: The `url_for` function.\n- `get_flashed_messages`: The `get_flashed_messages` function.\n\nThese variables are available by default in Jinja templates rendered by Flask. [Source 1]",
+      "retrieval_time": 0.0024,
+      "generation_time": 10.576,
+      "response_time": 10.579,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "docs/templating.rst",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 20.132212614327038
+        },
+        {
+          "source_number": 2,
+          "file_path": "src/flask/templating.py",
+          "start_line": 181,
+          "end_line": 212,
+          "score": 18.465554925031075
+        },
+        {
+          "source_number": 3,
+          "file_path": "src/flask/templating.py",
+          "start_line": 121,
+          "end_line": 200,
+          "score": 18.07188662311917
+        },
+        {
+          "source_number": 4,
+          "file_path": "docs/templating.rst",
+          "start_line": 121,
+          "end_line": 200,
+          "score": 18.018945647471895
+        },
+        {
+          "source_number": 5,
+          "file_path": "docs/templating.rst",
+          "start_line": 181,
+          "end_line": 260,
+          "score": 17.960384237113583
+        }
+      ],
+      "id": "test-085",
+      "category": "app",
+      "reference_answer": "request, session, config and g, plus context processor values.",
+      "source_document": "src/flask/app.py",
+      "source_start_line": 594,
+      "source_end_line": 613,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 0,
+      "hit_at_5": 0,
+      "error_type": "Incomplete Answer",
+      "review_note": "Omits context processor values required by the reference.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": 0,
+      "reference_excerpt": "    def update_template_context(\n        self, ctx: AppContext, context: dict[str, t.Any]\n    ) -> None:\n        \"\"\"Update the template context with some commonly used variables.\n        This injects request, session, config and g into the template\n        context as well as everything template context processors want\n        to inject.\n\n        :param ctx: The current app context.\n        :param context: The context dict that will be passed to the template.\n\n        .. versionchanged:: 3.2\n            Takes ``ctx: AppContext`` as the first parameter. The old signature\n            is deprecated and will not be supported in Flask 4.0.\n\n        .. versionchanged:: 0.6\n            Context keys passed to ``render_template`` are not overwritten.\n        \"\"\"\n        names: t.Iterable[str | None] = (None,)\n",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 0,
+      "line_hit_at_5": 0,
+      "has_inline_citation": true,
+      "review_borderline": true,
+      "human_review_note": "AI-assisted assessment, confirmed by the student."
+    },
+    {
+      "question": "Are null sessions passed to the saving routine?",
+      "method": "bm25",
+      "answer": "No, null sessions are not passed to the saving routine. The `SessionInterface` class has a method `is_null_session` that checks if a given object is a null session. If the object is a null session, it returns `False`, indicating that the session should not be saved.",
+      "retrieval_time": 0.0014,
+      "generation_time": 12.415,
+      "response_time": 12.417,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "src/flask/sessions.py",
+          "start_line": 121,
+          "end_line": 200,
+          "score": 17.22099501916007
+        },
+        {
+          "source_number": 2,
+          "file_path": "docs/tutorial/database.rst",
+          "start_line": 61,
+          "end_line": 140,
+          "score": 15.210264671227382
+        },
+        {
+          "source_number": 3,
+          "file_path": "src/flask/sessions.py",
+          "start_line": 61,
+          "end_line": 140,
+          "score": 12.651809125990354
+        },
+        {
+          "source_number": 4,
+          "file_path": "src/flask/helpers.py",
+          "start_line": 421,
+          "end_line": 500,
+          "score": 12.19983090228865
+        },
+        {
+          "source_number": 5,
+          "file_path": "docs/quickstart.rst",
+          "start_line": 721,
+          "end_line": 800,
+          "score": 11.43848851410733
+        }
+      ],
+      "id": "test-087",
+      "category": "sessions",
+      "reference_answer": "No.",
+      "source_document": "src/flask/sessions.py",
+      "source_start_line": 162,
+      "source_end_line": 169,
+      "correctness": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "error_type": "Incorrect Fact",
+      "review_note": "Correct yes/no conclusion but incorrectly claims is_null_session returns False for null sessions.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": 0,
+      "reference_excerpt": "    def is_null_session(self, obj: object) -> bool:\n        \"\"\"Checks if a given object is a null session.  Null sessions are\n        not asked to be saved.\n\n        This checks if the object is an instance of :attr:`null_session_class`\n        by default.\n        \"\"\"\n        return isinstance(obj, self.null_session_class)",
+      "line_hit_at_1": 1,
+      "line_hit_at_3": 1,
+      "line_hit_at_5": 1,
+      "has_inline_citation": false,
+      "review_borderline": false,
+      "human_review_note": "AI-assisted assessment, confirmed by the student."
+    },
+    {
+      "question": "What runs before the before-request callbacks during preprocessing?",
+      "method": "bm25",
+      "answer": "During the preprocessing phase in Flask, the `request_context` is created before the `before_request` callbacks are executed. This is handled by the `request_context` method in the `app.py` file [Source 4]. The `request_context` method sets up the request environment, making `request`, `session`, `g`, and `current_app` available. This setup occurs before any `before_request` callbacks are run, ensuring that these callbacks have access to the necessary request context.",
+      "retrieval_time": 0.0011,
+      "generation_time": 11.842,
+      "response_time": 11.843,
+      "sources": [
+        {
+          "source_number": 1,
+          "file_path": "docs/patterns/deferredcallbacks.rst",
+          "start_line": 1,
+          "end_line": 44,
+          "score": 12.727892358020018
+        },
+        {
+          "source_number": 2,
+          "file_path": "src/flask/app.py",
+          "start_line": 1441,
+          "end_line": 1520,
+          "score": 12.636472644204463
+        },
+        {
+          "source_number": 3,
+          "file_path": "src/flask/helpers.py",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 12.184834071114771
+        },
+        {
+          "source_number": 4,
+          "file_path": "src/flask/app.py",
+          "start_line": 1501,
+          "end_line": 1580,
+          "score": 11.87053658076769
+        },
+        {
+          "source_number": 5,
+          "file_path": "docs/lifecycle.rst",
+          "start_line": 1,
+          "end_line": 80,
+          "score": 11.72670355494615
+        }
+      ],
+      "id": "test-092",
+      "category": "app",
+      "reference_answer": "URL value preprocessors.",
+      "source_document": "src/flask/app.py",
+      "source_start_line": 1409,
+      "source_end_line": 1424,
+      "correctness": 0,
+      "hit_at_1": 0,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "error_type": "Wrong Entity",
+      "review_note": "Names request context creation rather than URL value preprocessors.",
+      "review_status": "AI_assisted_preliminary_not_human_confirmed",
+      "human_correctness": null,
+      "reference_excerpt": "    def preprocess_request(self, ctx: AppContext) -> ft.ResponseReturnValue | None:\n        \"\"\"Called before the request is dispatched. Calls\n        :attr:`url_value_preprocessors` registered with the app and the\n        current blueprint (if any). Then calls :attr:`before_request_funcs`\n        registered with the app and the blueprint.\n\n        If any :meth:`before_request` handler returns a non-None value, the\n        value is handled as if it was the return value from the view, and\n        further request handling is stopped.\n\n        .. versionchanged:: 3.2\n            Takes ``ctx: AppContext`` as the first parameter. The old signature\n            is deprecated and will not be supported in Flask 4.0.\n        \"\"\"\n        req = ctx.request\n        names = (None, *reversed(req.blueprints))",
+      "line_hit_at_1": 0,
+      "line_hit_at_3": 0,
+      "line_hit_at_5": 0,
+      "has_inline_citation": true,
+      "review_borderline": false
+    }
+  ]
+}

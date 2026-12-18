@@ -14,3 +14,7 @@ data/indexes/
 /data/chunks.json
 .vscode/
 evaluation/results/test_checkpoint.json
+
+# Local backup files
+*.bak
+/evaluation/results/human_review_sample.json

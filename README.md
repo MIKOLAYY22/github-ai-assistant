@@ -175,10 +175,11 @@ Total execution time: 36 minutes and 40 seconds.
 | Hit Rate@5 | N/A | 87% | 76% |
 | Average Response Time | 1.325 s | 11.130 s | 9.522 s |
 | Average Retrieval Time | N/A | 2.1 ms | 17.4 ms |
-| Preliminary Answer Correctness | 36% | 78% | 70% |
+| AI-assisted Answer Correctness | 36% | 78% | 70% |
 
-Answer correctness scores are preliminary AI-assisted
-annotations and require independent human confirmation.
+Full-test answer correctness scores are AI-assisted annotations.
+A separate subset of 90 answers was reviewed and confirmed
+by the student.
 
 Hit Rate@K measures whether the reference document
 appears among the first K retrieved chunks.
@@ -189,23 +190,73 @@ on the Flask benchmark.
 These results are specific to the selected dataset,
 models, and experimental configuration.
 
-## 10. Preliminary Error Analysis
+### Human-Verified Evaluation
 
-The preliminary error analysis identifies several
-categories of incorrect answers:
+A random subset of 30 test questions was selected
+using a fixed random seed of 42.
 
-- Incorrect factual information
-- Wrong functions, classes, or attributes
-- Incomplete answers
-- Contradictory explanations
-- Incorrect code examples
-- Unanswered questions
+All three methods were evaluated on these questions,
+resulting in 90 human-verified answers.
 
-Retrieving the correct document does not guarantee
-that the language model will generate a correct answer.
+| Method | Correct | Incorrect | Accuracy |
+|---|---:|---:|---:|
+| Baseline LLM | 9/30 | 21 | 30.00% |
+| BM25 RAG | 22/30 | 8 | 73.33% |
+| Embedding RAG | 20/30 | 10 | 66.67% |
 
-The original generated answers and preliminary
-annotations are stored separately for transparency.
+The evaluation was AI-assisted and subsequently
+reviewed and confirmed by the student.
+
+BM25 improved accuracy over the baseline by
+43.33 percentage points on the verified subset.
+
+The remaining 210 answers are not human-verified.
+
+## 10. Error Analysis
+
+BM25 RAG achieved the highest answer correctness
+in both evaluations.
+
+The full AI-assisted evaluation identified
+22 incorrect BM25 answers.
+
+| Error Category | Count | Percentage |
+|---|---:|---:|
+| Incorrect Fact | 8 | 36.36% |
+| Incomplete Answer | 6 | 27.27% |
+| Wrong Entity | 6 | 27.27% |
+| Unanswered | 1 | 4.55% |
+| Incorrect Example | 1 | 4.55% |
+| Total | 22 | 100% |
+
+Eight errors were confirmed by the student.
+The remaining 14 retain their AI-assisted labels.
+
+Among the 22 incorrect answers:
+
+- 15 retrieved the expected document within Top-5.
+- 7 did not retrieve the expected document within Top-5.
+
+Document-level retrieval success does not guarantee
+passage relevance or correct answer generation.
+
+### Representative Errors
+
+| Question ID | Reference Answer | Generated Answer |
+|---|---|---|
+| test-024 | HTTP 404 | Automatic redirect |
+| test-028 | appcontext_popped | appcontext_tearing_down |
+| test-052 | response_class | current_app.json |
+| test-072 | Greenlet 1.0 | PyPy 7.3.7 |
+| test-083 | HTTP 308 | HTTP 303 |
+
+### Evaluation Artifacts
+
+- [Full test results](evaluation/results/test_results.json)
+- [Reviewed results](evaluation/results/test_results_reviewed.json)
+- [Human evaluation](evaluation/results/human_review_summary.json)
+- [Error analysis](evaluation/results/error_analysis.json)
+- [Final notebook](notebooks/final_project.ipynb)
 
 ## 11. Application Features
 
@@ -339,20 +390,40 @@ No external GPU server or paid LLM API was used.
 - Chat history is displayed but is not currently
   included in subsequent generation prompts.
 - Benchmark results are based on one repository.
-- Preliminary correctness annotations require
-  human confirmation.
+- Human verification covers 90 of 300 generated answers.
+- The remaining 210 answers retain AI-assisted annotations.
 
 ## 17. Conclusion
 
-The experiment demonstrates that local repository retrieval
-can provide useful evidence for software question answering.
+This project developed a local Retrieval-Augmented
+Generation system for GitHub repository question answering.
 
-BM25 achieved higher retrieval hit rates than semantic
-retrieval on the selected Flask benchmark.
+BM25 RAG achieved the strongest performance
+on the evaluated Flask benchmark.
 
-The project also provides an interactive implementation
-that combines repository processing, information retrieval,
-local language models, and a web interface.
+Key findings:
+
+- Full AI-assisted accuracy: 36% baseline,
+  78% BM25, and 70% embedding RAG.
+- Human-verified accuracy: 30.00% baseline,
+  73.33% BM25, and 66.67% embedding RAG.
+- BM25 improved full-test accuracy by
+  42 percentage points over the baseline.
+- BM25 achieved 87% document-level Hit@5.
+- Retrieval improved correctness but introduced
+  additional response latency.
+- Retrieval did not eliminate factual errors.
+
+The final Jupyter Notebook contains 95 cells,
+including 52 successfully executed code cells
+and 19 saved visualizations, with zero execution errors.
+
+The interactive Streamlit application supports
+repository loading, local answer generation,
+retrieval method selection, and source inspection.
+
+The results are specific to the evaluated repository,
+models, and experimental configuration.
 
 ## References
 
