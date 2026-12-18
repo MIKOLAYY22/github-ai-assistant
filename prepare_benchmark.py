@@ -29,6 +29,15 @@ if not REPOSITORY.exists():
         str(REPOSITORY)
     ])
 
+    run([
+        "git",
+        "-C",
+        str(REPOSITORY),
+        "checkout",
+        "--detach",
+        COMMIT
+    ])
+
 
 actual_commit = subprocess.check_output(
     ["git", "-C", str(REPOSITORY), "rev-parse", "HEAD"],
