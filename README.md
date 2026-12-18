@@ -337,6 +337,22 @@ Example questions:
 - What is the purpose of click.Context?
 - How does Click define command-line options?
 
+### Reproducing the Benchmark
+
+After installing dependencies and downloading the Ollama models, run:
+
+    python prepare_benchmark.py
+
+This script prepares the pinned Flask revision,
+165 documents, 601 chunks and the FAISS index.
+
+To open the final notebook, run:
+
+    python -m jupyter notebook notebooks/final_project.ipynb
+
+The saved experimental results can be inspected
+without repeating the full evaluation.
+
 ## 14. Project Structure
 
 ```text
